@@ -8,10 +8,13 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="bg-white">
-    @include('components.navbar')
+    @include('main.components.navbar')
 
 
     @yield('content')
+
+    @include('main.components.footer')
+
 
 </body>
 </html>
