@@ -4,6 +4,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Orelega+One&family=Ponomar&family=Taprom&display=swap');
 @import 'tailwindcss';
 
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Orelega+One&family=Ponomar&family=Taprom&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Fresca&family=Orelega+One&family=Ponomar&family=Taprom&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Fresca&family=Orelega+One&family=Ponomar&family=Port+Lligat+Sans&family=Taprom&display=swap');
+
+
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
 
@@ -19,4 +26,7 @@
      --font-orelega: "Orelega One", serif;
     --font-taprom: "Taprom", cursive;
     --font-ponomar: "Ponomar", serif;
+     --font-frank: "Frank Ruhl Libre", serif;
+     --font-fresca: "Fresca", sans-serif;
+     --font-port: "Port Lligat Sans", sans-serif;
 }
