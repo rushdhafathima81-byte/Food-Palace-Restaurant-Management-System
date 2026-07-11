@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\main\HomeController;
 use App\Http\Controllers\main\AboutController;
 use App\Http\Controllers\main\ContactController;
+use App\Http\Controllers\MenuController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -11,6 +12,6 @@ use App\Http\Controllers\main\ContactController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [AboutController::class, 'about'])->name('about');
-Route::get('/menu', [HomeController::class, 'menu'])->name('menu');
+Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
