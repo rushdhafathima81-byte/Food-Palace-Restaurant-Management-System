@@ -1,6 +1,6 @@
+
 @extends('main.layouts.app')
 @section('content')
-
 <section class="relative h-[320px]">
 
     <img src="{{ asset('dummy/foodbanner.jpg') }}"
@@ -192,7 +192,7 @@
 
         </form> -->
 
-        <form class="space-y-5 font-port">
+        <!-- <form class="space-y-5 font-port">
 
     <div>
         <label class="block mb-2 text-gray-700">
@@ -239,6 +239,58 @@
         Send Now
     </button>
 
+</form> -->
+
+<form action="{{ route('send.contact_mail') }}" method="POST" class="space-y-5 font-port">
+    @csrf
+
+    @if(session('success'))
+        <div class="bg-green-100 text-green-700 px-4 py-3 rounded mb-5">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div>
+        <label class="block mb-2 text-gray-700">Full Name</label>
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            class="w-full border rounded px-4 py-3">
+    </div>
+
+    <div>
+        <label class="block mb-2 text-gray-700">Email</label>
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            class="w-full border rounded px-4 py-3">
+    </div>
+
+    <div>
+        <label class="block mb-2 text-gray-700">Subject</label>
+        <input
+            type="text"
+            name="subject"
+            placeholder="Enter subject"
+            class="w-full border rounded px-4 py-3">
+    </div>
+
+    <div>
+        <label class="block mb-2 text-gray-700">Message</label>
+        <textarea
+            name="message"
+            rows="5"
+            placeholder="Enter your message"
+            class="w-full border rounded px-4 py-3"></textarea>
+    </div>
+
+    <button
+        type="submit"
+        class="bg-orange-500 hover:bg-orange-600 text-white px-10 py-3 rounded">
+        Send Now
+    </button>
 </form>
 
     </div>
