@@ -5,8 +5,6 @@
 
             <!-- Logo -->
             <div class="flex items-center">
-
-
                 <span class="ml-2 text-xl md:text-2xl font-bold text-orange-500">
                     Food
                 </span>
