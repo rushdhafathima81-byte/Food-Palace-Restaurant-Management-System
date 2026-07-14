@@ -13,12 +13,24 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('firstname',50);
+            $table->string('middlename',50)->nullable();
+            $table->string('lastname',50);
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role',
+            ['super_admin','admin','customer','waiter','kitchen_staff','delivery_person']);
+            $table->enum('status',['active','inactive','blocked'])->default('active');
+            $table->string('phone_number',20);
+            $table->string('profile_picture')->nullable();
             $table->rememberToken();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->boolean('two_factor_auth')->default(false);
+            $table->string('two_factor_secret')->nullable();
+            $table->timestamp('last_login_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
+
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

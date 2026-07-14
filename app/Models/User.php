@@ -19,9 +19,20 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'firstname',
+        'middlename',
+        'lastname',
         'email',
         'password',
+        'role',
+        'status',
+        'phone_number',
+        'profile_picture',
+        'remember_token',
+        'email_verified_at',
+        'two_factor_auth',
+        'two_factor_secret',
+        'last_login_at',
     ];
 
     /**
@@ -32,6 +43,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
     ];
 
     /**
@@ -46,4 +58,5 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
 }
