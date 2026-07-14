@@ -1,7 +1,7 @@
 <footer class="mt-20">
 
     <!-- Top Footer -->
-    <div class="bg-gray-100">
+    <div class="bg-[#F4F4F4]">
 
         <div class="max-w-7xl mx-auto px-6 py-16">
 
@@ -66,15 +66,24 @@
                         Get Exclusive Deals in your Inbox
                     </h3>
 
-                    <div class="flex overflow-hidden rounded-full border border-gray-300">
+                    <div class="flex w-[360px] h-[52px] overflow-hidden rounded-full bg-[#E5E5E5]"> 
 
                         <input
-                            type="email"
-                            placeholder="youremail@gmail.com"
-                            class="w-full px-6 py-4 bg-gray-200 outline-none">
+                            class="flex-1
+                            bg-[#E5E5E5]
+                            px-6
+                            text-[14px]
+                            outline-none"
+                            placeholder="youremail@gmail.com">
 
                         <button
-                            class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full transition">
+                            class="bg-orange-500
+                            hover:bg-orange-600
+                            px-8
+                            !rounded-full                        
+                            text-sm
+                            font-semibold
+                            text-white">
                             Subscribe
                         </button>
                     </div>
