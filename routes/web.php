@@ -5,7 +5,7 @@ use App\Http\Controllers\main\HomeController;
 use App\Http\Controllers\main\AboutController;
 use App\Http\Controllers\main\ContactController;
 use App\Http\Controllers\MailController;
-use App\Http\Controllers\MenuController;
+use App\Http\Controllers\main\MenuController;
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
