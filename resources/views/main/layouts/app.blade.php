@@ -16,12 +16,12 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="bg-white">
-    @include('main.components.navbar')
+    @include('main.layouts.navbar')
 
 
     @yield('content')
 
-    @include('main.components.footer')
+    @include('main.layouts.footer')
 
 
 </body>
