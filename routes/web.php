@@ -5,7 +5,18 @@ use App\Http\Controllers\main\HomeController;
 use App\Http\Controllers\main\AboutController;
 use App\Http\Controllers\main\ContactController;
 use App\Http\Controllers\MailController;
-use App\Http\Controllers\MenuController;
+use App\Http\Controllers\main\MenuController;
+
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\ResetPasswordController;
+
+
+use App\Http\Controllers\dashboard\DashboardController;
+
+
+
+
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -20,5 +31,33 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 //     return view('contact_form');
 // });
 
+//login
+Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+//register
+Route::get('/register', [AuthController::class, 'register'])->name('register');
+Route::post('/register', [AuthController::class, 'store'])->name('register.store');
+
+//forgot
+Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])
+    ->name('password.request');
+
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])
+    ->name('password.email');
+
+
+Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])
+    ->name('password.reset');
+
+Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword'])
+    ->name('password.update');
+
+
 Route::post('/send', [MailController::class, 'sendContactMail'])
     ->name('send.contact_mail');
+
+//dashboard
+Route::get('/dashboard', [DashboardController::class,'dashboard'])->name ('dashboard');
