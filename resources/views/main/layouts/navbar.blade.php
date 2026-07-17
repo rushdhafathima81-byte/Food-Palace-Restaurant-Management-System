@@ -193,15 +193,15 @@
                 </button>
 
                 <div x-show="activeForm == 'login'">
-                    @include('main.auth.login')
+                    @include('auth.login')
                 </div>
 
                 <div x-show="activeForm == 'register'">
-                    @include('main.auth.register')
+                    @include('auth.register')
                 </div>
 
                 <div x-show="activeForm == 'forgot'">
-                    @include('main.auth.forgot-password')
+                    @include('auth.forgot-password')
                 </div>
 
 

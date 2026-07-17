@@ -11,7 +11,7 @@ class ForgotPasswordController extends Controller
 
     public function showForgotForm()
     {
-        return view('main.auth.forgot-password');
+        return view('auth.forgot-password');
     }
 
 
