@@ -13,7 +13,7 @@ class ResetPasswordController extends Controller
 
 public function showResetForm($token)
 {
-    return view('main.auth.reset-password',
+    return view('auth.reset-password',
     [
         'token'=>$token
     ]);
