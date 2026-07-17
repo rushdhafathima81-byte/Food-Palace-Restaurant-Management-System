@@ -55,7 +55,7 @@ Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showRese
 Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword'])
     ->name('password.update');
 
-
+//Mail
 Route::post('/send', [MailController::class, 'sendContactMail'])
     ->name('send.contact_mail');
 

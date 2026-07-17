@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -13,10 +12,9 @@ class AuthController extends Controller
 {
     public function login()
     {
-        // echo Hash::make(12345678);
-        // die;
         return view('auth.login');
     }
+
 
     public function authenticate(Request $request)
     {
@@ -25,18 +23,18 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+
         if (Auth::attempt($credentials)) {
+
             $request->session()->regenerate();
 
             return redirect()->route('dashboard');
         }
 
-        else
-        {
-            return back()->with('error', "Invalid Email or Password");
-        }
+
+        return back()->with('error', 'Invalid Email or Password');
     }
-    
+
 
 
     public function logout(Request $request)
@@ -44,32 +42,46 @@ class AuthController extends Controller
         Auth::logout();
 
         $request->session()->invalidate();
+
         $request->session()->regenerateToken();
 
-        return redirect()->route('main.home');
+        return redirect()->route('home');
     }
+
+
 
     public function register()
     {
         return view('main.auth.register');
     }
 
+
+
     public function store(Request $request)
-{
-    $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|unique:users,email',
-        'password' => 'required|confirmed|min:8',
-    ]);
+    {
+        $request->validate([
+            'firstname' => 'required|string|max:255',
+            'lastname' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'phone_number' => 'required|string|max:20',
+            'password' => 'required|confirmed|min:8',
+        ]);
 
-    $user = User::create([
-        'name' => $request->name,
-        'email' => $request->email,
-        'password' => Hash::make($request->password),
-    ]);
 
-    Auth::login($user);
+        $user = User::create([
+            'firstname' => $request->firstname,
+            'lastname' => $request->lastname,
+            'email' => $request->email,
+            'phone_number' =>  $request->phone_number,
+            'password' => Hash::make($request->password),
+            'role' => 'customer',
+            'status' => 'active',
+        ]);
 
-    return redirect()->route('dashboard');
-}
+
+        Auth::login($user);
+
+
+        return redirect()->route('dashboard');
+    }
 }
