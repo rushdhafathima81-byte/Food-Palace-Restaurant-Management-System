@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('menu_items', function (Blueprint $table) {
+        Schema::create('menupages', function (Blueprint $table) {
             $table->id();
 
             $table->string('title');
-            $table->text('description');
+            $table->text('des');
             $table->string('menu_image');
             $table->string('category_name');
 
