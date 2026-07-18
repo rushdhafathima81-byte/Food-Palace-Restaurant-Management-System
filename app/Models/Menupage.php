@@ -8,11 +8,12 @@ class Menupage extends Model
 {
   protected $fillable = [
         'title',
-        'description',
+        'des',
         'menu_image',
         'category_name',
+        'name',
         'price',
-        'category',
+        'description',
         'status',
     ];
 
