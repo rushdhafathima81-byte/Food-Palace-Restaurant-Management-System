@@ -12,4 +12,10 @@ class HomeheroController extends Controller
         
         return view ('dashboard.homehero.create');
     }  
+
+    public function homehero_list()
+    {
+        
+        return view ('dashboard.homehero.list');
+    }  
 }

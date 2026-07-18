@@ -65,3 +65,4 @@ Route::post('/send', [MailController::class, 'sendContactMail'])
 Route::get('/dashboard', [DashboardController::class,'dashboard'])->name ('dashboard');
 
 Route::get('/create', [HomeheroController::class,'homehero']);
+Route::get('/list', [HomeheroController::class,'homehero_list']);
