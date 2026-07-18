@@ -14,18 +14,19 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
              $table->id();
 
-        $table->string('name');
+                $table->string('name');
 
-        $table->string('image')
-            ->nullable();
+                $table->string('image')
+                    ->nullable();
+                $table->text('description')->nullable();    
 
-        $table->enum('status',[
-            'active',
-            'inactive'
-        ])
-        ->default('active');
+                $table->enum('status',[
+                    'active',
+                    'inactive'
+                ])
+                ->default('active');
 
-        $table->timestamps();
+                $table->timestamps();
             });
     }
 
