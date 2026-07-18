@@ -31,6 +31,7 @@
       <link rel="stylesheet" href="{{ asset('../assets/css/rtl.min.css') }}">
       
       
+      
   </head>
   <body class="  ">
     <!-- loader Start -->
