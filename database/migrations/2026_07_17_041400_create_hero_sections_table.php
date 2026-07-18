@@ -13,8 +13,7 @@ return new class extends Migration
 
             $table->string('sub_title');
             $table->string('title_line_1');
-            $table->string('title_line_2');
-            $table->string('title_line_3')->nullable();
+            
 
             $table->text('description');
 
