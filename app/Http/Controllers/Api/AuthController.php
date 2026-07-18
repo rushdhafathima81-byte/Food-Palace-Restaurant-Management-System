@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Tymon\JWTAuth\Facades\JWTAuth;
 class AuthController extends Controller
 {
     //
@@ -16,7 +17,7 @@ class AuthController extends Controller
             'lastname' => 'required|string|max:255',
             'email'=>'required|email|unique:users',
             'phone_number' => 'required|string|max:20',
-            'password'=> 'required|min:8'
+            'password'=> 'required|min:8|confirmed'
         ]);
 
         $user = User::create([
@@ -28,8 +29,8 @@ class AuthController extends Controller
             'role'=>'customer',
             'status'=>'active'
             ]);
-
-            $token =auth()->guard('api')->login($user);
+           
+            $token = JWTAuth::fromUser($user);
 
             return response()->json([
                 'message'=>'Register Success',
@@ -39,7 +40,7 @@ class AuthController extends Controller
     }
    
     public function login(Request $request)
-    {
+    {    
 
         $credentials = $request->only(
             'email',
