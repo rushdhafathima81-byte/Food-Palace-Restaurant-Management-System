@@ -586,7 +586,7 @@
                         </a>
                     </li>
 
-                     <li class="nav-item">
+                    <li class="nav-item">
                         <a class="nav-link "  href="../dashboard/admin.html">
                             <i class="icon">
                             <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -597,6 +597,114 @@
                             <span class="item-name">Contact Page</span>
                         </a>
                     </li>
+
+                    <li><hr class="hr-horizontal"></li>
+                    <li class="nav-item static-item">
+                        <a class="nav-link static-item disabled" href="#" tabindex="-1">
+                            <span class="default-icon">Menu</span>
+                            <span class="mini-icon">-</span>
+                        </a>
+                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('/categories/create') }}">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M3 7C3 5.89543 3.89543 5 5 5H10C11.1046 5 12 5.89543 12 7V10C12 11.1046 11.1046 12 10 12H5C3.89543 12 3 11.1046 3 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M12 14C12 12.8954 11.1046 12 10 12H5C3.89543 12 3 12.8954 3 14V17C3 18.1046 3.89543 19 5 19H10C11.1046 19 12 18.1046 12 17V14Z"
+                                            fill="currentColor"/>
+                                        <path opacity="0.4"
+                                            d="M14 7C14 5.89543 14.8954 5 16 5H19C20.1046 5 21 5.89543 21 7V10C21 11.1046 20.1046 12 19 12H16C14.8954 12 14 11.1046 14 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M14 14C14 12.8954 14.8954 12 16 12H19C20.1046 12 21 12.8954 21 14V17C21 18.1046 20.1046 19 19 19H16C14.8954 19 14 18.1046 14 17V14Z"
+                                            fill="currentColor"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">Categories</span>
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M5 8C5 5.79086 6.79086 4 9 4H15C17.2091 4 19 5.79086 19 8V9H5V8Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M5 11H19V16C19 18.2091 17.2091 20 15 20H9C6.79086 20 5 18.2091 5 16V11Z"
+                                            fill="currentColor"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">Menu items</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M6 3H14L18 7V20C18 21.1046 17.1046 22 16 22H6C4.89543 22 4 21.1046 4 20V5C4 3.89543 4.89543 3 6 3Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M14 3V8H18"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">page settings</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M5 8H19V20H5V8Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M3 8C3 6.89543 3.89543 6 5 6H19C20.1046 6 21 6.89543 21 8V10H3V8Z"
+                                            fill="currentColor"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">Special Offers</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="icon">
+                                        <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path opacity="0.4"
+                                                d="M4 7C4 5.89543 4.89543 5 6 5H18C19.1046 5 20 5.89543 20 7V17C20 18.1046 19.1046 19 18 19H6C4.89543 19 4 18.1046 4 17V7Z"
+                                                fill="currentColor"/>
+                                            <path
+                                                d="M8 10H16"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"/>
+                                            <path
+                                                d="M8 14H12"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"/>
+                                        </svg>
+                                </i>
+   
+                                <span class="item-name">Combo Meals</span>
+                            </a>
+                        </li>
+                        
+                    
                     <!-- <li class="nav-item">
                         <a class="nav-link" data-bs-toggle="collapse" href="#sidebar-maps" role="button" aria-expanded="false" aria-controls="sidebar-maps">
                             <i class="icon">

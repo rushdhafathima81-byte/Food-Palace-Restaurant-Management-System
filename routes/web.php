@@ -14,7 +14,9 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 
 use App\Http\Controllers\dashboard\DashboardController;
 
-use App\Http\Controllers\backend\HomeheroController;
+use App\Http\Controllers\Backend\HomeheroController;
+use App\Http\Controllers\Backend\CategoryController;
+
 
 
 
@@ -66,3 +68,15 @@ Route::get('/dashboard', [DashboardController::class,'dashboard'])->name ('dashb
 
 Route::get('/create', [HomeheroController::class,'homehero']);
 Route::get('/list', [HomeheroController::class,'homehero_list']);
+
+
+
+
+
+
+Route::get('/categories/create',[CategoryController::class,'create'])->name('categories.create');
+
+
+Route::post('/categories/store',[CategoryController::class,'store'])->name('categories.store');
+Route::get('/categories/list',[CategoryController::class,'list'])->name('categories.list');
+
