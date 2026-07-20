@@ -17,6 +17,7 @@ use App\Http\Controllers\dashboard\DashboardController;
 // use App\Http\Controllers\Backend\HomeheroController;
 // use App\Http\Controllers\Backend\CategoryController;
 use App\Http\Controllers\backend\HomeheroController;
+use App\Http\Controllers\backend\ServicesController;
 use App\Http\Controllers\backend\CategoryController;
 
 
@@ -72,7 +73,12 @@ Route::get('/homehero/create', [HomeheroController::class,'homehero_create'])->n
 Route::post('/homehero/store',[HomeheroController::class,'homehero_store'])->name('homehero.store');
  Route::get('/homehero/list', [HomeheroController::class,'homehero_list'])->name('homehero.list');;
 
-
+// Route::get('/services/create', [ServicesController::class,'Services_create'])->name('services.create');;
+// Route::post('/services/store',[ServicesController::class,'Services_store'])->name('services.store');
+Route::get('/services/create', [ServicesController::class, 'Services_create']) ->name('services.create');
+Route::post('/services/store', [ServicesController::class, 'Services_store'])->name('services.store');
+//  Route::get('/Services/list', [ServicesController::class,'Services_list'])->name('Services.list');
+Route::get('/services/list', [ServicesController::class, 'Services_list'])->name('services.list');
 
 
 

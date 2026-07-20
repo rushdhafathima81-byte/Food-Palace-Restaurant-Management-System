@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Services extends Model
 {
     protected $fillable = [
-        'image',
+        'service_image',
         'name',
         'description',
         'status',
