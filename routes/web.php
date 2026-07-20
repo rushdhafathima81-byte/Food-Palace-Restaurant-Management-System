@@ -100,3 +100,11 @@ Route::get('/categories/edit/{id}', [CategoryController::class, 'edit'])->name('
 Route::put('/categories/update/{id}', [CategoryController::class, 'update'])->name('categories.update');
 Route::delete('/categories/delete/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
+Route::get('/menuitem/create',[MenuitemController::class,'create'])->name('menuitem.create');
+Route::post('/menuitem/store',[MenuitemController::class,'store'])->name('menuitem.store');
+Route::get('/menuitem/list',[MenuitemController::class,'list'])->name('menuitem.list');
+Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
+Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
+Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
+
+

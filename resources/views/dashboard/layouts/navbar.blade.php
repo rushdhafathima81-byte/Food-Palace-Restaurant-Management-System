@@ -245,6 +245,7 @@
             </div>
           </div>
         </nav>          <!-- Nav Header Component Start -->
+        @if(Route::currentRouteName() == 'dashboard')
           <div class="iq-navbar-header" style="height: 215px;">
               <div class="container-fluid iq-container">
                   <div class="row">
@@ -277,5 +278,6 @@
               </div>
           </div>          <!-- Nav Header Component End -->
         <!--Nav End-->
+      @endif  
     </div>
 </main>    
