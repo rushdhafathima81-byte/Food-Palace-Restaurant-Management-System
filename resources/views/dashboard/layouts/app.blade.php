@@ -29,6 +29,7 @@
       
       <!-- RTL Css -->
       <link rel="stylesheet" href="{{ asset('../assets/css/rtl.min.css') }}">
+
       
       
       
@@ -230,6 +231,72 @@
         </div>
       </div>
     </div>
+
+    <!-- SweetAlert-->
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+      @if(session('success'))
+
+      <script>
+
+      Swal.fire({
+
+          icon: 'success',
+
+          title: 'Success',
+
+          text: "{{ session('success') }}",
+
+          timer: 2000,
+
+          showConfirmButton: false
+
+      });
+
+      </script>
+
+      @endif
+
+      <script>
+
+      document.querySelectorAll('.delete-form').forEach(form => {
+
+          form.addEventListener('submit', function(e){
+
+              e.preventDefault();
+
+              Swal.fire({
+
+                  title: 'Are you sure?',
+
+                  text: "You won't be able to recover this category!",
+
+                  icon: 'warning',
+
+                  showCancelButton: true,
+
+                  confirmButtonColor: '#3085d6',
+
+                  cancelButtonColor: '#d33',
+
+                  confirmButtonText: 'Yes, delete it!'
+
+              }).then((result) => {
+
+                  if(result.isConfirmed){
+
+                      form.submit();
+
+                  }
+
+              });
+
+          });
+
+      });
+
+      </script>
 
     <!-- Library Bundle Script -->
     <script src="{{ asset('../assets/js/core/libs.min.js') }}"></script>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Category;
 
 class MenuItem extends Model
 {
@@ -11,7 +12,12 @@ class MenuItem extends Model
         'price',
         'image',
         'description',
-        'category',
+        'category_id',
         'status',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

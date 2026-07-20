@@ -1,7 +1,6 @@
 @extends('dashboard.layouts.app')
 
 @section('content')
-@include('message')
 
 <div class="row">
     <div class="col-sm-12">
@@ -28,7 +27,7 @@
                             </svg>
                         </i>
 
-                        <span>Create Category</span>
+                        <span>Create</span>
 
                     </a>
                 </div>
@@ -161,14 +160,13 @@
 
                                     <form action="{{ route('categories.destroy',$category->id) }}"
                                         method="POST"
-                                        class="d-inline">
+                                        class="delete-form d-inline">
 
                                         @csrf
                                         @method('DELETE')
 
                                         <button type="submit"
                                             class="btn btn-sm btn-icon text-danger"
-                                            onclick="return confirm('Delete this category?')">
 
                                             <span class="btn-inner">
 
