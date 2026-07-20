@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class AboutlController extends Controller
 {
+
+    
     public function about_list()
     {
         $aboutitems = AboutPage::all();
@@ -34,53 +36,35 @@ class AboutlController extends Controller
         'status' => 'required',
     ]);
 
-$imageName = null;
+    $imageName = null;
 
-if ($request->hasFile('image')) {
+    if ($request->hasFile('image')) {
 
-    $imageName = time().'.'.$request->image->extension();
+        $imageName = time().'.'.$request->image->extension();
 
-    $request->image->move(
-        public_path('images'),
-        $imageName
-    );
-}
+        $request->image->move(
+            public_path('images'),
+            $imageName
+        );
+    }
 
-AboutPage::create([
+    AboutPage::create([
 
-    'name1' => $request->name1,
+        'name1' => $request->name1,
 
-    'name2' => $request->name2,
+        'name2' => $request->name2,
 
-     'image' => $imageName,
+        'image' => $imageName,
 
-    'description' => $request->description,
+        'description' => $request->description,
+
+        
 
     
 
-   
+        'status' => $request->status,
 
-    'status' => $request->status,
-
-]);
-
-    // HeroSection::create([
-
-    //     'sub_title' => $request->sub_title,
-
-    //     'title_line_1' => $request->title_line_1,
-
-    //     'description' => $request->description,
-
-    //     'button_text' => $request->button_text,
-
-    //     'button_link' => $request->button_link,
-
-    //     'hero_image' => $imageName,
-
-    //     'status' => $request->status,
-
-    // ]);
+    ]);
 
 
     return redirect()

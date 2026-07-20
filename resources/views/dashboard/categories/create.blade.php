@@ -15,7 +15,7 @@
 
             <div class="card-body">
 
-                <form action="{{ route('menu.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('categories.store') }}" method="POST" enctype="multipart/form-data">
 
                     @csrf
 
@@ -104,7 +104,7 @@
                     </button>
 
 
-                    <a href="{{ route('menu.list') }}" 
+                    <a href="{{ route('categories.list') }}" 
                        class="btn btn-danger">
                         Cancel
                     </a>
