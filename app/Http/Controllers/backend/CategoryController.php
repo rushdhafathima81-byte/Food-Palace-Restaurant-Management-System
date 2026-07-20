@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\File;
+
 class CategoryController extends Controller
 {
 
@@ -15,7 +17,7 @@ class CategoryController extends Controller
 
         return view('dashboard.categories.list', compact('categories'));
     }
-    
+
     // Show category create form
     public function create()
     {
@@ -48,7 +50,7 @@ class CategoryController extends Controller
             $imageName = time().'.'.$request->image->extension();
 
             $request->image->move(
-                public_path('dumy'),
+                public_path('dumy/'),
                 $imageName
             );
         }
@@ -72,5 +74,71 @@ class CategoryController extends Controller
                 ->with('success','Category created successfully');
 
     }
+    public function edit($id)
+    {
+        $category = Category::findOrFail($id);
+
+        return view('dashboard.categories.edit', compact('category'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $category = Category::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'description' => 'nullable|string',
+            'status' => 'required'
+        ]);
+
+        // Check if a new image is uploaded
+        if ($request->hasFile('image')) {
+
+            // Delete old image
+            if ($category->image && File::exists(public_path('dumy/' . $category->image))) {
+                File::delete(public_path('dumy/' . $category->image));
+            }
+
+            // Upload new image
+            $imageName = time() . '.' . $request->image->extension();
+
+            $request->image->move(
+                public_path('dumy/'),
+                $imageName
+            );
+
+            $category->image = $imageName;
+        }
+
+        // Update other fields
+        $category->name = $request->name;
+        $category->description = $request->description;
+        $category->status = $request->status;
+
+        $category->save();
+
+        return redirect()
+                ->route('categories.list')
+                ->with('success', 'Category updated successfully.');
+    }
+
+        public function destroy($id)
+    {
+        $category = Category::findOrFail($id);
+
+        // Delete image
+        if ($category->image && File::exists(public_path('dumy/' . $category->image))) {
+            File::delete(public_path('dumy/' . $category->image));
+        }
+
+        // Delete record
+        $category->delete();
+
+        return redirect()
+                ->route('categories.list')
+                ->with('success', 'Category deleted successfully.');
+    }
+    
 
 }

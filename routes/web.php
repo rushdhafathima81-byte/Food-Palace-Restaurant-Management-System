@@ -75,8 +75,9 @@ Route::get('/list', [HomeheroController::class,'homehero_list']);
 
 
 Route::get('/categories/create',[CategoryController::class,'create'])->name('categories.create');
-
-
 Route::post('/categories/store',[CategoryController::class,'store'])->name('categories.store');
 Route::get('/categories/list',[CategoryController::class,'list'])->name('categories.list');
+Route::get('/categories/edit/{id}', [CategoryController::class, 'edit'])->name('categories.edit');
+Route::put('/categories/update/{id}', [CategoryController::class, 'update'])->name('categories.update');
+Route::delete('/categories/delete/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
