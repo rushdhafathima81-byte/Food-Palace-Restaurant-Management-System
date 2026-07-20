@@ -14,8 +14,10 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 
 use App\Http\Controllers\dashboard\DashboardController;
 
-use App\Http\Controllers\Backend\HomeheroController;
-use App\Http\Controllers\Backend\CategoryController;
+// use App\Http\Controllers\Backend\HomeheroController;
+// use App\Http\Controllers\Backend\CategoryController;
+use App\Http\Controllers\backend\HomeheroController;
+use App\Http\Controllers\backend\CategoryController;
 
 
 
@@ -66,8 +68,9 @@ Route::post('/send', [MailController::class, 'sendContactMail'])
 //dashboard
 Route::get('/dashboard', [DashboardController::class,'dashboard'])->name ('dashboard');
 
-Route::get('/create', [HomeheroController::class,'homehero']);
-Route::get('/list', [HomeheroController::class,'homehero_list']);
+Route::get('/homehero/create', [HomeheroController::class,'homehero_create'])->name('homehero.create');;
+Route::post('/homehero/store',[HomeheroController::class,'homehero_store'])->name('homehero.store');
+ Route::get('/homehero/list', [HomeheroController::class,'homehero_list'])->name('homehero.list');;
 
 
 
