@@ -9,27 +9,27 @@
 
             <div class="card-header d-flex justify-content-between">
                 <div class="header-title">
-                    <h4 class="card-title">Add Category</h4>
+                    <h4 class="card-title">Add Menu</h4>
                 </div>
             </div>
 
             <div class="card-body">
 
-                <form action="{{ route('categories.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('menu.store') }}" method="POST" enctype="multipart/form-data">
 
                     @csrf
 
-                    {{-- Category Name --}}
+                    {{-- Menu Name --}}
                     <div class="form-group">
                         <label class="form-label">
-                            Category Name
+                            Menu Name
                         </label>
 
                         <input 
                             type="text" 
                             name="name"
                             class="form-control"
-                            placeholder="Enter category name"
+                            placeholder="Enter menu name"
                             value="{{ old('name') }}"
                         >
 
@@ -39,10 +39,10 @@
                     </div>
 
 
-                    {{-- Category Image --}}
+                    {{-- Menu Image --}}
                     <div class="form-group">
                         <label class="form-label">
-                            Category Image
+                            menu Image
                         </label>
 
                         <input 
@@ -67,7 +67,7 @@
                             name="description"
                             class="form-control"
                             rows="4"
-                            placeholder="Enter category description">{{ old('description') }}</textarea>
+                            placeholder="Enter menu description">{{ old('description') }}</textarea>
 
 
                         @error('description')
@@ -100,11 +100,11 @@
 
 
                     <button type="submit" class="btn btn-primary">
-                        Save Category
+                        Save menu
                     </button>
 
 
-                    <a href="#" 
+                    <a href="{{ route('menu.list') }}" 
                        class="btn btn-danger">
                         Cancel
                     </a>
