@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 
 
 use App\Http\Controllers\dashboard\DashboardController;
+use App\Http\Controllers\dashboard\ProfileController;
 
 // use App\Http\Controllers\Backend\HomeheroController;
 // use App\Http\Controllers\Backend\CategoryController;
@@ -114,7 +115,7 @@ Route::delete('/services/delete/{id}', [ServicesController::class, 'destroy'])->
 
 
 
-Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
     Route::get('/homehero/create', [HomeheroController::class, 'homehero_create'])->name('homehero.create');
     Route::post('/homehero/store', [HomeheroController::class, 'homehero_store'])->name('homehero.store');
