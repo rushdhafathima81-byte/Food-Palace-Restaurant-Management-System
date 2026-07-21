@@ -16,10 +16,12 @@ use App\Http\Controllers\dashboard\DashboardController;
 
 // use App\Http\Controllers\Backend\HomeheroController;
 // use App\Http\Controllers\Backend\CategoryController;
-use App\Http\Controllers\backend\HomeheroController;
-use App\Http\Controllers\backend\ServicesController;
-use App\Http\Controllers\backend\CategoryController;
-use App\Http\Controllers\backend\MenuitemController;
+use App\Http\Controllers\Backend\HomeheroController;
+use App\Http\Controllers\Backend\ServicesController;
+use App\Http\Controllers\Backend\CategoryController;
+use App\Http\Controllers\Backend\MenuitemController;
+use App\Http\Controllers\Backend\SpecialOfferController;
+
 
 
 
@@ -98,5 +100,12 @@ Route::get('/menuitem/list',[MenuitemController::class,'list'])->name('menuitem.
 Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
 Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
 Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
+
+Route::get('/specialoffers/list', [SpecialOfferController::class, 'list'])->name('specialoffers.list');
+Route::get('/specialoffers/create', [SpecialOfferController::class, 'create'])->name('specialoffers.create');
+Route::post('/specialoffers/store', [SpecialOfferController::class, 'store'])->name('specialoffers.store');
+Route::get('/specialoffers/edit/{id}', [SpecialOfferController::class, 'edit'])->name('specialoffers.edit');
+Route::put('/specialoffers/update/{id}', [SpecialOfferController::class, 'update'])->name('specialoffers.update');
+Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'destroy'])->name('specialoffers.destroy');
 
 

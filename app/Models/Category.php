@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\MenuItem;
+use App\Models\SpecialOffer;
+
 
 
 class Category extends Model
@@ -23,6 +25,13 @@ class Category extends Model
         return $this->hasMany(MenuItem::class);
     }
 
+    public function specialOffers()
+    {
+        return $this->belongsToMany(
+            SpecialOffer::class,
+            'special_offer_category'
+        );
+    }
     public function foodItems()
     {
         return $this->hasMany(FoodItem::class);
