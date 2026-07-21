@@ -17,6 +17,7 @@ return new class extends Migration
              $table->string('name2');
             $table->string('image');
             $table->text('description')->nullable();
+             $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

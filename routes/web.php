@@ -24,6 +24,12 @@ use App\Http\Controllers\Backend\SpecialOfferController;
 
 
 
+use App\Http\Controllers\backend\HomeheroController;
+use App\Http\Controllers\backend\ServicesController;
+use App\Http\Controllers\backend\CategoryController;
+use App\Http\Controllers\backend\TestimonialController;
+use App\Http\Controllers\backend\AboutlController;
+use App\Http\Controllers\backend\MenuItemController;
 
 
 
@@ -34,7 +40,7 @@ use App\Http\Controllers\Backend\SpecialOfferController;
 // });
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', [AboutController::class, 'about'])->name('about');
+Route::get('/about', [AboutController::class, 'about'])->name('about'); //frontend
 Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
@@ -43,7 +49,7 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // });
 
 //login
-Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/login', function () {return redirect()->route('home');})->name('login');
 Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -71,21 +77,46 @@ Route::post('/send', [MailController::class, 'sendContactMail'])
     ->name('send.contact_mail');
 
 //dashboard
-Route::get('/dashboard', [DashboardController::class,'dashboard'])->name ('dashboard');
+Route::middleware(['auth', 'prevent-back'])->group(function () {
 
+
+//homeherodashboard
 Route::get('/homehero/create', [HomeheroController::class,'homehero_create'])->name('homehero.create');;
 Route::post('/homehero/store',[HomeheroController::class,'homehero_store'])->name('homehero.store');
- Route::get('/homehero/list', [HomeheroController::class,'homehero_list'])->name('homehero.list');;
+Route::get('/homehero/list', [HomeheroController::class,'homehero_list'])->name('homehero.list');;
 
-// Route::get('/services/create', [ServicesController::class,'Services_create'])->name('services.create');;
-// Route::post('/services/store',[ServicesController::class,'Services_store'])->name('services.store');
+//testimonial
+Route::get('/testimonial/create', [TestimonialController::class,'testimonial_create'])->name('testimonial.create');;
+Route::post('/testimonial/store',[TestimonialController::class,'testimonial_store'])->name('testimonial.store');
+Route::get('/testimonial/list', [TestimonialController::class,'testimonial_list'])->name('testimonial.list');;
+
+//aboutpage
+Route::get('/about/create', [AboutlController::class,'about_create'])->name('about.create');;
+Route::post('/about/store',[AboutlController::class,'about_store'])->name('about.store');
+Route::get('/about/list', [AboutlController::class,'about_list'])->name('about.list');;
+
+
+//service
 Route::get('/services/create', [ServicesController::class, 'Services_create']) ->name('services.create');
 Route::post('/services/store', [ServicesController::class, 'Services_store'])->name('services.store');
-//  Route::get('/Services/list', [ServicesController::class,'Services_list'])->name('Services.list');
 Route::get('/services/list', [ServicesController::class, 'Services_list'])->name('services.list');
 
+Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
+    Route::get('/homehero/create', [HomeheroController::class, 'homehero_create'])->name('homehero.create');
+    Route::post('/homehero/store', [HomeheroController::class, 'homehero_store'])->name('homehero.store');
+    Route::get('/homehero/list', [HomeheroController::class, 'homehero_list'])->name('homehero.list');
 
+    Route::get('/services/create', [ServicesController::class, 'Services_create'])->name('services.create');
+    Route::post('/services/store', [ServicesController::class, 'Services_store'])->name('services.store');
+    Route::get('/services/list', [ServicesController::class, 'Services_list'])->name('services.list');
+
+    Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
+    Route::post('/categories/store', [CategoryController::class, 'store'])->name('categories.store');
+    Route::get('/categories/list', [CategoryController::class, 'list'])->name('categories.list');
+    Route::get('/categories/edit/{id}', [CategoryController::class, 'edit'])->name('categories.edit');
+    Route::put('/categories/update/{id}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/delete/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
 Route::get('/categories/create',[CategoryController::class,'create'])->name('categories.create');
 Route::post('/categories/store',[CategoryController::class,'store'])->name('categories.store');
@@ -108,4 +139,12 @@ Route::get('/specialoffers/edit/{id}', [SpecialOfferController::class, 'edit'])-
 Route::put('/specialoffers/update/{id}', [SpecialOfferController::class, 'update'])->name('specialoffers.update');
 Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'destroy'])->name('specialoffers.destroy');
 
+
+    Route::get('/menuitem/create', [MenuitemController::class, 'create'])->name('menuitem.create');
+    Route::post('/menuitem/store', [MenuitemController::class, 'store'])->name('menuitem.store');
+    Route::get('/menuitem/list', [MenuitemController::class, 'list'])->name('menuitem.list');
+    Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
+    Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
+    Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
+});
 

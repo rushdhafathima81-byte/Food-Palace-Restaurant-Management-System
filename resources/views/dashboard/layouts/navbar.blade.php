@@ -238,7 +238,14 @@
                     <li><a class="dropdown-item" href="../dashboard/app/user-profile.html">Profile</a></li>
                     <li><a class="dropdown-item" href="../dashboard/app/user-privacy-setting.html">Privacy Setting</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="{{ route('home') }}">Logout</a></li>
+                    <li>
+                       <form method="POST" action="{{ route('logout') }}">
+                         @csrf
+                           <button type="submit" class="dropdown-item" style="background:none; border:none; width:100%; text-align:left; padding: .25rem 1rem;">
+                           Logout
+                          </button>
+                        </form>
+                   </li>
                   </ul>
                 </li>
               </ul>

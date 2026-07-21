@@ -16,7 +16,7 @@ return new class extends Migration
 
             $table->string('customer_name');
             $table->string('location');
-            $table->string('image')->nullable();
+            $table->string('image');
 
             $table->text('review');
 
