@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 
 
 use App\Http\Controllers\dashboard\DashboardController;
+use App\Http\Controllers\dashboard\ProfileController;
 
 // use App\Http\Controllers\Backend\HomeheroController;
 // use App\Http\Controllers\Backend\CategoryController;
@@ -72,6 +73,9 @@ Route::post('/send', [MailController::class, 'sendContactMail'])
 Route::middleware(['auth', 'prevent-back'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+    Route::get('/profile/edit', [ProfileController::class,'edit'])->name('profile.edit');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
 
     Route::get('/homehero/create', [HomeheroController::class, 'homehero_create'])->name('homehero.create');
     Route::post('/homehero/store', [HomeheroController::class, 'homehero_store'])->name('homehero.store');
