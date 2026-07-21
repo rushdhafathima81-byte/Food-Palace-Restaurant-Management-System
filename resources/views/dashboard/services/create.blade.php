@@ -19,7 +19,7 @@
 
                     @csrf
 
-                    {{-- name --}}
+                    {{-- sub --}}
                     <div class="form-group">
                         <label class="form-label">
                            Sub Title
