@@ -16,11 +16,9 @@ use App\Http\Controllers\dashboard\DashboardController;
 
 // use App\Http\Controllers\Backend\HomeheroController;
 // use App\Http\Controllers\Backend\CategoryController;
-use App\Http\Controllers\Backend\HomeheroController;
-use App\Http\Controllers\Backend\ServicesController;
-use App\Http\Controllers\Backend\CategoryController;
-use App\Http\Controllers\Backend\MenuitemController;
-use App\Http\Controllers\Backend\SpecialOfferController;
+
+
+use App\Http\Controllers\backend\SpecialOfferController;
 
 
 
