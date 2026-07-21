@@ -60,6 +60,6 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('profile.edit')->with('info', 'Welcome! Please complete your profile.');
     }
 }
