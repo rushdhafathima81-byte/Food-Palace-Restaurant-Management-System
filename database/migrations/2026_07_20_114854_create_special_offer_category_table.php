@@ -11,12 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('services', function (Blueprint $table) {
+        Schema::create('special_offer_category', function (Blueprint $table) {
             $table->id();
-            $table->string('service_image')->nullable();
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->boolean('status')->default(true);
+            $table->foreignId('special_offer_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->foreignId('category_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
             $table->timestamps();
         });
     }
@@ -26,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('services');
+        Schema::dropIfExists('special_offer_category');
     }
 };
