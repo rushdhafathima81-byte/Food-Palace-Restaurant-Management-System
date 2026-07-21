@@ -5,6 +5,7 @@ namespace App\Http\Controllers\backend;
 use App\Http\Controllers\Controller;
 use App\Models\AboutPage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class AboutlController extends Controller
 {
@@ -71,4 +72,74 @@ class AboutlController extends Controller
         ->route('about.list')
         ->with('success','About Page created successfully');
 }
+
+ public function edit($id)
+    {
+        $aboutitems = Aboutpage::findOrFail($id);
+
+        return view('dashboard.about.edit', compact('aboutitems'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $aboutitems = AboutPage::findOrFail($id);
+
+        $request->validate([
+            'name1' => 'required|string|max:255',
+            'name2' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'status' => 'required'
+        ]);
+
+        // Check if a new image is uploaded
+        if ($request->hasFile('image')) {
+
+            // Delete old image
+            if ($aboutitems->image && File::exists(public_path('images/' . $aboutitems->image))) {
+                File::delete(public_path('images/' . $aboutitems->image));
+            }
+
+            // Upload new image
+            $imageName = time() . '.' . $request->image->extension();
+
+            $request->image->move(
+                public_path('images/'),
+                $imageName
+            );
+
+            $aboutitems->image = $imageName;
+        }
+
+        // Update other fields
+        $aboutitems->name1 = $request->name1;
+         $aboutitems->name2 = $request->name2;
+        $aboutitems->description = $request->description;
+        $aboutitems->status = $request->status;
+
+        $aboutitems->save();
+
+        return redirect()
+                ->route('about.list')
+                ->with('success', 'AboutPage updated successfully.');
+    }
+
+        public function destroy($id)
+    {
+        $aboutitems = AboutPage::findOrFail($id);
+
+        // Delete image
+        if ($aboutitems->image && File::exists(public_path('images/' . $aboutitems->image))) {
+            File::delete(public_path('images/' . $aboutitems->image));
+        }
+
+        // Delete record
+        $aboutitems->delete();
+
+        return redirect()
+                ->route('about.list')
+                ->with('success', 'About deleted successfully.');
+    }
+    
+
 }
