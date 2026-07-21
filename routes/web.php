@@ -38,7 +38,7 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // });
 
 //login
-Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/login', function () {return redirect()->route('home');})->name('login');
 Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -66,8 +66,9 @@ Route::post('/send', [MailController::class, 'sendContactMail'])
     ->name('send.contact_mail');
 
 //dashboard
-Route::get('/dashboard', [DashboardController::class,'dashboard'])->name ('dashboard');
+Route::middleware(['auth', 'prevent-back'])->group(function () {
 
+<<<<<<< HEAD
 
 //homeherodashboard
 Route::get('/homehero/create', [HomeheroController::class,'homehero_create'])->name('homehero.create');;
@@ -89,22 +90,30 @@ Route::get('/about/list', [AboutlController::class,'about_list'])->name('about.l
 Route::get('/services/create', [ServicesController::class, 'Services_create']) ->name('services.create');
 Route::post('/services/store', [ServicesController::class, 'Services_store'])->name('services.store');
 Route::get('/services/list', [ServicesController::class, 'Services_list'])->name('services.list');
+=======
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
+    Route::get('/homehero/create', [HomeheroController::class, 'homehero_create'])->name('homehero.create');
+    Route::post('/homehero/store', [HomeheroController::class, 'homehero_store'])->name('homehero.store');
+    Route::get('/homehero/list', [HomeheroController::class, 'homehero_list'])->name('homehero.list');
+>>>>>>> urfav-akthr
 
+    Route::get('/services/create', [ServicesController::class, 'Services_create'])->name('services.create');
+    Route::post('/services/store', [ServicesController::class, 'Services_store'])->name('services.store');
+    Route::get('/services/list', [ServicesController::class, 'Services_list'])->name('services.list');
 
+    Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
+    Route::post('/categories/store', [CategoryController::class, 'store'])->name('categories.store');
+    Route::get('/categories/list', [CategoryController::class, 'list'])->name('categories.list');
+    Route::get('/categories/edit/{id}', [CategoryController::class, 'edit'])->name('categories.edit');
+    Route::put('/categories/update/{id}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/delete/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
-Route::get('/categories/create',[CategoryController::class,'create'])->name('categories.create');
-Route::post('/categories/store',[CategoryController::class,'store'])->name('categories.store');
-Route::get('/categories/list',[CategoryController::class,'list'])->name('categories.list');
-Route::get('/categories/edit/{id}', [CategoryController::class, 'edit'])->name('categories.edit');
-Route::put('/categories/update/{id}', [CategoryController::class, 'update'])->name('categories.update');
-Route::delete('/categories/delete/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
-
-Route::get('/menuitem/create',[MenuitemController::class,'create'])->name('menuitem.create');
-Route::post('/menuitem/store',[MenuitemController::class,'store'])->name('menuitem.store');
-Route::get('/menuitem/list',[MenuitemController::class,'list'])->name('menuitem.list');
-Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
-Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
-Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
-
+    Route::get('/menuitem/create', [MenuitemController::class, 'create'])->name('menuitem.create');
+    Route::post('/menuitem/store', [MenuitemController::class, 'store'])->name('menuitem.store');
+    Route::get('/menuitem/list', [MenuitemController::class, 'list'])->name('menuitem.list');
+    Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
+    Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
+    Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
+});
 

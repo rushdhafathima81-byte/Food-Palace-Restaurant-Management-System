@@ -10,12 +10,6 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    public function login()
-    {
-        return view('auth.login');
-    }
-
-
     public function authenticate(Request $request)
     {
         $credentials = $request->validate([
@@ -23,39 +17,26 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-
         if (Auth::attempt($credentials)) {
-
             $request->session()->regenerate();
-
             return redirect()->route('dashboard');
         }
-
 
         return back()->with('error', 'Invalid Email or Password');
     }
 
-
-
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
-
         return redirect()->route('home');
     }
-
-
 
     public function register()
     {
         return view('main.auth.register');
     }
-
-
 
     public function store(Request $request)
     {
@@ -67,7 +48,6 @@ class AuthController extends Controller
             'password' => 'required|confirmed|min:8',
         ]);
 
-
         $user = User::create([
             'firstname' => $request->firstname,
             'lastname' => $request->lastname,
@@ -78,9 +58,7 @@ class AuthController extends Controller
             'status' => 'active',
         ]);
 
-
         Auth::login($user);
-
 
         return redirect()->route('dashboard');
     }
