@@ -40,9 +40,9 @@ class AboutlController extends Controller
     $imageName = null;
 
     if ($request->hasFile('image')) {
+    $imageName = time().'.'.$request->image->extension();
 
-        $imageName = time().'.'.$request->image->extension();
-
+    
         $request->image->move(
             public_path('images'),
             $imageName

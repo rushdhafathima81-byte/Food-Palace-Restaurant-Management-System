@@ -7,16 +7,10 @@ use App\Models\Services;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
-
 class ServicesController extends Controller
 {
-    //  public function Services_list()
-    // {
-    //     $servicesections = Services::all();
-
-    //     return view('dashboard.Services.list', compact('servicesections'));
-    // }
-     public function Services_list()
+    // List all services
+    public function Services_list()
     {
         $servicesections = Services::all();
 
@@ -29,120 +23,112 @@ class ServicesController extends Controller
         return view('dashboard.Services.create');
     }
 
-    
+    // Store new service
     public function Services_store(Request $request)
-{
-    //    dd($request->all());
-    $request->validate([
-        'name' => 'required|string|max:255',
-        'description' => 'required|string|max:255',
-        'service_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        'status' => 'required',
-    ]);
+    {
+        $request->validate([
+            'name'          => 'required|string|max:255',
+            'description'   => 'required|string|max:255',
+            'service_image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'status'        => 'required',
+        ]);
 
-$imageName = null;
+        $imageName = null;
 
-if ($request->hasFile('Service_image')) {
+        if ($request->hasFile('service_image')) {
+            // file object எடுக்க
+            $file = $request->file('service_image');
 
-    $imageName = time().'.'.$request->service_image->extension();
+            // unique file name
+            $imageName = time() . '.' . $file->extension();
 
-    $request->image->move(
-        public_path('images'),
-        $imageName
-    );
-}
+            // public/images folder-க்கு move பண்ணு
+            $file->move(public_path('images'), $imageName);  // [web:10][web:18]
+        }
 
-Services::create([
+        Services::create([
+            'name'          => $request->name,
+            'description'   => $request->description,
+            'service_image' => $imageName,
+            'status'        => $request->status,
+        ]);
 
-    'name' => $request->name,
+        return redirect()
+            ->route('services.list')
+            ->with('success', 'Services Section created successfully');
+    }
 
-    
-
-    'description' => $request->description,
-
-    
-    'service_image' => $imageName,
-
-
-    'status' => $request->status,
-
-]);
-
-    
-
-
-    return redirect()
-        ->route('services.list')
-        ->with('success','Servises Section created successfully');
-}
-
-public function edit($id)
+    // Edit form
+    public function edit($id)
     {
         $servicesections = Services::findOrFail($id);
 
-        return view('dashboard.services.edit', compact('servicesections'));
+        return view('dashboard.Services.edit', compact('servicesections'));
     }
 
+    // Update existing service
     public function update(Request $request, $id)
     {
         $servicesections = Services::findOrFail($id);
 
         $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
-            'service_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'status' => 'required'
+            'name'          => 'required|string|max:255',
+            'description'   => 'required|string|max:255',
+            // image optional for update
+            'service_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'status'        => 'required',
         ]);
 
-        // Check if a new image is uploaded
+        // புதிய image upload பண்ணினா மட்டும்
         if ($request->hasFile('service_image')) {
 
-            // Delete old image
-            if ($servicesections->service_image && File::exists(public_path('images/' . $servicesections->service_image))) {
+            // பழைய image இருந்தா delete பண்ணு
+            if (
+                $servicesections->service_image &&
+                File::exists(public_path('images/' . $servicesections->service_image))
+            ) {
                 File::delete(public_path('images/' . $servicesections->service_image));
             }
 
-            // Upload new image
-            $imageName = time() . '.' . $request->service_image->extension();
+            $file = $request->file('service_image');
+            $imageName = time() . '.' . $file->extension();
 
-            $request->image->move(
-                public_path('images/'),
-                $imageName
-            );
+            $file->move(public_path('images'), $imageName);  // [web:10][web:18]
 
+            // model-ல same column name use பண்ணணும்
             $servicesections->service_image = $imageName;
         }
 
-        // Update other fields
-        $servicesections->name = $request->name;
+        // மற்ற fields update
+        $servicesections->name        = $request->name;
         $servicesections->description = $request->description;
-        $servicesections->status = $request->status;
+        $servicesections->status      = $request->status;
 
         $servicesections->save();
 
         return redirect()
-                ->route('services.list')
-                ->with('success', 'Services updated successfully.');
+            ->route('services.list')
+            ->with('success', 'Services updated successfully.');
     }
 
-        public function destroy($id)
+    // Delete service
+    public function destroy($id)
     {
         $servicesections = Services::findOrFail($id);
 
-        // Delete image
-        if ($servicesections->service_image && File::exists(public_path('images/' . $servicesections->service_image))) {
+        // image delete
+        if (
+            $servicesections->service_image &&
+            File::exists(public_path('images/' . $servicesections->service_image))
+        ) {
             File::delete(public_path('images/' . $servicesections->service_image));
         }
 
-        // Delete record
+        // record delete
         $servicesections->delete();
 
         return redirect()
-                ->route('services.list')
-                ->with('success', 'Services deleted successfully.');
+            ->route('services.list')
+            ->with('success', 'Services deleted successfully.');
     }
-    
-
-
-
 }

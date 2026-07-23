@@ -54,6 +54,54 @@
                         @enderror
                     </div>
 
+                    {{-- Title Line 2 --}}
+                    <div class="form-group mb-3">
+                        <label class="form-label">Title Line 1</label>
+
+                        <input
+                            type="text"
+                            name="title_line_2"
+                            class="form-control"
+                            placeholder="Enter Title Line 2"
+                            value="{{ old('title_line_2', $herosections->title_line_1) }}">
+
+                        @error('title_line_2')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Title Line 3--}}
+                    <div class="form-group mb-3">
+                        <label class="form-label">Title Line 3</label>
+
+                        <input
+                            type="text"
+                            name="title_line_3"
+                            class="form-control"
+                            placeholder="Enter Title Line 3"
+                            value="{{ old('title_line_3', $herosections->title_line_3) }}">
+
+                        @error('title_line_3')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Title Line 4 --}}
+                    <div class="form-group mb-3">
+                        <label class="form-label">Title Line 4</label>
+
+                        <input
+                            type="text"
+                            name="title_line_4"
+                            class="form-control"
+                            placeholder="Enter Title Line 4"
+                            value="{{ old('title_line_1', $herosections->title_line_4) }}">
+
+                        @error('title_line_4')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     {{-- Description --}}
                     <div class="form-group mb-3">
                         <label class="form-label">Description</label>
