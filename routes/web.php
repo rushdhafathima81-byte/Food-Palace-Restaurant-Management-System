@@ -29,6 +29,8 @@ use App\Http\Controllers\backend\CategoryController;
 use App\Http\Controllers\backend\TestimonialController;
 use App\Http\Controllers\backend\AboutlController;
 use App\Http\Controllers\backend\MenuItemController;
+use App\Http\Controllers\backend\ContsController;
+
 
 
 
@@ -39,6 +41,7 @@ use App\Http\Controllers\backend\MenuItemController;
 // });
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+//Route::get('/homehero', [HomeController::class, 'hero'])->name('homehero');
 Route::get('/about', [AboutController::class, 'about'])->name('about'); //frontend
 Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
@@ -103,6 +106,14 @@ Route::get('/about/list', [AboutlController::class,'about_list'])->name('about.l
 Route::get('/about/edit/{id}', [AboutlController::class, 'edit'])->name('about.edit');
 Route::put('/about/update/{id}', [AboutlController::class, 'update'])->name('about.update');
 Route::delete('/about/delete/{id}', [AboutlController::class, 'destroy'])->name('about.destroy');
+
+Route::get('/contact/create', [ContsController::class,'contact_create'])->name('contact.create');;
+// Route::post('/about/store',[AboutlController::class,'about_store'])->name('about.store');
+Route::get('/contact/list', [ContsController::class,'contact_list'])->name('contact.list');
+// Route::get('/about/edit/{id}', [AboutlController::class, 'edit'])->name('about.edit');
+// Route::put('/about/update/{id}', [AboutlController::class, 'update'])->name('about.update');
+// Route::delete('/about/delete/{id}', [AboutlController::class, 'destroy'])->name('about.destroy');
+
 
 
 //service

@@ -33,7 +33,7 @@
                             value="{{ old('sub_title') }}"
                         >
 
-                        @error('name')
+                        @error('sub_title')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
@@ -52,10 +52,69 @@
                             value="{{ old('title_line_1') }}"
                         >
 
-                        @error('name')
+                        @error('title_line_1')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
+
+                     {{-- title_line_2 --}}
+                    <div class="form-group">
+                        <label class="form-label">
+                           Title Line 2
+                        </label>
+
+                        <input 
+                            type="text" 
+                            name="title_line_2"
+                            class="form-control"
+                            placeholder="Enter Title Line 1"
+                            value="{{ old('title_line_2') }}"
+                        >
+
+                        @error('title_line_2')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                     {{-- title_line_3 --}}
+                    <div class="form-group">
+                        <label class="form-label">
+                           Title Line 3
+                        </label>
+
+                        <input 
+                            type="text" 
+                            name="title_line_3"
+                            class="form-control"
+                            placeholder="Enter Title Line 3"
+                            value="{{ old('title_line_3') }}"
+                        >
+
+                        @error('title_line_3')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                     {{-- title_line_4 --}}
+                    <div class="form-group">
+                        <label class="form-label">
+                           Title Line 4
+                        </label>
+
+                        <input 
+                            type="text" 
+                            name="title_line_4"
+                            class="form-control"
+                            placeholder="Enter Title Line 1"
+                            value="{{ old('title_line_4') }}"
+                        >
+
+                        @error('title_line_4')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                     
 
                     {{-- Description --}}
                     <div class="form-group">

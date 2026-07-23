@@ -18,11 +18,11 @@ class Contactpage extends Model
          'call',
          'mobilenum',
          'email',
-         'eadrress',
-         'facebook',
-         'instagram',
-         'whatsapp',
-         'twitter',
-    ];
+         'eadrress',];
+    //      'facebook',
+    //      'instagram',
+    //      'whatsapp',
+    //      'twitter',
+    // ];
 }
 

@@ -85,6 +85,8 @@
                                <!-- <img src="{{ asset('images/'.$service->service_image) }}" width="80" alt="service_image"> -->
                                 </td>
 
+                                
+
 
                                 <td>{{ $service->name }}</td>
 
