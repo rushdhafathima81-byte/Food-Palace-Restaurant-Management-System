@@ -12,10 +12,10 @@
             <div class="relative flex justify-center">
 
                 <!-- Orange Circle -->
-                <div class="absolute w-40 h-40 bg-orange-500 rounded-full left-0 top-2 z-0"></div>
+                <!-- <div class="absolute w-40 h-40 bg-orange-500 rounded-full left-0 top-2 z-0"></div> -->
 
                 <!-- Black Circle -->
-                <div class="absolute w-48 h-48 bg-black rounded-full left-6 -top-4 z-0"></div>
+                <!-- <div class="absolute w-48 h-48 bg-black rounded-full left-6 -top-4 z-0"></div> -->
 
                 <!-- About Image -->
                 <img src="{{ $items->getImage() }}"
@@ -27,7 +27,7 @@
     @endif
 
         <div>
-            <h1 class="font-orelega text-5xl font-bold text-orange-500">
+            <h1 class="font-orelega text-5xl font-bold" style="color: orange;">
                 {{ $items->name1 }}
             </h1>
 

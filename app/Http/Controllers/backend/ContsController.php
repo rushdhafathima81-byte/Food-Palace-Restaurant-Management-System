@@ -5,6 +5,7 @@ namespace App\Http\Controllers\backend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ContactPage;
+use Illuminate\Support\Facades\File;
 
 class ContsController extends Controller
 {
@@ -28,119 +29,148 @@ class ContsController extends Controller
     }
 
     
-//     public function about_store(Request $request)
-// {
-//     //    dd($request->all());
-//     $request->validate([
-//         'name1' => 'required|string|max:255',
-//         'name2' => 'required|string|max:255',
-//         'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-//         'description' => 'required|string',
+    public function contact_store(Request $request)
+{
+      
+    //    dd($request->all());
+    $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'required|string',
+        'contact_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        'location' => 'required|string|max:255',
+        'street' => 'required|string|max:255',
+        'call' => 'required|string|max:255',
+        'mobilenum' => 'required|string|max:255',
+        'email' => 'required|string|max:255',
+        'eadrress' => 'required|string|max:255',
         
-//         'status' => 'required',
-//     ]);
+       
+    ]);
 
-//     $imageName = null;
+    $imageName = null;
 
-//     if ($request->hasFile('image')) {
-//     $imageName = time().'.'.$request->image->extension();
+    if ($request->hasFile('contact_image')) {
+    $imageName = time().'.'.$request->contact_image->extension();
 
     
-//         $request->image->move(
-//             public_path('images'),
-//             $imageName
-//         );
-//     }
+        $request->contact_image->move(
+            public_path('images'),
+            $imageName
+        );
+    }
 
-//     AboutPage::create([
+    ContactPage::create([
 
-//         'name1' => $request->name1,
+        'title' => $request->title,
 
-//         'name2' => $request->name2,
+        'description' => $request->description,
 
-//         'image' => $imageName,
+        'contact_image' => $imageName,
 
-//         'description' => $request->description,
+        'location' => $request->location,
+
+         'street' => $request->street,
+
+
+          'call' => $request->call,
+
+
+           'mobilenum' => $request->mobilenum,
+
+            'email' => $request->email,
+             'eadrress' => $request->eadrress,
+
 
         
 
     
 
-//         'status' => $request->status,
+        'status' => $request->status,
 
-//     ]);
+    ]);
 
 
-//     return redirect()
-//         ->route('about.list')
-//         ->with('success','About Page created successfully');
-// }
+    return redirect()
+        ->route('contact.list')
+        ->with('success','Contact Page created successfully');
+}
 
-//  public function edit($id)
-//     {
-//         $aboutitems = Aboutpage::findOrFail($id);
+ public function edit($id)
+    {
+        $contactlist = Contactpage::findOrFail($id);
 
-//         return view('dashboard.about.edit', compact('aboutitems'));
-//     }
+        return view('dashboard.contact.edit', compact('contactlist'));
+    }
 
-//     public function update(Request $request, $id)
-//     {
-//         $aboutitems = AboutPage::findOrFail($id);
+    public function update(Request $request, $id)
+    {
+        $contactlist = ContactPage::findOrFail($id);
 
-//         $request->validate([
-//             'name1' => 'required|string|max:255',
-//             'name2' => 'required|string|max:255',
-//             'description' => 'nullable|string',
-//             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-//             'status' => 'required'
-//         ]);
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'contact_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'location' => 'required|string|max:255',
+            'street' => 'required|string|max:255',
+            'call' => 'required|string|max:255',
+            'mobilenum' => 'required|string|max:255',
+            'email' => 'required|string|max:255',
+            'eadrress' => 'required|string|max:255',
+        
+        'status' => 'required',
+        ]);
 
-//         // Check if a new image is uploaded
-//         if ($request->hasFile('image')) {
+        // Check if a new image is uploaded
+        if ($request->hasFile('contact_image')) {
 
-//             // Delete old image
-//             if ($aboutitems->image && File::exists(public_path('images/' . $aboutitems->image))) {
-//                 File::delete(public_path('images/' . $aboutitems->image));
-//             }
+            // Delete old image
+            if ($contactlist->contact_image && File::exists(public_path('images/' . $contactlist->contact_image))) {
+                File::delete(public_path('images/' . $contactlist->contact_image));
+            }
 
-//             // Upload new image
-//             $imageName = time() . '.' . $request->image->extension();
+            // Upload new image
+            $imageName = time() . '.' . $request->contact_image->extension();
 
-//             $request->image->move(
-//                 public_path('images/'),
-//                 $imageName
-//             );
+            $request->contact_image->move(
+                public_path('images/'),
+                $imageName
+            );
 
-//             $aboutitems->image = $imageName;
-//         }
+            $contactlist->contact_image = $imageName;
+        }
 
-//         // Update other fields
-//         $aboutitems->name1 = $request->name1;
-//          $aboutitems->name2 = $request->name2;
-//         $aboutitems->description = $request->description;
-//         $aboutitems->status = $request->status;
+        // Update other fields
+        $contactlist->title = $request->title;
+        $contactlist->description = $request->description;
+        $contactlist->location = $request->location;
+        $contactlist->street = $request->street;
+        $contactlist->call = $request->call;
+        $contactlist->mobilenum = $request->mobilenum;
+        $contactlist->email = $request->email;
+        $contactlist->eadrress = $request->eadrress;
+        
 
-//         $aboutitems->save();
+        $contactlist->save();
 
-//         return redirect()
-//                 ->route('about.list')
-//                 ->with('success', 'AboutPage updated successfully.');
-//     }
+        return redirect()
+                ->route('contact.list')
+                ->with('success', 'ContactPage updated successfully.');
+    }
 
-//         public function destroy($id)
-//     {
-//         $aboutitems = AboutPage::findOrFail($id);
+        public function destroy($id)
+    {
+        $contactlist = ContactPage::findOrFail($id);
 
-//         // Delete image
-//         if ($aboutitems->image && File::exists(public_path('images/' . $aboutitems->image))) {
-//             File::delete(public_path('images/' . $aboutitems->image));
-//         }
+        // Delete image
+        if ($contactlist->contact_image && File::exists(public_path('images/' . $contactlist->contact_image))) {
+            File::delete(public_path('images/' . $contactlist->contact_image));
+        }
 
-//         // Delete record
-//         $aboutitems->delete();
+        // Delete record
+        $contactlist->delete();
 
-//         return redirect()
-//                 ->route('about.list')
-//                 ->with('success', 'About deleted successfully.');
-//     }
+        return redirect()
+                ->route('contact.list')
+                ->with('success', 'Contact deleted successfully.');
+    }
 }

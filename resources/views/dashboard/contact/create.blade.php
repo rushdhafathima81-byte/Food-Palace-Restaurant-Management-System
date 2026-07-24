@@ -9,13 +9,13 @@
 
             <div class="card-header d-flex justify-content-between">
                 <div class="header-title">
-                    <h4 class="card-title">Add HomeheroSection</h4>
+                    <h4 class="card-title">Add contactdetails</h4>
                 </div>
             </div>
 
             <div class="card-body">
 
-                <form action="{{ route('homehero.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('contact.store') }}" method="POST" enctype="multipart/form-data">
 
                     @csrf
 
@@ -49,7 +49,7 @@
                             name="description"
                             class="form-control"
                             rows="4"
-                            placeholder="Enter homehero description">{{ old('description') }}</textarea>
+                            placeholder="Enter contact description">{{ old('description') }}</textarea>
 
 
                         @error('description')
@@ -112,6 +112,25 @@
                         >
 
                         @error('street')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Call
+                        </label>
+
+                        <input
+                            type="text"
+                            name="call"
+                            class="form-control"
+                            placeholder="Enter Call"
+                            value="{{ old('call') }}"
+                        >
+
+                        @error('call')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
@@ -200,7 +219,7 @@
 
 
                     <button type="submit" class="btn btn-primary">
-                        Save Homehero
+                        Save Contact Details
                     </button>
 
 

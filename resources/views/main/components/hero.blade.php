@@ -47,9 +47,9 @@
 
                     <div class="relative flex justify-center">
 
-                        <div class="absolute w-40 h-40 bg-orange-500 rounded-full left-0 top-2 z-0"></div>
+                        <!-- <div class="absolute w-40 h-40 bg-orange-500 rounded-full left-0 top-2 z-0"></div>
 
-                        <div class="absolute w-48 h-48 bg-black rounded-full left-6 -top-4 z-0"></div>
+                        <div class="absolute w-48 h-48 bg-black rounded-full left-6 -top-4 z-0"></div> -->
 
 
                         <img src="{{ $hero->getImage() }}"

@@ -9,95 +9,31 @@
 
             <div class="card-header d-flex justify-content-between">
                 <div class="header-title">
-                    <h4 class="card-title">Edit Home Hero Section</h4>
+                    <h4 class="card-title">Edit Contact Section</h4>
                 </div>
             </div>
 
             <div class="card-body">
 
-                <form action="{{ route('homehero.update', $herosections->id) }}"
+                <form action="{{ route('contact.update', $contactlist->id) }}"
                       method="POST"
                       enctype="multipart/form-data">
 
                     @csrf
                     @method('PUT')
 
-                    {{-- Sub Title --}}
+                    {{-- Title --}}
                     <div class="form-group mb-3">
-                        <label class="form-label">Sub Title</label>
+                        <label class="form-label">Title</label>
 
                         <input
                             type="text"
-                            name="sub_title"
+                            name="title"
                             class="form-control"
                             placeholder="Enter Sub Title"
-                            value="{{ old('sub_title', $herosections->sub_title) }}">
+                            value="{{ old('title', $contactlist->sub_title) }}">
 
-                        @error('sub_title')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    {{-- Title Line 1 --}}
-                    <div class="form-group mb-3">
-                        <label class="form-label">Title Line 1</label>
-
-                        <input
-                            type="text"
-                            name="title_line_1"
-                            class="form-control"
-                            placeholder="Enter Title Line 1"
-                            value="{{ old('title_line_1', $herosections->title_line_1) }}">
-
-                        @error('title_line_1')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    {{-- Title Line 2 --}}
-                    <div class="form-group mb-3">
-                        <label class="form-label">Title Line 1</label>
-
-                        <input
-                            type="text"
-                            name="title_line_2"
-                            class="form-control"
-                            placeholder="Enter Title Line 2"
-                            value="{{ old('title_line_2', $herosections->title_line_1) }}">
-
-                        @error('title_line_2')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    {{-- Title Line 3--}}
-                    <div class="form-group mb-3">
-                        <label class="form-label">Title Line 3</label>
-
-                        <input
-                            type="text"
-                            name="title_line_3"
-                            class="form-control"
-                            placeholder="Enter Title Line 3"
-                            value="{{ old('title_line_3', $herosections->title_line_3) }}">
-
-                        @error('title_line_3')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    {{-- Title Line 4 --}}
-                    <div class="form-group mb-3">
-                        <label class="form-label">Title Line 4</label>
-
-                        <input
-                            type="text"
-                            name="title_line_4"
-                            class="form-control"
-                            placeholder="Enter Title Line 4"
-                            value="{{ old('title_line_1', $herosections->title_line_4) }}">
-
-                        @error('title_line_4')
+                        @error('title')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
@@ -110,52 +46,122 @@
                             name="description"
                             class="form-control"
                             rows="4"
-                            placeholder="Enter Description">{{ old('description', $herosections->description) }}</textarea>
+                            placeholder="Enter Description">{{ old('description', $contactlist->description) }}</textarea>
 
                         @error('description')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    {{-- Button Text --}}
+
+
+                    {{-- Location --}}
                     <div class="form-group mb-3">
-                        <label class="form-label">Button Text</label>
+                        <label class="form-label">Location</label>
 
                         <input
                             type="text"
-                            name="button_text"
+                            name="location"
                             class="form-control"
-                            placeholder="Enter Button Text"
-                            value="{{ old('button_text', $herosections->button_text) }}">
+                            placeholder="Enter Title Line 1"
+                            value="{{ old('location', $contactlist->location) }}">
 
-                        @error('button_text')
+                        @error('location')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    {{-- Button Link --}}
+                    {{-- Street --}}
                     <div class="form-group mb-3">
-                        <label class="form-label">Button Link</label>
+                        <label class="form-label">Title Line 1</label>
 
                         <input
-                            type="url"
-                            name="button_link"
+                            type="text"
+                            name="street"
                             class="form-control"
-                            placeholder="https://example.com"
-                            value="{{ old('button_link', $herosections->button_link) }}">
+                            placeholder="Enter Street"
+                            value="{{ old('street', $contactlist->street) }}">
 
-                        @error('button_link')
+                        @error('street')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
+
+                    {{-- Call--}}
+                    <div class="form-group mb-3">
+                        <label class="form-label"> Call </label>
+
+                        <input
+                            type="text"
+                            name="call"
+                            class="form-control"
+                            placeholder="Enter Call"
+                            value="{{ old('call', $contactlist->call) }}">
+
+                        @error('call')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- mobilenum --}}
+                    <div class="form-group mb-3">
+                        <label class="form-label">mobilenum</label>
+
+                        <input
+                            type="text"
+                            name="mobilenum"
+                            class="form-control"
+                            placeholder="Enter Title Line 4"
+                            value="{{ old('mobilenum', $contactlist->mobilenum) }}">
+
+                        @error('mobilenum')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                     {{-- email --}}
+                    <div class="form-group mb-3">
+                        <label class="form-label">email</label>
+
+                        <input
+                            type="text"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter email"
+                            value="{{ old('email', $contactlist->email) }}">
+
+                        @error('email')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                     {{-- eadrress --}}
+                    <div class="form-group mb-3">
+                        <label class="form-label">eadrress</label>
+
+                        <input
+                            type="text"
+                            name="eadrress"
+                            class="form-control"
+                            placeholder="Enter Title Line 4"
+                            value="{{ old('eadrress', $contactlist->eadrress) }}">
+
+                        @error('eadrress')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    
+
+                    
 
                     {{-- Current Image --}}
                     <div class="form-group mb-3">
                         <label class="form-label">Current Image</label>
                         <br>
 
-                        @if($herosections->hero_image)
-                            <img src="{{ asset('images/'.$herosections->hero_image) }}"
+                        @if($contactlist->contact_image)
+                            <img src="{{ asset('images/'.$contactlist->contact_image) }}"
                                  width="120"
                                  class="img-thumbnail">
                         @else
@@ -171,14 +177,14 @@
 
                         <input
                             type="file"
-                            name="hero_image"
+                            name="contact_image"
                             class="form-control">
 
                         <small class="text-muted">
                             Leave empty if you don't want to change the image.
                         </small>
 
-                        @error('hero_image')
+                        @error('contact_image')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
@@ -188,21 +194,21 @@
                         <label class="form-label">Status</label>
 
                         <select name="status" class="form-control">
-                            <option value="1" {{ $herosections->status == 1 ? 'selected' : '' }}>
+                            <option value="1" {{ $contactlist->status == 1 ? 'selected' : '' }}>
                                 Active
                             </option>
 
-                            <option value="0" {{ $herosections->status == 0 ? 'selected' : '' }}>
+                            <option value="0" {{ $contactlist->status == 0 ? 'selected' : '' }}>
                                 Inactive
                             </option>
                         </select>
                     </div>
 
                     <button type="submit" class="btn btn-primary">
-                        Update Home Hero
+                        Update Contact Page
                     </button>
 
-                    <a href="{{ route('homehero.list') }}" class="btn btn-danger">
+                    <a href="{{ route('contact.list') }}" class="btn btn-danger">
                         Cancel
                     </a>
 
