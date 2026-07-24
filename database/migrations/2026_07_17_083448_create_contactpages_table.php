@@ -23,10 +23,7 @@ return new class extends Migration
             $table->string('mobilenum');
             $table->string('email');
             $table->string('eadrress');
-            $table->string('facebook');
-            $table->string('instagram');
-            $table->string('whatsapp');
-            $table->string('twitter');
+             
             $table->timestamps();
         });
     }

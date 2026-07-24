@@ -7,11 +7,11 @@
         <div class="card">
             <div class="card-header d-flex justify-content-between flex-wrap">
                 <div class="header-title">
-                    <h4 class="card-title mb-0">Homehero</h4>
+                    <h4 class="card-title mb-0">Contact</h4>
                 </div>
                 <div class="">
                    
-                    <a href="{{ url('/homehero/create') }}" class="text-center btn btn-primary btn-icon mt-lg-0 mt-md-0 mt-3">
+                    <a href="{{ url('/contact/create') }}" class="text-center btn btn-primary btn-icon mt-lg-0 mt-md-0 mt-3">
                         <i class="btn-inner">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -63,15 +63,17 @@
                 <table class="table table-bordered">
                     <thead>
                         <tr>
+                            
+                            <th>Title</th>
+                            <th>description</th>
                             <th>Image</th>
-                            <th>Sub Title</th>
-                            <th>Name1</th>
-                            <th>Name2</th>
-                            <th>Name3</th>
-                            <th>Name4</th>
-                            <th>Description</th>
-                            <th>Button Text</th>
-                            <th>Button Link</th>
+                            <th>location</th>
+                            <th>street</th>
+                            <th>call</th>
+                            <th>mobilenum</th>
+                            <th>email</th>
+                            <th>eadrress</th>
+                            
                             <th>Status</th>
                             <th>Created Date</th>
                             <th>Actions</th>
@@ -134,7 +136,7 @@
                                 <td>
                                      <!-- Edit -->
 
-                                    <!-- <a href="{{ route('contact.edit',$hero->id) }}" -->
+                                    <a href="{{ route('contact.edit',$cont->id) }}"
                                         class="btn btn-sm btn-icon text-primary"
                                         data-bs-toggle="tooltip"
                                         title="Edit">
@@ -165,7 +167,7 @@
 
                                     <!-- Delete -->
 
-                                    <!-- <form action="{{ route('homehero.destroy',$hero->id) }}" -->
+                                    <form action="{{ route('contact.destroy',$cont->id) }}"
                                         method="POST"
                                         class="delete-form d-inline">
 

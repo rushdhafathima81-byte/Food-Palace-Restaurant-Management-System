@@ -3,12 +3,24 @@
 @section('content')
 <section class="relative h-[320px]">
 
-    <img src="{{ asset('dummy/foodbanner.jpg') }}"
+@forelse($contactlist as $cont)
+    <!-- <img src="{{ asset('dummy/foodbanner.jpg') }}"
          class="w-full h-full object-cover">
 
     <div class="absolute inset-0 bg-black/50"></div>
 
-    <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-5">
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-5"> -->
+
+            @if(!empty($cont->getImage()))
+                <img src="{{ $cont->getImage() }}"
+                    alt="About Image"
+                    class="w-full h-full object-cover"
+                    data-aos="fade-in">
+
+                <div class="absolute inset-0 bg-black/50"></div>
+
+                
+           @endif
 
         <!-- <h1 class="text-4xl font-bold uppercase">
             Contact Us
@@ -16,9 +28,9 @@
         <!-- <h2 class="font-fresca text-4xl font-bold">
             Contact Us
         </h2> -->
-
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-5">
         <h1 class="font-fresca text-4xl font-bold uppercase">
-            Contact Us
+            {{ $cont->title }}
         </h1>
 
         <!-- <p class="mt-4 max-w-3xl text-center text-sm md:text-base">
@@ -26,8 +38,7 @@
             Contact Food Palace using the information below or send us a message.
         </p> -->
         <p class="font-frank text-lg text-gray-200 leading-8 mt-4 max-w-3xl text-center">
-            Have a question, reservation, or feedback? We'd love to hear from you.
-            Contact Food Palace using the information below or send us a message.
+           {{ $cont->description }}
         </p>
 
     </div>
@@ -41,22 +52,22 @@
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 shadow-xl rounded-lg overflow-hidden">
 
             <!-- Left Card -->
-            <div class="bg-orange-500 text-white p-10">
+            <div class="bg-orange-500 text-white p-6">
 
                 <h2 class="text-3xl font-bold mb-8">
                     GET IN TOUCH
                 </h2>
-        <div class="space-y-8">
+        <div class="space-y4">
 
     <!-- Office -->
         <div class="flex items-start gap-4">
             <i class="fa-solid fa-location-dot text-2xl mt-1"></i>
 
             <div>
-                <h3 class="font-bold text-lg">Our Office</h3>
+                <h3 class="font-bold text-lg">{{ $cont->location }}</h3>
 
                 <p class="mt-2">
-                    245 Food Street <br>
+                    {{ $cont->street }}<br>
                     Colombo, Sri Lanka
                 </p>
             </div>
@@ -67,10 +78,10 @@
             <i class="fa-solid fa-phone text-2xl mt-1"></i>
 
             <div>
-                <h3 class="font-bold text-lg">Call Us</h3>
+                <h3 class="font-bold text-lg">{{ $cont->call }}</h3>
 
                 <p class="mt-2">
-                    +94 77 123 4567
+                  {{ $cont->mobilenum }}
                 </p>
             </div>
         </div>
@@ -80,10 +91,10 @@
             <i class="fa-solid fa-envelope text-2xl mt-1"></i>
 
             <div>
-                <h3 class="font-bold text-lg">Email Us</h3>
+                <h3 class="font-bold text-lg">{{ $cont->email }}</h3>
 
                 <p class="mt-2">
-                    foodpalace@gmail.com
+                    {{ $cont->eadrress }}
                 </p>
             </div>
         </div>
@@ -126,9 +137,15 @@
 
     </div>
 
+@empty
 
+<h2 class="text-center text-red-500 text-2xl">
+    No records found
+</h2>
+
+@endforelse
     <!-- Right Card -->
-    <div class="bg-white p-10">
+    <div class="bg-white p-8">
 
         <h2 class="text-3xl font-bold text-orange-500 mb-8">
             SEND US MESSAGE

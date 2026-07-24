@@ -7,6 +7,8 @@
     @include('main.components.ourservices', [
     'servicesections' => $servicesections])
     @include('main.components.testimonial')
-    @include('main.components.contact')
+   
+     @include('main.components.contact', [
+    'contactlist' => $contactlist])
 
 @endsection

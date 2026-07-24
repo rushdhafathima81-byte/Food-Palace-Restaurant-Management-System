@@ -108,11 +108,11 @@ Route::put('/about/update/{id}', [AboutlController::class, 'update'])->name('abo
 Route::delete('/about/delete/{id}', [AboutlController::class, 'destroy'])->name('about.destroy');
 
 Route::get('/contact/create', [ContsController::class,'contact_create'])->name('contact.create');;
-// Route::post('/about/store',[AboutlController::class,'about_store'])->name('about.store');
+Route::post('/contact/store',[ContsController::class,'contact_store'])->name('contact.store');
 Route::get('/contact/list', [ContsController::class,'contact_list'])->name('contact.list');
-// Route::get('/about/edit/{id}', [AboutlController::class, 'edit'])->name('about.edit');
-// Route::put('/about/update/{id}', [AboutlController::class, 'update'])->name('about.update');
-// Route::delete('/about/delete/{id}', [AboutlController::class, 'destroy'])->name('about.destroy');
+Route::get('/contact/edit/{id}', [ContsController::class, 'edit'])->name('contact.edit');
+Route::put('/contact/update/{id}', [ContsController::class, 'update'])->name('contact.update');
+Route::delete('/contact/delete/{id}', [ContsController::class, 'destroy'])->name('contact.destroy');
 
 
 
