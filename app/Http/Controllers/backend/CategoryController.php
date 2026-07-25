@@ -14,7 +14,7 @@ class CategoryController extends Controller
     public function list()
     {
         $categories = Category::all();
-
+        
         return view('dashboard.categories.list', compact('categories'));
     }
 

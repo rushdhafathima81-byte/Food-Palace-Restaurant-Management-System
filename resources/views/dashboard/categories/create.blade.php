@@ -9,7 +9,7 @@
 
             <div class="card-header d-flex justify-content-between">
                 <div class="header-title">
-                    <h4 class="card-title">Add Menu</h4>
+                    <h4 class="card-title">Add Category</h4>
                 </div>
             </div>
 
@@ -19,17 +19,17 @@
 
                     @csrf
 
-                    {{-- Menu Name --}}
+                    {{-- Category Name --}}
                     <div class="form-group">
                         <label class="form-label">
-                            Menu Name
+                            Category Name
                         </label>
 
                         <input 
                             type="text" 
                             name="name"
                             class="form-control"
-                            placeholder="Enter menu name"
+                            placeholder="Enter category name"
                             value="{{ old('name') }}"
                         >
 
@@ -39,10 +39,10 @@
                     </div>
 
 
-                    {{-- Menu Image --}}
+                    {{-- Category Image --}}
                     <div class="form-group">
                         <label class="form-label">
-                            menu Image
+                            Category Image
                         </label>
 
                         <input 
@@ -67,7 +67,7 @@
                             name="description"
                             class="form-control"
                             rows="4"
-                            placeholder="Enter menu description">{{ old('description') }}</textarea>
+                            placeholder="Enter category description">{{ old('description') }}</textarea>
 
 
                         @error('description')
@@ -100,7 +100,7 @@
 
 
                     <button type="submit" class="btn btn-primary">
-                        Save menu
+                        Save category
                     </button>
 
 

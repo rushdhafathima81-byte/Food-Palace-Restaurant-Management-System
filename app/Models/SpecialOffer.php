@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Category;
+use App\Models\MenuItem;
+
 use Illuminate\Database\Eloquent\Model;
 
 class SpecialOffer extends Model

@@ -644,8 +644,13 @@
                                 <span class="item-name">Menu items</span>
                             </a>
                         </li>
+<<<<<<< Updated upstream
                         <li class="nav-item">
                             <a class="nav-link" href="{{ url('/menuhero/list') }}">
+=======
+                        <!-- <li class="nav-item">
+                            <a class="nav-link" href="#">
+>>>>>>> Stashed changes
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -662,7 +667,7 @@
                                 </i>
                                 <span class="item-name">page settings</span>
                             </a>
-                        </li>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link" href="{{ url('/specialoffers/list') }}">
                                 <i class="icon">
@@ -680,7 +685,11 @@
                             </a>
                         </li>
                         <li class="nav-item">
+<<<<<<< Updated upstream
                             <a class="nav-link" href="/combomeals/list">
+=======
+                            <a class="nav-link" href="{{ url('/combomeals/list') }}">
+>>>>>>> Stashed changes
                                 <i class="icon">
                                         <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
