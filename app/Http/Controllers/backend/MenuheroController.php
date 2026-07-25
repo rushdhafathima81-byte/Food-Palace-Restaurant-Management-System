@@ -3,32 +3,21 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
-use App\Models\HeroSection;
+use App\Models\MenuHero;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
 class MenuheroController extends Controller
 {
-//    public function menuhero()
-//     {
-        
-//         return view ('dashboard.menuhero.create');
-//     }  
-
-//     public function menuhero_list()
-//     {
-        
-//         return view ('dashboard.menuhero.list');
-//     }  
 
     
 
     // Show all Hero Sections
     public function menuhero_list()
     {
-        $herosections = HeroSection::all();
+        $menuheros = MenuHero::all();
 
-        return view('dashboard.menuhero.list', compact('herosections'));
+        return view('dashboard.menuhero.list', compact('menuheros'));
     }
 
     // Show create form
@@ -63,26 +52,26 @@ if ($request->hasFile('hero_image')) {
     );
 }
 
-HeroSection::create([
+    MenuHero::create([
 
-    'sub_title' => $request->sub_title,
+        'sub_title' => $request->sub_title,
 
-    'title_line_1' => $request->title_line_1,
+        'title_line_1' => $request->title_line_1,
 
-    'description' => $request->description,
+        'description' => $request->description,
 
-    'button_text' => $request->button_text,
+        'button_text' => $request->button_text,
 
-    'button_link' => $request->button_link,
-    
+        'button_link' => $request->button_link,
+        
 
-    'hero_image' => $imageName,
+        'hero_image' => $imageName,
 
-    'status' => $request->status,
+        'status' => $request->status,
 
-]);
+    ]);
 
-    // HeroSection::create([
+    // MenuHero::create([
 
     //     'sub_title' => $request->sub_title,
 
@@ -110,14 +99,14 @@ HeroSection::create([
 
  public function edit($id)
     {
-        $herosections = HeroSection::findOrFail($id);
+        $MenuHero = MenuHero::findOrFail($id);
 
-        return view('dashboard.menuhero.edit', compact('herosections'));
+        return view('dashboard.menuhero.edit', compact('MenuHero'));
     }
 
     public function update(Request $request, $id)
     {
-        $herosections = HeroSection::findOrFail($id);
+        $MenuHero = MenuHero::findOrFail($id);
 
         $request->validate([
             'sub_title' => 'required|string|max:255',
@@ -133,8 +122,8 @@ HeroSection::create([
         if ($request->hasFile('image')) {
 
             // Delete old image
-            if ($herosections->image && File::exists(public_path('images/' . $herosections->image))) {
-                File::delete(public_path('images/' . $herosections->image));
+            if ($MenuHero->image && File::exists(public_path('images/' . $MenuHero->image))) {
+                File::delete(public_path('images/' . $MenuHero->image));
             }
 
             // Upload new image
@@ -145,35 +134,35 @@ HeroSection::create([
                 $imageName
             );
 
-            $herosections->image = $imageName;
+            $MenuHero->image = $imageName;
         }
 
         // Update other fields
-        $herosections->sub_title = $request->sub_title;
-        $herosections->title_line_1 = $request->title_line_1;
-        $herosections->description = $request->description;
-        $herosections->button_text = $request->button_text;
-        $herosections->button_link = $request->button_link;
-        $herosections->status = $request->status;
+        $MenuHero->sub_title = $request->sub_title;
+        $MenuHero->title_line_1 = $request->title_line_1;
+        $MenuHero->description = $request->description;
+        $MenuHero->button_text = $request->button_text;
+        $MenuHero->button_link = $request->button_link;
+        $MenuHero->status = $request->status;
 
-        $herosections->save();
+        $MenuHero->save();
 
         return redirect()
                 ->route('menuhero.list')
-                ->with('success', 'Herosections updated successfully.');
+                ->with('success', 'Menuhero updated successfully.');
     }
 
         public function destroy($id)
     {
-        $herosections = HeroSection::findOrFail($id);
+        $MenuHero = MenuHero::findOrFail($id);
 
         // Delete image
-        if ($herosections->image && File::exists(public_path('images/' . $herosections->image))) {
-            File::delete(public_path('images/' . $herosections->image));
+        if ($MenuHero->image && File::exists(public_path('images/' . $MenuHero->image))) {
+            File::delete(public_path('images/' . $MenuHero->image));
         }
 
         // Delete record
-        $herosections->delete();
+        $MenuHero->delete();
 
         return redirect()
                 ->route('menuhero.list')
