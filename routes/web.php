@@ -20,7 +20,6 @@ use App\Http\Controllers\dashboard\ProfileController;
 
 
 use App\Http\Controllers\backend\SpecialOfferController;
-use App\Http\Controllers\backend\ComboMealController;
 
 
 
@@ -36,7 +35,6 @@ use App\Http\Controllers\backend\MenuheroController;
 
 
 use App\Http\Controllers\backend\ContsController;
-use App\Http\Controllers\Backend\MenuheroController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -176,19 +174,6 @@ Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'des
     Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
     Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
 
-Route::get('/combomeals/list', [ComboMealController::class,'list'])->name('combomeals.list');
-Route::get('/combomeals/create',[ComboMealController::class,'create'])->name('combomeals.create');
-Route::post('/combomeals/store',[ComboMealController::class,'store'])->name('combomeals.store');
-Route::get('/combomeals/edit/{id}', [ComboMealController::class,'edit'])->name('combomeals.edit');
-Route::put('/combomeals/update/{id}', [ComboMealController::class,'update'])->name('combomeals.update');
-Route::delete('/combomeals/delete/{id}', [ComboMealController::class,'destroy'])->name('combomeals.destroy');
-
-Route::get('/menuhero/create', [MenuheroController::class,'menuhero_create'])->name('menuhero.create');;
-Route::post('/menuhero/store',[MenuheroController::class,'menuhero_store'])->name('menuhero.store');
-Route::get('/menuhero/list', [MenuheroController::class,'menuhero_list'])->name('menuhero.list');
-Route::get('/menuhero/edit/{id}', [MenuheroController::class, 'edit'])->name('menuhero.edit');
-Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
-Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
 
 
 
