@@ -916,7 +916,10 @@
                         </ul>
                     </li> -->
                 </ul>
-                <!-- Sidebar Menu End -->        </div>
+
+                
+                <!-- Sidebar Menu End -->        
+            </div>
         </div>
         <div class="sidebar-footer"></div>
     </aside>
