@@ -31,12 +31,9 @@ use App\Http\Controllers\backend\CategoryController;
 use App\Http\Controllers\backend\TestimonialController;
 use App\Http\Controllers\backend\AboutlController;
 use App\Http\Controllers\backend\MenuItemController;
-<<<<<<< Updated upstream
 use App\Http\Controllers\backend\ComboMealController;
-=======
 use App\Http\Controllers\backend\MenuheroController;
 
->>>>>>> Stashed changes
 
 use App\Http\Controllers\backend\ContsController;
 use App\Http\Controllers\Backend\MenuheroController;
@@ -165,7 +162,6 @@ Route::put('/specialoffers/update/{id}', [SpecialOfferController::class, 'update
 Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'destroy'])->name('specialoffers.destroy');
 
 
-<<<<<<< Updated upstream
     Route::get('/combomeals/create', [ComboMealController::class, 'create'])->name('combomeals.create');
     Route::post('/combomeals/store', [ComboMealController::class, 'store'])->name('combomeals.store');
     Route::get('/combomeals/list', [ComboMealController::class, 'list'])->name('combomeals.list');
@@ -180,7 +176,6 @@ Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'des
     Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
     Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
 
-=======
 Route::get('/combomeals/list', [ComboMealController::class,'list'])->name('combomeals.list');
 Route::get('/combomeals/create',[ComboMealController::class,'create'])->name('combomeals.create');
 Route::post('/combomeals/store',[ComboMealController::class,'store'])->name('combomeals.store');
@@ -199,6 +194,5 @@ Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->
 
 
     
->>>>>>> Stashed changes
 });
 
