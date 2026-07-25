@@ -30,4 +30,12 @@ class MenuItem extends Model
             'special_offer_menu_item'
         );
     }
+
+    public function comboMeals()
+    {
+        return $this->belongsToMany(
+            ComboMeal::class,
+            'combo_meal_menu_item'
+        );
+    }
 }
