@@ -9,6 +9,7 @@ use App\Models\HeroSection;
 use App\Models\Services;
 use App\Models\Testimonial;
 use App\Models\ContactPage;
+use App\Models\MenuItem;
 
 class HomeController extends Controller
 {
@@ -21,6 +22,7 @@ class HomeController extends Controller
     {
         
     $herossections = HeroSection::where('status',1)->get();
+    $menuItems = MenuItem::where('status', 1)->latest()->take(4)->get();
 
     $servicesections = Services::where('status',1)->get();
 
@@ -28,7 +30,7 @@ class HomeController extends Controller
 
    $contactlist = ContactPage::where('status',1)->get();
      
-    return view('main.home', compact('herossections','servicesections','testimonial','contactlist'));
+    return view('main.home', compact('herossections','servicesections','testimonial','contactlist','menuItems'));
    }
 
 
