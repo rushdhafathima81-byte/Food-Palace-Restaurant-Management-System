@@ -6,6 +6,7 @@ use App\Http\Controllers\main\AboutController;
 use App\Http\Controllers\main\ContactController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\main\MenuController;
+use App\Http\Controllers\main\ProductdetailsController;
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -36,15 +37,15 @@ use App\Http\Controllers\backend\MenuheroController;
 
 use App\Http\Controllers\backend\ContsController;
 
-// Route::get('/', function () {
-//     return view('welcome');
+// Route::get('/productdetails', function () {
+//     return view('main.productdetails');
 // });
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 //Route::get('/homehero', [HomeController::class, 'hero'])->name('homehero');
 Route::get('/about', [AboutController::class, 'about'])->name('about'); //frontend
 Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
-Route::get('/services', [HomeController::class, 'services'])->name('services');
+Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // Route::get('/contact_form', function () {
 //     return view('contact_form');
