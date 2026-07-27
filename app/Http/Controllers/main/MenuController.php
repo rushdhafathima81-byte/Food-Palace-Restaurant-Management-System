@@ -7,6 +7,8 @@ use App\Models\Category;
 use App\Models\MenuItem;
 use App\Models\SpecialOffer;
 use App\Models\ComboMeal;
+use App\Models\Menuhero;
+
 
 class MenuController extends Controller
 {
@@ -31,11 +33,15 @@ class MenuController extends Controller
                         ->where('status', 'active')
                         ->get();
 
+        $menuheros = Menuhero::where('status', 1)->latest()->first();
+                
+
         return view('main.menu', compact(
             'categories',
             'menuItems',
             'specialOffers',
-            'comboMeals'
+            'comboMeals',
+            'menuheros'
         ));
     }
 }

@@ -9,7 +9,7 @@
 
             <div class="card-header d-flex justify-content-between">
                 <div class="header-title">
-                    <h4 class="card-title">Add MenuheroSection</h4>
+                    <h4 class="card-title">Add Menu Hero</h4>
                 </div>
             </div>
 
@@ -19,26 +19,26 @@
 
                     @csrf
 
-                    {{-- sub_title --}}
+                    {{-- Menu Hero Name --}}
                     <div class="form-group">
                         <label class="form-label">
-                           Sub Title
+                            Menu Hero Name
                         </label>
 
                         <input 
                             type="text" 
                             name="sub_title"
                             class="form-control"
-                            placeholder="Enter Sub Title"
+                            placeholder="Enter menu hero sub title"
                             value="{{ old('sub_title') }}"
                         >
 
-                        @error('name')
+                        @error('sub_title')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
 
-                     {{-- title_line_1 --}}
+                    {{-- title_line_1 --}}
                     <div class="form-group">
                         <label class="form-label">
                            Title Line 1
@@ -52,35 +52,16 @@
                             value="{{ old('title_line_1') }}"
                         >
 
-                        @error('name')
+                        @error('title_line_1')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    {{-- Description --}}
+
+                    {{-- Menu Hero Image --}}
                     <div class="form-group">
                         <label class="form-label">
-                            Description
-                        </label>
-
-                        <textarea 
-                            name="description"
-                            class="form-control"
-                            rows="4"
-                            placeholder="Enter homehero description">{{ old('description') }}</textarea>
-
-
-                        @error('description')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
-
-                    </div>                    
-
-                    
-                    {{-- menuhero_image --}}
-                    <div class="form-group">
-                        <label class="form-label">
-                            Menuhero Image
+                            Menu Hero Image
                         </label>
 
                         <input 
@@ -95,7 +76,24 @@
                     </div>
 
 
-                    
+                    {{-- Description --}}
+                    <div class="form-group">
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <textarea 
+                            name="description"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Enter menu hero description">{{ old('description') }}</textarea>
+
+
+                        @error('description')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+
+                    </div>
 
 
                     {{-- Status --}}
@@ -121,11 +119,11 @@
 
 
                     <button type="submit" class="btn btn-primary">
-                        Save Menuhero
+                        Save menu hero
                     </button>
 
 
-                    <a href="#" 
+                    <a href="{{ route('menuhero.list') }}" 
                        class="btn btn-danger">
                         Cancel
                     </a>
