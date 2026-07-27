@@ -4,124 +4,130 @@
 
 <div class="row">
     <div class="col-sm-12">
+
         <div class="card">
+
             <div class="card-header d-flex justify-content-between flex-wrap">
+
                 <div class="header-title">
-                    <h4 class="card-title mb-0">Menu Hero</h4>
+                    <h4 class="card-title mb-0">Menu Heroes</h4>
                 </div>
-                <div class="">
-                   
-                    <a href="{{ url('/menuhero/create') }}" class="text-center btn btn-primary btn-icon mt-lg-0 mt-md-0 mt-3">
+
+                <div>
+                    <!-- <a href="{{ route('menuhero.create') }}" class="btn btn-primary btn-icon mt-3 mt-md-0">
                         <i class="btn-inner">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
                                     d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+
                             </svg>
                         </i>
+
                         <span>Create</span>
-                    </a>
-                    <div class="modal fade" id="staticBackdrop-1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="staticBackdropLabel">Add new role</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="form-group">
-                                        <label for="email" class="form-label">role title</label>
-                                        <input type="email" class="form-control" id="email" aria-describedby="email" placeholder="Role Title">
-                                    </div>
-                                    <div>
-                                        <span>status</span>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
-                                            <label class="form-check-label" for="exampleRadios2">
-                                                yes
-                                            </label>
-                                        </div>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
-                                            <label class="form-check-label" for="exampleRadios2">
-                                                no
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="text-start mt-2">
-                                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save</button>
-                                        <button type="button" class="btn btn-danger">Cancel</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+                    </a> -->
                 </div>
+
             </div>
+
             <div class="card-body">
+
                 <div class="table-responsive">
 
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Image</th>
-                            <th>Name1</th>
-                            <th>Name2</th>
-                            <th>Description</th>
-                            <th>Status</th>
-                            <th>Created Date</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+                    <table class="table table-bordered align-middle">
 
-                    <tbody>
-                       
+                        <thead>
 
-                                @foreach($herosections as $hero)
+                            <tr>
 
-                                <tr>
+                                <th width="60">ID</th>
+
+                                <th width="90">Image</th>
+
+                                <th>Name1</th>
+                                <th>Name2</th>
+                                <th>Description</th>
+                                <th width="120">Status</th>
+                                <th width="180">Created Date</th>
+                                <th width="140">Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @forelse($menuheros as $menuheros)
+
+                            <tr>
 
                                 <td>
-                               <img src="{{ asset('images/'.$hero->hero_image) }}" width="80" alt="Hero Image">
+                                    {{ $menuheros->id }}
                                 </td>
 
-
-                                <td>{{ $hero->sub_title }}</td>
-
-                                <td>{{ $hero->title_line_1 }}</td>
-
-                                <td>{{ $hero->description }}</td>
-
-                                <td>{{ $hero->button_text }}</td>
-
-                                <td>{{ $hero->button_link }}</td>
-
-
                                 <td>
 
-                                @if($hero->status == 1)
+                                    @if($menuheros->menuhero_image)
 
-                                <span class="badge bg-success">
-                                Active
-                                </span>
+                                        <img src="{{ asset('dumy/'.$menuheros->menuhero_image) }}"
+                                            width="60"
+                                            height="60"
+                                            class="rounded border">
 
-                                @else
+                                    @else
 
-                                <span class="badge bg-danger">
-                                Inactive
-                                </span>
+                                        <img src="#"
+                                            width="60"
+                                            height="60"
+                                            class="rounded border">
 
-                                @endif
+                                    @endif
 
                                 </td>
 
-
                                 <td>
-                                {{ $hero->created_at->format('Y-m-d') }}
+                                    {{ $menuheros->sub_title }}
                                 </td>
-                                <td>
-                                     <!-- Edit -->
 
-                                    <a href="{{ route('homehero.edit',$hero->id) }}"
+                                
+                                <td>
+                                    {{ $menuheros->title_line_1 }}
+                                </td>
+
+                                <td>
+                                    {{ Str::limit($menuheros->description,50) }}
+                                </td>
+
+                                <td>
+
+                                    @if($menuheros->status)
+
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                    @else
+
+                                        <span class="badge bg-danger">
+                                            Inactive
+                                        </span>
+
+                                    @endif
+
+                                </td>
+
+                                <td>
+                                    {{ $menuheros->created_at->format('d M Y') }}
+                                </td>
+
+                                <td>
+
+                                    <!-- Edit -->
+
+                                    <a href="{{ route('menuhero.edit',$menuheros->id) }}"
                                         class="btn btn-sm btn-icon text-primary"
                                         data-bs-toggle="tooltip"
                                         title="Edit">
@@ -152,7 +158,7 @@
 
                                     <!-- Delete -->
 
-                                    <form action="{{ route('homehero.destroy',$hero->id) }}"
+                                    <form action="{{ route('menuhero.destroy',$menuheros->id) }}"
                                         method="POST"
                                         class="delete-form d-inline">
 
@@ -189,21 +195,36 @@
                                         </button>
 
                                     </form>
-                                    </td>
-                             </tr>
 
-                              
-                            @endforeach  
-                    </tbody>
-                </table>
-                    
-                    
+                                </td>
 
-                    
+                            </tr>
+
+                            @empty
+
+                            <tr>
+
+                                <td colspan="7" class="text-center text-muted py-4">
+
+                                    No menu heroes Found
+
+                                </td>
+
+                            </tr>
+
+                            @endforelse
+
+                        </tbody>
+
+                    </table>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
 </div>
-      </div>
+
 @endsection

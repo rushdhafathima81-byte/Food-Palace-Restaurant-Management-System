@@ -12,22 +12,46 @@
 }
 </style>
 
+{{-- ============================= HERO SECTION ============================= --}}
+@if($menuheros)
+>>>>>>> Stashed changes
 <section class="relative w-full h-130 md:h-140 overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop"
+    <img src="{{ $menuheros->getImage() }}"
          alt="Fantastic Food"
          class="absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-black/40"></div>
 
     <div class="relative z-10 h-full flex flex-col justify-center px-6 md:px-16 max-w-3xl">
         <h1 class="text-white font-extrabold text-4xl md:text-6xl leading-tight mb-4">
-            In the perfect space,<br class="hidden md:block"> fantastic food
+            {{ $menuheros->sub_title }},<br class="hidden md:block"> {{ $menuheros->title_line_1 }}
         </h1>
         <p class="text-white/90 text-base md:text-lg max-w-xl">
-            Fantastic food deserves a space that enhances its flavors, where every detail is crafted to delight and inspire.
+            {{ $menuheros->description }}
         </p>
     </div>
 </section>
 
+
+@else
+
+<section class="flex items-center justify-center h-96 bg-gray-100">
+
+    <h2 class="text-center text-red-500 text-2xl font-bold">
+        No records found
+    </h2>
+
+</section>
+
+@endif
+
+{{-- ============================= CATEGORY TAB LABELS (just labels; matching is done by 'category' field on each item below) ============================= --}}
+
+
+{{-- ============================= MENU DATA (single source, each item tagged with its category) ============================= --}}
+
+
+{{-- ============================= OFFERS HEADER + SEARCH + CATEGORY TABS + FILTERED MENU (all share one Alpine state) ============================= --}}
+>>>>>>> Stashed changes
 <div 
     x-data="{
         active:'All',
