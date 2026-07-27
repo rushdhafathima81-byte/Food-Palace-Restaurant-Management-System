@@ -14,7 +14,6 @@
 
 {{-- ============================= HERO SECTION ============================= --}}
 @if($menuheros)
->>>>>>> Stashed changes
 <section class="relative w-full h-130 md:h-140 overflow-hidden">
     <img src="{{ $menuheros->getImage() }}"
          alt="Fantastic Food"
@@ -51,7 +50,6 @@
 
 
 {{-- ============================= OFFERS HEADER + SEARCH + CATEGORY TABS + FILTERED MENU (all share one Alpine state) ============================= --}}
->>>>>>> Stashed changes
 <div 
     x-data="{
         active:'All',
@@ -234,7 +232,7 @@
                                 @endif
 
                                 <a
-                                    href="{{ route('productdetails') }}"
+                                    href="{{ route('productdetails', $item->id) }}"
                                     class="absolute bottom-2 right-2 
                                     bg-gray-900 hover:bg-orange-500
                                     text-white w-9 h-9 rounded-full
@@ -323,7 +321,7 @@
                                         @endif
 
                                         <a
-                                            href="{{ url('/productdetails') }}"
+                                            href="{{ route('productdetails', $item->id) }}"
                                             class="absolute bottom-2 right-2 
                                             bg-gray-900 hover:bg-orange-500
                                             text-white w-9 h-9 rounded-full
@@ -396,7 +394,7 @@
                                         @endif
 
                                         <a
-                                            href="{{ url('/productdetails') }}"
+                                            href="{{ route('productdetails', $item->id) }}"
                                             class="absolute bottom-2 right-2 
                                             bg-gray-900 hover:bg-orange-500
                                             text-white w-9 h-9 rounded-full
