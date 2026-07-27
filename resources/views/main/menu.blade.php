@@ -210,7 +210,7 @@
                                 @endif
 
                                 <a
-                                    href="{{ route('/productdetails') }}"
+                                    href="{{ route('productdetails') }}"
                                     class="absolute bottom-2 right-2 
                                     bg-gray-900 hover:bg-orange-500
                                     text-white w-9 h-9 rounded-full

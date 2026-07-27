@@ -10,7 +10,7 @@ class ProductdetailsController extends Controller
 {
    public function productdetails()
 {
-    $menuItems = Menupage::all();
+    
 
     return view('main.productdetails');
 }
