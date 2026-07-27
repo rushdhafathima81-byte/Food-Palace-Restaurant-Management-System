@@ -37,9 +37,9 @@ use App\Http\Controllers\backend\MenuheroController;
 
 use App\Http\Controllers\backend\ContsController;
 
-// Route::get('/productdetails', function () {
-//     return view('main.productdetails');
-// });
+Route::get('/cartitems', function () {
+    return view('main.cartitems');
+});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 //Route::get('/homehero', [HomeController::class, 'hero'])->name('homehero');
