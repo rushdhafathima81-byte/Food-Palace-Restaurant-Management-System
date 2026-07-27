@@ -293,54 +293,45 @@ x-data="{
 
 <!-- LOGIN MODAL -->
 
+<!-- login model -->
+       <div
+            x-show="loginModal"
+            x-transition
+            class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
 
-<div
+            <div
+                @click.outside="loginModal = false"
+                :class="activeForm == 'forgot'
+                    ? 'relative bg-white rounded-3xl shadow-2xl w-full max-w-md'
+                    : 'relative bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto'">
 
-x-show="loginModal"
+                <!-- Close Button -->
+                <button
+                    @click="loginModal = false"
+                    class="absolute top-4 right-4 text-3xl text-gray-600 hover:text-red-500 z-20">
+                    &times;
+                </button>
 
-x-transition
+                <div x-show="activeForm == 'login'">
+                    @include('auth.login')
+                </div>
 
-class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+                <div x-show="activeForm == 'register'">
+                    @include('auth.register')
+                </div>
 
-
-<div
-
-@click.outside="loginModal=false"
-
-class="relative bg-white rounded-3xl shadow-2xl w-full max-w-md">
-
-
-<button
-
-@click="loginModal=false"
-
-class="absolute right-4 top-2 text-3xl">
-
-×
-
-</button>
-
-
-
-<div x-show="activeForm=='login'">
-
-@include('auth.login')
-
-</div>
+                <div x-show="activeForm == 'forgot'">
+                    @include('auth.forgot-password')
+                </div>
 
 
+            </div>
 
-<div x-show="activeForm=='register'">
-
-@include('auth.register')
-
-</div>
+        </div>
+    </div>
 
 
-</div>
-
-
-</div>
+    
 
 
 </section>

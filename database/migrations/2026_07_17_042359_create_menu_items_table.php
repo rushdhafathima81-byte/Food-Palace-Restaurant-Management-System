@@ -27,6 +27,8 @@ return new class extends Migration
                 'Drinks'
             ]);
 
+            $table->boolean('is_featured')->default(false);
+
             $table->boolean('status')->default(true);
 
             $table->timestamps();
