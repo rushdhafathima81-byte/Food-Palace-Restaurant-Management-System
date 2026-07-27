@@ -215,21 +215,21 @@ $24.00
 
         <div class="grid grid-cols-2 gap-4">
 
-            <button class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-                Dine In
-            </button>
+          <button onclick="window.location.href='{{ route('dinein') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+            Dine In
+          </button>
+          
+          <button onclick="window.location.href='{{ route('takeaway') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+            Take Away
+          </button>
 
-            <button class="border border-gray-300 text-gray-700 py-3 rounded-xl hover:bg-gray-100">
-                Takeaway
-            </button>
+          <button onclick="window.location.href='{{ route('homedelivery') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+            Home Delivery
+          </button>
 
-            <button class="border border-gray-300 text-gray-700 py-3 rounded-xl hover:bg-gray-100">
-                Home Delivery
-            </button>
-
-            <button class="border border-gray-300 text-gray-700 py-3 rounded-xl hover:bg-gray-100">
-                Table Reservation
-            </button>
+            <button onclick="window.location.href='{{ route('treservation') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+            Table Reservation
+          </button>
 
         </div>
 

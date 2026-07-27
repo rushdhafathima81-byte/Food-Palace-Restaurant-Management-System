@@ -10,20 +10,46 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
+    // public function authenticate(Request $request)
+    // {
+    //     $credentials = $request->validate([
+    //         'email' => 'required|email',
+    //         'password' => 'required',
+    //     ]);
+
+    //     if (Auth::attempt($credentials)) {
+    //         $request->session()->regenerate();
+    //         return redirect()->route('dashboard');
+    //     }
+
+    //     return back()->with('error', 'Invalid Email or Password');
+    // }
+
     public function authenticate(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->route('dashboard');
-        }
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
 
-        return back()->with('error', 'Invalid Email or Password');
+        // எந்த page-ல இருந்து login popup திறந்ததோ, அதுக்கு எங்க போகணும்னு mapping
+        $map = [
+            'productdetails' => 'cartitems',
+            'menu'           => 'cartitems',
+            // தேவைனா இன்னும் pages சேர்க்கலாம்
+        ];
+
+        $currentRoute = $request->input('redirect_from');
+        $redirectTo = $map[$currentRoute] ?? 'dashboard'; // default dashboard
+
+        return redirect()->route($redirectTo);
     }
+
+    return back()->with('error', 'Invalid Email or Password');
+}
 
     public function logout(Request $request)
     {

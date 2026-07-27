@@ -38,14 +38,38 @@ use App\Http\Controllers\backend\MenuheroController;
 use App\Http\Controllers\backend\ContsController;
 
 Route::get('/cartitems', function () {
-    return view('main.cartitems');
-});
+    return view('order.cartitems');
+})->name('cartitems');
+
+
+
+Route::get('/dinein', function () {
+    return view('order.dinein');
+})->name('dinein');
+
+Route::get('/takeaway', function () {
+    return view('order.takeaway');
+})->name ('takeaway');
+
+Route::get('/homedelivery', function () {
+    return view('order.homedelivery');
+})->name ('homedelivery');
+
+
+Route::get('/treservation', function () {
+    return view('order.treservation');
+})->name ('treservation');
+
+
+
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 //Route::get('/homehero', [HomeController::class, 'hero'])->name('homehero');
 Route::get('/about', [AboutController::class, 'about'])->name('about'); //frontend
 Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
-Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');Route::get('/services', [HomeController::class, 'services'])->name('services');
+Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
+Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // Route::get('/contact_form', function () {
 //     return view('contact_form');

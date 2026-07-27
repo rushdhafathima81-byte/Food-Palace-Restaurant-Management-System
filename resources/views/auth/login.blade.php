@@ -39,6 +39,10 @@
             @csrf
             @include('message')
 
+             <!-- current page name pass பண்ணுது -->
+                <input type="hidden" name="redirect_from" value="{{ Route::currentRouteName() }}">
+
+
             <div>
                 <label class="block mb-2 font-medium">Email</label>
                 <input

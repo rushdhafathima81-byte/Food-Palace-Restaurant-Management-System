@@ -20,11 +20,13 @@ class Category extends Model
         'status'
     ];
 
+    //one to many
     public function menuItems()
     {
         return $this->hasMany(MenuItem::class);
     }
 
+    //many to many
     public function specialOffers()
     {
         return $this->belongsToMany(
@@ -32,6 +34,8 @@ class Category extends Model
             'special_offer_category'
         );
     }
+
+    //no need
     public function foodItems()
     {
         return $this->hasMany(FoodItem::class);
