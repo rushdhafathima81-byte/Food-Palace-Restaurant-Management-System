@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\main;
 
 use App\Http\Controllers\Controller;
-use App\Models\MenuItem;
+    use App\Models\MenuItem;
 
 class ProductdetailsController extends Controller
 {
