@@ -44,6 +44,12 @@ class AuthController extends Controller
 
         $currentRoute = $request->input('redirect_from');
         $redirectTo = $map[$currentRoute] ?? 'dashboard'; // default dashboard
+        $redirectId   = $request->input('redirect_id');
+
+        if ($redirectTo === 'cartitems' && $redirectId) {
+            return redirect()->route('cartitems', ['id' => $redirectId]);
+            
+        }
 
         return redirect()->route($redirectTo);
     }

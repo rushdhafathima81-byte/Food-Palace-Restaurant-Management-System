@@ -4,6 +4,86 @@
 <!-- Main -->
 <section class="max-w-7xl mx-auto py-12 px-8">
 
+<section 
+class="max-w-7xl mx-auto px-6 py-16"
+
+x-data="{
+
+    images: [
+        @if($product->image)
+            '{{ asset('dumy/'.$product->image) }}'
+        @else
+            '{{ asset('images/no-image.png') }}'
+        @endif
+    ],
+
+    currentImage: '',
+
+    currentIndex:0,
+
+    loginModal:false,
+
+    activeForm:'login',
+
+    quantity:1,
+
+
+    init(){
+        this.currentImage = this.images[0];
+    },
+
+
+    setImage(img,index){
+        this.currentImage = img;
+        this.currentIndex=index;
+    },
+
+
+    next(){
+
+        if(this.currentIndex < this.images.length-1){
+
+            this.currentIndex++;
+
+            this.currentImage=this.images[this.currentIndex];
+
+        }
+
+    },
+
+
+    prev(){
+
+        if(this.currentIndex > 0){
+
+            this.currentIndex--;
+
+            this.currentImage=this.images[this.currentIndex];
+
+        }
+
+    },
+
+
+    increase(){
+
+        this.quantity++;
+
+    },
+
+
+    decrease(){
+
+        if(this.quantity>1){
+            this.quantity--;
+        }
+
+    }
+
+}"
+
+>
+
 <div class="grid grid-cols-3 gap-10">
 
 <!-- Left Side -->
@@ -16,9 +96,14 @@ Shopping Cart
 <!-- Item -->
 <div class="bg-white rounded-xl shadow p-6 flex gap-6 mb-8">
 
-<img
+<!-- <img
 src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
-class="w-48 h-48 rounded-xl object-cover">
+class="w-48 h-48 rounded-xl object-cover"> -->
+
+ <img
+        :src="currentImage"
+        class="w-48 h-48 rounded-xl object-cover">
+
 
 <div class="flex-1">
 
@@ -27,18 +112,18 @@ class="w-48 h-48 rounded-xl object-cover">
 <div>
 
 <h2 class="text-2xl font-bold">
-Margherita Pizza
+{{ $product->name }}
 </h2>
 
 <p class="text-gray-500 mt-3 max-w-xl">
-Classic Italian pizza topped with fresh mozzarella cheese,
-tomatoes and basil leaves. Crispy crust and delicious flavor.
+{{ $product->description }}
 </p>
 
 <div class="mt-6 flex items-center gap-8">
 
 <h3 class="text-3xl font-bold text-orange-500">
-$16.00
+Rs. {{ number_format($product->price,2) }}
+
 </h3>
 
 <div class="flex">
@@ -257,31 +342,47 @@ $24.00
         <!-- Card 1 -->
         <div class="bg-white rounded-xl shadow overflow-hidden">
 
-            <img
-            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
-            class="w-full h-48 object-cover">
+          @foreach($relatedProducts as $item)
 
-            <div class="p-5">
+                    <a href="{{ route('productdetails', $item->id) }}" class="flex-shrink-0">
+
+                        <img
+                            src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
+                             class="w-full h-48 object-cover">
+
+                    </a>
+
+                     <div class="p-5">
 
                 <h3 class="text-xl font-bold">
-                    Pepperoni Pizza
+                    {{ $product->name }}
                 </h3>
 
                 <p class="text-gray-500 text-sm mt-2">
-                    Crispy crust with pepperoni and mozzarella cheese.
+                    {{ $product->description }}
+
                 </p>
 
                 <div class="flex justify-between items-center mt-5">
 
                     <span class="text-2xl font-bold text-orange-500">
-                        $18
+                        Rs. {{ number_format($product->price,2) }}
+
                     </span>
-
-                    <button class="bg-orange-500 text-white px-4 py-2 rounded-lg">
+                    <button>
+                    <a href="{{ route('productdetails', $item->id) }}" class="bg-orange-500 text-white px-4 py-2 rounded-lg inline-block text-center">
                         Add
+                    </a>
                     </button>
-
                 </div>
+
+                @endforeach
+
+            <!-- <img
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+            class="w-full h-48 object-cover"> -->
+
+           
 
             </div>
 

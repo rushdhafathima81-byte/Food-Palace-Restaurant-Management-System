@@ -8,6 +8,8 @@ use App\Http\Controllers\MailController;
 use App\Http\Controllers\main\MenuController;
 use App\Http\Controllers\main\ProductdetailsController;
 
+use App\Http\Controllers\order\CartitemsController;
+
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
@@ -37,9 +39,10 @@ use App\Http\Controllers\backend\MenuheroController;
 
 use App\Http\Controllers\backend\ContsController;
 
-Route::get('/cartitems', function () {
-    return view('order.cartitems');
-})->name('cartitems');
+
+// Route::get('/cartitems', function () {
+//     return view('order.cartitems');
+// })->name('cartitems');
 
 
 
@@ -70,6 +73,8 @@ Route::get('/about', [AboutController::class, 'about'])->name('about'); //fronte
 Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
 // Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
 Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
+Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
+
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // Route::get('/contact_form', function () {
