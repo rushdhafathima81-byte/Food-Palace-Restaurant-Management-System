@@ -10,28 +10,56 @@ class CartitemsController extends Controller
 {
     public function cartitems($id)
     {
+        // Current Product
+        $product = MenuItem::with('category')->findOrFail($id);
 
-        $product = MenuItem::with('category')
-                ->findOrFail($id);
-
-
-        $relatedProducts = MenuItem::where(
-                'category_id',
-                $product->category_id
-            )
-            ->where('id','!=',$product->id)
-            ->where('status',1)
+        // Products in the same category
+        $relatedProducts = MenuItem::where('category_id', $product->category_id)
+            ->where('id', '!=', $product->id)
+            ->where('status', 1)
             ->take(4)
             ->get();
 
+        // All Menu Items (for @foreach($menuItems as $item))
+        $menuItems = MenuItem::where('status', 1)->get();
 
-        return view('order.cartitems',   
-        compact(
+        return view('order.cartitems', compact(
             'product',
-            'relatedProducts'
+            'relatedProducts',
+            'menuItems'
         ));
-
     }
 
+    public function add(Request $request, $id)
+    {
+        $menuItems = MenuItem::find($id);
 
+        if (!$menuItems) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Product not found'
+            ], 404);
+        }
+
+        $cart = session()->get('cart', []);
+
+        if (isset($cart[$id])) {
+            $cart[$id]['qty']++;
+        } else {
+            $cart[$id] = [
+                'name'  => $menuItems->name,
+                'price' => $menuItems->price,
+                'image' => $menuItems->image,
+                'qty'   => 1,
+            ];
+        }
+
+        session()->put('cart', $cart);
+
+        return response()->json([
+            'success' => true,
+            'cart_count' => count($cart),
+            'cart_html' => view('order.cart-items', compact('cart'))->render(),
+        ]);
+    }
 }
