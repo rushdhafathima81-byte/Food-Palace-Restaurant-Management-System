@@ -246,20 +246,3 @@
 </script>
 
 @endsection
-<!-- <script>
-document.querySelectorAll('.feature-toggle').forEach(toggle => {
-
-    toggle.addEventListener('change', function () {
-
-        fetch(`/menuitems/${this.dataset.id}/toggle-featured`, {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                'Accept': 'application/json'
-            }
-        });
-
-    });
-
-});
-</script> -->
