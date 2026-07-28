@@ -14,6 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // 👇 இதை சேருங்க
         $middleware->append(\App\Http\Middleware\PreventBack::class);
     })
+    // ->withMiddleware(function (Middleware $middleware) {
+
+    //     $middleware->alias([
+    //         'prevent-back' => \App\Http\Middleware\PreventBack::class,
+    //     ]);
+
+    // })
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
