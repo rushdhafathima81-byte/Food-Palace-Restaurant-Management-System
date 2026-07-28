@@ -15,6 +15,7 @@ class MenuItem extends Model
         'image',
         'description',
         'category_id',
+        'is_featured',
         'status',
     ];
 

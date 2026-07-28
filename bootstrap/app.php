@@ -11,15 +11,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // 👇 இதை சேருங்க
-        $middleware->append(\App\Http\Middleware\PreventBack::class);
+
+        $middleware->alias([
+            'prevent-back' => \App\Http\Middleware\PreventBack::class,
+        ]);
+
     })
     // ->withMiddleware(function (Middleware $middleware) {
-
-    //     $middleware->alias([
-    //         'prevent-back' => \App\Http\Middleware\PreventBack::class,
-    //     ]);
-
+    //     // 👇 இதை சேருங்க
+    //     $middleware->append(\App\Http\Middleware\PreventBack::class);
     // })
     ->withExceptions(function (Exceptions $exceptions) {
         //

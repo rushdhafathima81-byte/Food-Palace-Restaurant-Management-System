@@ -130,6 +130,22 @@
 
                     </div>
 
+                    <div class="mb-3">
+                        <label class="form-label">Show on Home Page</label>
+
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="is_featured"
+                                id="is_featured"
+                                value="1">
+
+                            <label class="form-check-label" for="is_featured">
+                                Show this item in "Our Delicious Items"
+                            </label>
+                        </div>
+                    </div>
 
                     {{-- Status --}}
                     <div class="form-group">

@@ -22,7 +22,8 @@ class HomeController extends Controller
     {
         
     $herossections = HeroSection::where('status',1)->get();
-    $menuItems = MenuItem::where('status', 1)->latest()->take(4)->get();
+
+    $menuItems = MenuItem::where('status', 1)->where('is_featured', 1)->latest()->take(8)->get();
 
     $servicesections = Services::where('status',1)->get();
 

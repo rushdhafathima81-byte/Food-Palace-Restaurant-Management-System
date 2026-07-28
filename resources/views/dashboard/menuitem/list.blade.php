@@ -45,6 +45,7 @@
                                 <th>Category</th>
                                 <th>Price</th>
                                 <th>Description</th>
+                                <th>Show on Home</th>                                
                                 <th>Status</th>
                                 <th>Created Date</th>
                                 <th>Actions</th>
@@ -87,6 +88,16 @@
 
                                 <td>
                                     {{ Str::limit($item->description,50) }}
+                                </td>
+
+                                <td>
+                                    <div class="form-check form-switch">
+                                        <input
+                                            class="form-check-input feature-toggle"
+                                            type="checkbox"
+                                            data-id="{{ $item->id }}"
+                                            {{ $item->is_featured ? 'checked' : '' }}>
+                                    </div>
                                 </td>
 
                                 <td>
@@ -200,5 +211,38 @@
 
     </div>
 </div>
+
+<script>
+    document.querySelectorAll('.feature-toggle').forEach(toggle => {
+
+        toggle.addEventListener('change', function () {
+
+            fetch(`/menuitems/${this.dataset.id}/toggle-featured`, {
+
+                method: 'POST',
+
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                }
+
+            })
+            .then(response => response.json())
+            .then(data => {
+
+                console.log(data);
+
+            })
+            .catch(error => {
+
+                console.log(error);
+
+            });
+
+        });
+
+    });
+</script>
 
 @endsection
