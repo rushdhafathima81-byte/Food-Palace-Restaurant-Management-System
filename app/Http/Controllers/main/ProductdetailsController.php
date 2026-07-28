@@ -21,7 +21,7 @@ class ProductdetailsController extends Controller
             )
             ->where('id','!=',$product->id)
             ->where('status',1)
-            ->take(4)
+            // ->take(4)
             ->get();
 
 

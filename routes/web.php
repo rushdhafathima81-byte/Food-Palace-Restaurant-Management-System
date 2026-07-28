@@ -182,7 +182,7 @@ Route::get('/menuitem/list',[MenuitemController::class,'list'])->name('menuitem.
 Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
 Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
 Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
-
+Route::post('/menuitems/{id}/toggle-featured', [MenuItemController::class, 'toggleFeatured'])->name('menuitems.toggleFeatured');
 Route::get('/specialoffers/list', [SpecialOfferController::class, 'list'])->name('specialoffers.list');
 Route::get('/specialoffers/create', [SpecialOfferController::class, 'create'])->name('specialoffers.create');
 Route::post('/specialoffers/store', [SpecialOfferController::class, 'store'])->name('specialoffers.store');

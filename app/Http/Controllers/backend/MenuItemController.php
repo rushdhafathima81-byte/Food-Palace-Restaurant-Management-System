@@ -52,8 +52,7 @@ class MenuItemController extends Controller
             'description' => 'nullable|string',
             'category_id' => 'required|exists:categories,id',
             'price' => 'required|numeric',
-
-
+            'is_featured' => 'nullable|boolean',
             'status' => 'required'
 
         ]);
@@ -82,7 +81,8 @@ class MenuItemController extends Controller
             'image'=>$imageName,
 
             'description'=>$request->description,
-
+            'is_featured' => $request->has('is_featured'),
+            
             'status'=>$request->status
 
         ]);
@@ -111,6 +111,8 @@ class MenuItemController extends Controller
             'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'description' => 'nullable|string',
+            'is_featured' => 'nullable|boolean',
+
             'status' => 'required'
         ]);
 
@@ -144,8 +146,7 @@ class MenuItemController extends Controller
         $menuitem->category_id = $request->category_id;
         $menuitem->description = $request->description;
         $menuitem->status = $request->status;
-
-
+        $menuitem->is_featured = $request->has('is_featured');        
         $menuitem->save();
 
 
@@ -171,5 +172,17 @@ class MenuItemController extends Controller
                 ->with('success', 'MenuItem deleted successfully.');
     }
     
+    public function toggleFeatured($id)
+    {
+        $menuItem = MenuItem::findOrFail($id);
+
+        $menuItem->is_featured = !$menuItem->is_featured;
+
+        $menuItem->save();
+
+        return response()->json([
+            'success' => true
+        ]);
+    }
 
 }
