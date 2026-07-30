@@ -154,24 +154,23 @@ OFF
 
 <div class="flex w-fit">
 
-                                <button
-                                    @click="quantity > 1 ? quantity-- : null; updateQty('{{ $id }}', quantity)"
-                                    class="bg-orange-700 text-white px-5 py-3 rounded-l-lg">
-                                    -
-                                </button>
+<button
+@click="decrease()"
+class="bg-orange-700 text-white px-5 py-3 rounded-l-lg">
+-
+</button>
 
-                                <div class="bg-orange-500 text-white px-6 flex items-center justify-center font-bold min-w-[60px]">
-                                    <span x-text="quantity"></span>
-                                </div>
+<div class="bg-orange-500 text-white px-6 min-w-[60px] flex items-center justify-center font-bold">
+<span x-text="quantity"></span>
+</div>
 
-                                <button
-                                    @click="quantity++; updateQty('{{ $id }}', quantity)"
-                                    class="bg-orange-700 text-white px-5 py-3 rounded-r-lg">
-                                    +
-                                </button>
+<button
+@click="increase()"
+class="bg-orange-700 text-white px-5 py-3 rounded-r-lg">
++
+</button>
 
-                            </div>
-
+</div>
 
 @auth
 

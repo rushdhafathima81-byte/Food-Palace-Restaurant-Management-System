@@ -30,24 +30,15 @@
     </div>
 </section>
 
-
 @else
 
 <section class="flex items-center justify-center h-96 bg-gray-100">
-
     <h2 class="text-center text-red-500 text-2xl font-bold">
         No records found
     </h2>
-
 </section>
 
 @endif
-
-{{-- ============================= CATEGORY TAB LABELS (just labels; matching is done by 'category' field on each item below) ============================= --}}
-
-
-{{-- ============================= MENU DATA (single source, each item tagged with its category) ============================= --}}
-
 
 {{-- ============================= OFFERS HEADER + SEARCH + CATEGORY TABS + FILTERED MENU (all share one Alpine state) ============================= --}}
 <div 
@@ -155,8 +146,8 @@
                         @foreach($categories as $category)
                             <li class="flex-shrink-0">
                                 <button
-                                    @click="active='{{ $category->name }}'"
-                                    :class="active=='{{ $category->name }}'
+                                    @click="active=@js($category->name)"
+                                    :class="active==@js($category->name)
                                         ? 'bg-white text-orange-500 shadow'
                                         : 'text-white hover:bg-white/20'"
                                     class="px-5 py-2 rounded-full transition duration-200">
@@ -187,12 +178,12 @@
                     @foreach($menuItems as $item)
                         <div
                             x-show="
-                                (active=='All' || active=='{{ $item->category->name }}')
+                                (active=='All' || active==@js($item->category->name ?? ''))
                                 &&
                                 (
-                                    '{{ strtolower($item->name) }}'.includes(search.toLowerCase())
+                                    @js(strtolower($item->name ?? '')).includes(search.toLowerCase())
                                     ||
-                                    '{{ strtolower($item->description) }}'.includes(search.toLowerCase())
+                                    @js(strtolower($item->description ?? '')).includes(search.toLowerCase())
                                 )
                             "
                             x-transition
@@ -246,7 +237,9 @@
 
                 @if($specialOffers->count())
                     <div 
-                        x-show="active=='All' || active=='Special Offers'"
+                        x-show="
+                            (active=='All' || active=='Special Offers')
+                        "
                         x-transition
                         class="mt-20">
                         <h2 class="text-3xl font-bold mb-2">
@@ -255,7 +248,14 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             @foreach($specialOffers as $offer)
-                                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex items-center justify-between gap-4">
+                                <div
+                                    x-show="
+                                        @js(strtolower($offer->title ?? '')).includes(search.toLowerCase())
+                                        ||
+                                        @js(strtolower($offer->description ?? '')).includes(search.toLowerCase())
+                                    "
+                                    x-transition
+                                    class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex items-center justify-between gap-4">
 
                                     <div class="flex-1">
                                         <h3 class="text-lg font-bold text-gray-900">
@@ -337,7 +337,9 @@
 
                 @if($comboMeals->count())
                     <div
-                        x-show="active=='All' || active=='Combo Meals'"
+                        x-show="
+                            (active=='All' || active=='Combo Meals')
+                        "
                         x-transition
                         class="mt-20">
                         <h2 class="text-3xl font-bold mb-2">
@@ -346,7 +348,14 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             @foreach($comboMeals as $combo)
-                                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex items-center justify-between gap-4">
+                                <div
+                                    x-show="
+                                        @js(strtolower($combo->name ?? '')).includes(search.toLowerCase())
+                                        ||
+                                        @js(strtolower($combo->description ?? '')).includes(search.toLowerCase())
+                                    "
+                                    x-transition
+                                    class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex items-center justify-between gap-4">
 
                                     <div class="flex-1">
                                         <h3 class="text-lg font-bold text-gray-900">

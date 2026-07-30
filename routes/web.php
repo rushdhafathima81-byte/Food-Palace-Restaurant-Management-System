@@ -44,11 +44,15 @@ use App\Http\Controllers\backend\ContsController;
 //     return view('order.cartitems');
 // })->name('cartitems');
 
-
+Route::get('/profile', function () {
+    return view('order.profile');
+})->name('profile');
 
 Route::get('/dinein', function () {
     return view('order.dinein');
 })->name('dinein');
+
+
 
 Route::get('/takeaway', function () {
     return view('order.takeaway');

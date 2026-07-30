@@ -28,10 +28,10 @@
                                 Rs. {{ number_format($item['price'],2) }}
                             </h3> -->
                                 <!-- total -->
-                            <h3 class="text-xl md:text-2xl text-gray-500">
-                            Rs.
+                            <h3 class="text-xl md:text-2xl text-gray-500" style="color: orange;">
+                            
                             <span x-text="({{ $item['price'] }} * quantity).toFixed(2)"></span>
-                        </h3>
+                           </h3>
 
                             <div class="flex w-fit">
 
