@@ -2,292 +2,206 @@
 @section('content')
 
 <style>
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
+.no-scrollbar::-webkit-scrollbar{
+    display:none;
 }
-
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+.no-scrollbar{
+    -ms-overflow-style:none;
+    scrollbar-width:none;
 }
 </style>
 
-
-<section 
-class="max-w-7xl mx-auto px-6 py-16"
+<section
+class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16"
 
 x-data="{
 
-    images: [
-        @if($product->image)
-            '{{ asset('dumy/'.$product->image) }}'
-        @else
-            '{{ asset('images/no-image.png') }}'
-        @endif
-    ],
+images:[
+@if($product->image)
+'{{ asset('dumy/'.$product->image) }}'
+@else
+'{{ asset('images/no-image.png') }}'
+@endif
+],
 
-    currentImage: '',
+currentImage:'',
+currentIndex:0,
 
-    currentIndex:0,
+loginModal:false,
+activeForm:'login',
 
-    loginModal:false,
+quantity:1,
 
-    activeForm:'login',
+init(){
+this.currentImage=this.images[0];
+},
 
-    quantity:1,
+setImage(img,index){
+this.currentImage=img;
+this.currentIndex=index;
+},
 
+next(){
+if(this.currentIndex<this.images.length-1){
+this.currentIndex++;
+this.currentImage=this.images[this.currentIndex];
+}
+},
 
-    init(){
-        this.currentImage = this.images[0];
-    },
+prev(){
+if(this.currentIndex>0){
+this.currentIndex--;
+this.currentImage=this.images[this.currentIndex];
+}
+},
 
+increase(){
+this.quantity++;
+},
 
-    setImage(img,index){
-        this.currentImage = img;
-        this.currentIndex=index;
-    },
-
-
-    next(){
-
-        if(this.currentIndex < this.images.length-1){
-
-            this.currentIndex++;
-
-            this.currentImage=this.images[this.currentIndex];
-
-        }
-
-    },
-
-
-    prev(){
-
-        if(this.currentIndex > 0){
-
-            this.currentIndex--;
-
-            this.currentImage=this.images[this.currentIndex];
-
-        }
-
-    },
-
-
-    increase(){
-
-        this.quantity++;
-
-    },
-
-
-    decrease(){
-
-        if(this.quantity>1){
-            this.quantity--;
-        }
-
-    }
+decrease(){
+if(this.quantity>1){
+this.quantity--;
+}
+}
 
 }"
 
 >
 
+<div class="bg-white rounded-2xl shadow-xl border p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row gap-10">
 
-<div class="bg-white rounded-2xl shadow-xl border p-6 lg:flex gap-8">
+<!-- LEFT -->
+<div class="w-full lg:w-1/2">
 
+<img
+:src="currentImage"
+class="w-full h-64 sm:h-80 md:h-96 lg:h-[420px] object-cover rounded-xl transition duration-300">
 
-<!-- LEFT IMAGE -->
+<h2 class="text-2xl md:text-3xl font-bold mt-8 mb-6">
+Related Products
+</h2>
 
-    <div class="lg:w-1/2">
+<div class="relative">
 
+<button
+@click="prev()"
+class="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow w-10 h-10 rounded-full z-10">
+❮
+</button>
 
-        <img
-        :src="currentImage"
-        class="w-full h-[420px] object-cover rounded-xl transition duration-300"
-        >
+<div class="flex gap-3 md:gap-4 overflow-x-auto no-scrollbar px-10 md:px-12">
 
-        <h2 class="text-3xl font-bold mb-8">
+@foreach($relatedProducts as $item)
 
-            Related Products
+<a
+href="{{ route('productdetails',$item->id) }}"
+class="flex-shrink-0">
 
-        </h2>
+<img
+src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
+class="w-24 h-20 sm:w-28 sm:h-24 md:w-32 md:h-24 rounded-xl object-cover border-4 border-transparent hover:border-orange-500 transition">
 
-        <div class="relative mt-6">
+</a>
 
-
-            <button
-            @click="prev()"
-            class="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow w-10 h-10 rounded-full z-10">
-
-            ❮
-
-            </button>
-
-            <!-- RELATED PRODUCTS -->
-            <div class="flex gap-4 overflow-x-auto no-scrollbar px-12">
-                
-
-                @foreach($relatedProducts as $item)
-
-                    <a href="{{ route('productdetails', $item->id) }}" class="flex-shrink-0">
-
-                        <img
-                            src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
-                            class="w-32 h-24 rounded-xl object-cover cursor-pointer border-4 border-transparent hover:border-orange-500 transition">
-
-                    </a>
-
-                @endforeach
-
-            </div>
-
-
-            <button
-                @click="next()"
-                class="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow w-10 h-10 rounded-full z-10">
-
-            ❯
-
-            </button>
-
-
-        </div>
-
-
-    </div>
-
-
-
-
-
-<!-- RIGHT CONTENT -->
-
-    <div class="lg:w-1/2 mt-8 lg:mt-0">
-
-
-        <h2 class="text-4xl font-bold">
-            {{ $product->name }}
-        </h2>
-
-
-
-        <p class="text-gray-500 mt-5 leading-8">
-
-            {{ $product->description }}
-
-        </p>
-
-
-
-        <div class="flex items-center gap-4 mt-8">
-
-
-            <span class="text-5xl font-bold text-orange-500">
-
-                Rs. {{ number_format($product->price,2) }}
-
-            </span>
-
-
-
-            @if(isset($product->discount_price) && $product->discount_price)
-
-                <span class="line-through text-gray-400 text-xl">
-
-                    Rs. {{ number_format($product->price,2) }}
-
-                </span>
-
-
-                <span class="bg-orange-100 text-orange-600 px-4 py-2 rounded-lg">
-
-                    OFF
-
-                </span>
-
-
-            @endif
-
-
-
-        </div>
-
-
-
-
-
-        <!-- QUANTITY -->
-
-
-        <div class="flex items-center gap-6 mt-10">
-
-
-            <div class="flex">
-
-
-                <button
-
-                    @click="decrease()"
-
-                    class="bg-orange-700 text-white px-5 py-3 rounded-l-lg">
-
-                    -
-
-                </button>
-
-
-
-                <div class="bg-orange-500 text-white px-6 flex items-center font-bold">
-
-                    <span x-text="quantity"></span>
-
-                </div>
-
-
-
-                <button
-
-                    @click="increase()"
-
-                    class="bg-orange-700 text-white px-5 py-3 rounded-r-lg">
-
-                    +
-
-                </button>
-
-
-            </div>
-
-
-
-
-            <button
-
-                @click="loginModal=true;activeForm='login'"
-
-                class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold">
-
-                Add To Cart
-
-            </button>
-
-
-        </div>
-
-
-    </div>
-
+@endforeach
 
 </div>
 
+<button
+@click="next()"
+class="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow w-10 h-10 rounded-full z-10">
+❯
+</button>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="w-full lg:w-1/2">
+
+<h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">
+{{ $product->name }}
+</h2>
+
+<p class="text-gray-500 mt-5 leading-7 md:leading-8 text-sm md:text-base">
+{{ $product->description }}
+</p>
+
+<div class="flex flex-wrap items-center gap-3 md:gap-4 mt-8">
+
+<span class="text-3xl sm:text-4xl lg:text-5xl font-bold text-orange-500">
+Rs. {{ number_format($product->price,2) }}
+</span>
+
+@if(isset($product->discount_price) && $product->discount_price)
+
+<span class="line-through text-lg text-gray-400">
+Rs. {{ number_format($product->price,2) }}
+</span>
+
+<span class="bg-orange-100 text-orange-600 px-4 py-2 rounded-lg">
+OFF
+</span>
+
+@endif
+
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center gap-6 mt-10">
+
+<div class="flex w-fit">
+
+                                <button
+                                    @click="quantity > 1 ? quantity-- : null; updateQty('{{ $id }}', quantity)"
+                                    class="bg-orange-700 text-white px-5 py-3 rounded-l-lg">
+                                    -
+                                </button>
+
+                                <div class="bg-orange-500 text-white px-6 flex items-center justify-center font-bold min-w-[60px]">
+                                    <span x-text="quantity"></span>
+                                </div>
+
+                                <button
+                                    @click="quantity++; updateQty('{{ $id }}', quantity)"
+                                    class="bg-orange-700 text-white px-5 py-3 rounded-r-lg">
+                                    +
+                                </button>
+
+                            </div>
 
 
+@auth
 
-    
+<form action="{{ route('cart.add',$product->id) }}" method="POST">
+@csrf
 
+<button
+class="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold">
+Add To Cart
+</button>
 
+</form>
 
+@endauth
+
+@guest
+
+<button
+@click="loginModal=true;activeForm='login'"
+class="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold">
+Add To Cart
+</button>
+
+@endguest
+
+</div>
+
+</div>
+
+</div>
 
 
 

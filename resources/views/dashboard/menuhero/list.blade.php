@@ -14,7 +14,7 @@
                 </div>
 
                 <div>
-                    <!-- <a href="{{ route('menuhero.create') }}" class="btn btn-primary btn-icon mt-3 mt-md-0">
+                    <a href="{{ route('menuhero.create') }}" class="btn btn-primary btn-icon mt-3 mt-md-0">
                         <i class="btn-inner">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -29,7 +29,7 @@
 
                         <span>Create</span>
 
-                    </a> -->
+                    </a>
                 </div>
 
             </div>
