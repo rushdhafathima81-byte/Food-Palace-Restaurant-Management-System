@@ -1,4 +1,4 @@
-@extends('main.layouts.app')
+@extends('order.layouts.app')
 @section('content')
 
 <!-- Main -->
@@ -197,7 +197,7 @@ Shopping Cart
                 <div class="flex justify-between items-center mt-5">
 
                     <span class="text-2xl font-bold text-orange-500">
-                        Rs. {{ number_format($item->price,2) }}
+                         {{ number_format($item->price,2) }}
                     </span>
 
                     <!-- <button 
@@ -209,7 +209,7 @@ Shopping Cart
                     <form action="{{ route('cart.add',$item->id) }}" method="POST">
                         @csrf
 
-                        <button class="bg-orange-500 text-white px-4 py-2 rounded-lg">
+                        <button class="bg-orange-500 text-white px-2 py-2 rounded-lg">
                             Add
                         </button>
                     </form>

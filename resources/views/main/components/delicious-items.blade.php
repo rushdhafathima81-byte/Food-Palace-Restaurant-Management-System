@@ -135,7 +135,7 @@
 
                             <span class="text-xl font-bold text-orange-500">
 
-                                Rs. {{ number_format($item->price,2) }}
+                                {{ number_format($item->price,2) }}
 
                             </span>
 

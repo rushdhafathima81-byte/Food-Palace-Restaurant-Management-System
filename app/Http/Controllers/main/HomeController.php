@@ -31,7 +31,7 @@ class HomeController extends Controller
 
    $contactlist = ContactPage::where('status',1)->get();
      
-    return view('main.home', compact('herossections','servicesections','testimonial','contactlist','menuItems'));
+    return view('main.home', compact('herossections','servicesections','testimonial','contactlist','menuItems',));
    }
 
 
