@@ -58,16 +58,15 @@ x-data="{
 }"
 >
 
-<div class="grid grid-cols-3 gap-10">
 
-<!-- Left Side -->
-<div class="col-span-2">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
+<div class="lg:col-span-2">
 <h1 class="text-4xl font-bold mb-10">
 Shopping Cart
 </h1>
 
-<!-- ✅ Dynamic cart items container -->
+<!--Dynamic cart items container -->
 <div id="cart-items-container">
     @include('order.cart-items', ['cart' => session()->get('cart', [])])
 </div>
@@ -75,9 +74,8 @@ Shopping Cart
 </div>
 
 <!-- Right Side (Order Summary) -->
-<div>
-<div class="bg-white rounded-xl shadow p-6 sticky top-8 mt-16 h-[500px]">
-
+<div class="mt-8 lg:mt-0">
+    <div class="bg-white rounded-xl shadow p-6 lg:sticky lg:top-8 h-auto lg:h-[500px]">
     <h2 class="text-2xl font-bold mb-6">
         Order Summary
     </h2>
@@ -202,11 +200,19 @@ Shopping Cart
                         Rs. {{ number_format($item->price,2) }}
                     </span>
 
-                    <button 
+                    <!-- <button 
                         class="add-to-cart-btn bg-orange-500 text-white px-4 py-2 rounded-lg"
                         data-id="{{ $item->id }}">
                         Add
-                    </button>
+                    </button> -->
+
+                    <form action="{{ route('cart.add',$item->id) }}" method="POST">
+                        @csrf
+
+                        <button class="bg-orange-500 text-white px-4 py-2 rounded-lg">
+                            Add
+                        </button>
+                    </form>
 
                 </div>
 
@@ -222,36 +228,60 @@ Shopping Cart
 
 </section>
 
-<!-- ✅ Add to Cart JS -->
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    const cartContainer = document.getElementById('cart-items-container');
+
+    // ✅ Add to Cart
     document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
-
         btn.addEventListener('click', function () {
-
             const productId = this.dataset.id;
 
             fetch(`/cart/add/${productId}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
                 }
             })
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    document.getElementById('cart-items-container').innerHTML = data.cart_html;
+                    cartContainer.innerHTML = data.cart_html;
                 }
             })
-            .catch(err => console.error(err));
-
+            .catch(err => console.error('Add error:', err));
         });
+    });
 
+    // Remove from Cart (Event Delegation - dynamic buttons-க்கும் வேலை செய்யும்)
+    cartContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('.remove-cart-btn');
+        if (btn) {
+            const productId = btn.dataset.id;
+
+            fetch(`/cart/remove/${productId}`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    cartContainer.innerHTML = data.cart_html;
+                }
+            })
+            .catch(err => console.error('Remove error:', err));
+        }
     });
 
 });
 </script>
+
 
 @endsection

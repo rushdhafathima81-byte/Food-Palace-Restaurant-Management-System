@@ -75,6 +75,10 @@ Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
 Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
 Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
 Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');
+Route::post('/cart/remove/{id}',[CartitemsController::class, 'remove'])
+->name('cart.remove');
+
+
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // Route::get('/contact_form', function () {

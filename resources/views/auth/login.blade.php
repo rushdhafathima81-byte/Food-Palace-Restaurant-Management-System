@@ -42,6 +42,10 @@
              <!-- current page name pass பண்ணுது -->
                 <input type="hidden" name="redirect_from" value="{{ Route::currentRouteName() }}">
                     <input type="hidden" name="redirect_id" value="{{ $product->id ?? '' }}">
+                    <input
+                        type="hidden"
+                        name="product_id"
+                        value="{{ $product->id ?? '' }}">
 
 
             <div>
