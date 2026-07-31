@@ -7,6 +7,8 @@ use App\Http\Controllers\main\ContactController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\main\MenuController;
 use App\Http\Controllers\main\ProductdetailsController;
+use App\Http\Controllers\order\CheckoutController;
+
 
 use App\Http\Controllers\order\CartitemsController;
 
@@ -43,6 +45,10 @@ use App\Http\Controllers\backend\ContsController;
 // Route::get('/cartitems', function () {
 //     return view('order.cartitems');
 // })->name('cartitems');
+
+
+Route::get('/checkout',[CheckoutController::class,'index'])->name('checkout');
+
 
 Route::get('/profile', function () {
     return view('order.profile');
@@ -191,6 +197,7 @@ Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('me
 Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
 Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
 Route::post('/menuitems/{id}/toggle-featured', [MenuItemController::class, 'toggleFeatured'])->name('menuitems.toggleFeatured');
+
 Route::get('/specialoffers/list', [SpecialOfferController::class, 'list'])->name('specialoffers.list');
 Route::get('/specialoffers/create', [SpecialOfferController::class, 'create'])->name('specialoffers.create');
 Route::post('/specialoffers/store', [SpecialOfferController::class, 'store'])->name('specialoffers.store');

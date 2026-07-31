@@ -81,33 +81,63 @@ Shopping Cart
     </h2>
 
     <div class="space-y-4">
+        <div class="flex justify-between mb-3">
+            <span>Items Total</span>
+            <span>Rs. {{ number_format($subtotal,2) }}</span>
+        </div>
 
-        <div class="flex justify-between text-gray-600">
+        <div class="flex justify-between mb-3">
+            <span>Delivery Fee</span>
+            <span>Rs. {{ number_format($deliveryFee,2) }}</span>
+        </div>
+
+        <div class="flex justify-between mb-3">
+            <span>Service Charge</span>
+            <span>Rs. {{ number_format($serviceCharge,2) }}</span>
+        </div>
+
+        <div class="flex justify-between mb-3">
+            <span>Tax</span>
+            <span>Rs. {{ number_format($tax,2) }}</span>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="flex justify-between text-2xl font-bold">
+            <span>Total</span>
+
+            <span class="text-orange-500">
+                Rs. {{ number_format($total,2) }}
+            </span>
+        </div>
+
+        <!-- <div class="flex justify-between text-gray-600">
             <span>Subtotal</span>
             <span>$40.00</span>
-        </div>
+        </div> -->
 
-        <div class="flex justify-between text-gray-600">
+        <!-- <div class="flex justify-between text-gray-600">
             <span>Delivery Fee</span>
             <span>$5.00</span>
-        </div>
+        </div> -->
 
-        <div class="flex justify-between text-gray-600">
+        <!-- <div class="flex justify-between text-gray-600">
             <span>Service Charge</span>
             <span>$2.00</span>
         </div>
 
-        <div class="flex justify-between text-gray-600">
+        <!-- <div class="flex justify-between text-gray-600">
             <span>Tax</span>
             <span>$3.00</span>
-        </div>
+        </div> -->
 
-        <hr>
+        <!-- <hr> -->
 
-        <div class="flex justify-between text-2xl font-bold">
+        <!-- <div class="flex justify-between text-2xl font-bold">
             <span>Total</span>
             <span class="text-orange-500">$50.00</span>
-        </div>
+        </div> -->
+        
 
     </div>
 
@@ -135,21 +165,24 @@ Shopping Cart
 
         <div class="grid grid-cols-2 gap-4">
 
-          <button onclick="window.location.href='{{ route('dinein') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-            Dine In
-          </button>
+         
+
+            <button onclick="goCheckout('dine_in')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+                Dine In
+            </button>
+
+            <button onclick="goCheckout('take_away')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+                Take Away
+            </button>
+
+            <button onclick="goCheckout('home_delivery')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+                Home Delivery
+            </button>
+
+            <button onclick="goCheckout('table_reservation')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
+                Table Reservation
+            </button>
           
-          <button onclick="window.location.href='{{ route('takeaway') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-            Take Away
-          </button>
-
-          <button onclick="window.location.href='{{ route('homedelivery') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-            Home Delivery
-          </button>
-
-          <button onclick="window.location.href='{{ route('treservation') }}'" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-            Table Reservation
-          </button>
 
         </div>
 
@@ -230,7 +263,30 @@ Shopping Cart
 
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function () {
+
+        document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
+
+            btn.addEventListener('click', function () {
+
+                const productId = this.dataset.id;
+
+                fetch(`/cart/add/${productId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('cart-items-container').innerHTML = data.cart_html;
+                    }
+                })
+                .catch(err => console.error(err));
+
+            });
 
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     const cartContainer = document.getElementById('cart-items-container');
@@ -280,7 +336,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-});
+    function goCheckout(type){
+
+        window.location.href ="/checkout?type=" + type;
+
+    }
 </script>
 
 
