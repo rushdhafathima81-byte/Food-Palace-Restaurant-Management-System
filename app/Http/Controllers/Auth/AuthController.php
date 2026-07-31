@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Models\MenuItem;
+
 
 class AuthController extends Controller
 {
@@ -46,10 +48,48 @@ class AuthController extends Controller
         $redirectTo = $map[$currentRoute] ?? 'dashboard'; // default dashboard
         $redirectId   = $request->input('redirect_id');
 
-        if ($redirectTo === 'cartitems' && $redirectId) {
-            return redirect()->route('cartitems', ['id' => $redirectId]);
+        // if ($redirectTo === 'cartitems' && $redirectId) {
+        //     return redirect()->route('cartitems', ['id' => $redirectId]);
             
+        // }
+
+        if ($redirectTo === 'cartitems' && $redirectId) {
+
+    $product=MenuItem::find($request->product_id);
+
+    if($product){
+
+        $cart=session()->get('cart',[]);
+
+        if(isset($cart[$product->id])){
+
+            $cart[$product->id]['qty']++;
+
+        }else{
+
+            $cart[$product->id]=[
+
+                'name'=>$product->name,
+
+                'price'=>$product->price,
+
+                'image'=>$product->image,
+
+                'qty'=>1
+
+            ];
+
         }
+
+        session()->put('cart',$cart);
+
+    }
+
+    return redirect()->route('cartitems',[
+        'id'=>$redirectId
+    ]);
+
+}
 
         return redirect()->route($redirectTo);
     }

@@ -87,7 +87,7 @@
                                 </td>
 
                                 <td>
-                                    {{ Str::limit($item->description,50) }}
+                                    {{ Str::limit($item->description,25) }}
                                 </td>
 
                                 <td>

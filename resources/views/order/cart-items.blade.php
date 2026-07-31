@@ -2,50 +2,72 @@
 
     @foreach($cart as $id => $item)
 
-        <div class="bg-white rounded-xl shadow p-6 flex gap-6 mb-8">
+        <div
+            x-data="{ quantity: {{ $item['qty'] }} }"
+            class="bg-white rounded-xl shadow p-4 md:p-6 flex flex-col md:flex-row gap-6 mb-6">
 
+            <!-- Product Image -->
             <img
                 src="{{ asset('dumy/'.$item['image']) }}"
-                class="w-48 h-48 rounded-xl object-cover">
+                class="w-full md:w-48 h-56 md:h-48 rounded-xl object-cover">
 
+            <!-- Product Details -->
             <div class="flex-1">
 
-                <div class="flex justify-between">
+                <div class="flex flex-col md:flex-row md:justify-between gap-6">
 
-                    <div>
-                        <h2 class="text-2xl font-bold">
+                    <div class="flex-1">
+
+                        <h2 class="text-xl md:text-2xl font-bold">
                             {{ $item['name'] }}
                         </h2>
 
-                        <div class="mt-6 flex items-center gap-8">
-                            <h3 class="text-3xl font-bold text-orange-500">
-                                Rs. {{ number_format($item['price'],2) }}
-                            </h3>
+                        <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-5">
 
-                            <div class="flex">
-                                <button class="bg-amber-900 text-white px-5 py-3">
-                                    <i class="fa-solid fa-minus"></i>
+                            <!-- <h3 class="text-2xl md:text-3xl font-bold text-orange-500">
+                                Rs. {{ number_format($item['price'],2) }}
+                            </h3> -->
+                                <!-- total -->
+                            <h3 class="text-xl md:text-2xl text-gray-500" style="color: orange;">
+                            
+                            <span x-text="({{ $item['price'] }} * quantity).toFixed(2)"></span>
+                           </h3>
+
+                            <div class="flex w-fit">
+
+                                <button
+                                    @click="quantity > 1 ? quantity-- : null; updateQty('{{ $id }}', quantity)"
+                                    class="bg-orange-700 text-white px-5 py-3 rounded-l-lg">
+                                    -
                                 </button>
 
-                                <div class="bg-orange-500 text-white px-6 py-3 font-bold">
-                                    {{ $item['qty'] }}
+                                <div class="bg-orange-500 text-white px-6 flex items-center justify-center font-bold min-w-[60px]">
+                                    <span x-text="quantity"></span>
                                 </div>
 
-                                <button class="bg-amber-900 text-white px-5 py-3">
-                                    <i class="fa-solid fa-plus"></i>
+                                <button
+                                    @click="quantity++; updateQty('{{ $id }}', quantity)"
+                                    class="bg-orange-700 text-white px-5 py-3 rounded-r-lg">
+                                    +
                                 </button>
+
                             </div>
+
                         </div>
+
                     </div>
 
-                    <div class="flex flex-col justify-between items-end">
-                        <!-- <h3 class="text-2xl text-gray-500">
-                            Rs. {{ number_format($item['price'] * $item['qty'], 2) }}
-                        </h3> -->
+                    <!--  Remove -->
+                    <div class="flex flex-row md:flex-col justify-between md:items-end items-center gap-4">
 
-                        <button>
-                            <i class="fa-regular fa-trash-can text-xl text-gray-500 hover:text-red-500"></i>
+                        <button
+                            class="remove-cart-btn"
+                            data-id="{{ $id }}">
+
+                            <i class="fa-regular fa-trash-can text-xl text-gray-500 hover:text-red-500 transition"></i>
+
                         </button>
+
                     </div>
 
                 </div>
@@ -58,6 +80,12 @@
 
 @else
 
-    <p class="text-gray-500">Your cart is empty.</p>
+    <div class="bg-white rounded-xl shadow p-10 text-center">
+
+        <p class="text-lg text-gray-500">
+            Your cart is empty.
+        </p>
+
+    </div>
 
 @endif

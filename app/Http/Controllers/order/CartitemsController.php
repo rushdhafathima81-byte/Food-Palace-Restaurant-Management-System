@@ -51,38 +51,47 @@ class CartitemsController extends Controller
         ));
     }
 
-    public function add(Request $request, $id)
-    {
-        $menuItems = MenuItem::find($id);
 
-        if (!$menuItems) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Product not found'
-            ], 404);
+    public function add(Request $request, $id)
+        {
+            $cart = session()->get('cart', []);
+
+            $qty = $request->input('qty', 1);
+
+            if (isset($cart[$id])) {
+
+                $cart[$id]['qty'] = ($cart[$id]['qty'] ?? 0) + $qty;
+
+            } else {
+
+                $product = MenuItem::findOrFail($id);
+
+                $cart[$id] = [
+                    'name'  => $product->name,
+                    'price' => $product->price,
+                    'qty'   => $qty,
+                    'image' => $product->image,
+                ];
+            }
+
+            session()->put('cart', $cart);
+
+        return redirect()->route('cartitems',[
+                'id'=>$id
+            ]);
         }
 
+    public function remove($id)
+    {
         $cart = session()->get('cart', []);
 
-        if (isset($cart[$id])) {
-            $cart[$id]['qty']++;
-        } else {
-            $cart[$id] = [
-                'name'  => $menuItems->name,
-                'price' => $menuItems->price,
-                'image' => $menuItems->image,
-                'qty'   => 1,
-            ];
+        if(isset($cart[$id])) {
+
+            unset($cart[$id]);
+
+            session()->put('cart', $cart);
         }
 
-        session()->put('cart', $cart);
-
-        return response()->json([
-            'success' => true,
-            'cart_count' => count($cart),
-            'cart_html' => view('order.cart-items', compact('cart'))->render(),
-        ]);
-    }
 
     
     // $product = MenuItem::with('category')->findOrFail($id);
@@ -96,4 +105,12 @@ class CartitemsController extends Controller
     // $menuItems = MenuItem::where('status', 1)->get();
 
     
+
+        return response()->json([
+            'success' => true,
+            'cart_html' => view('order.cart-items', compact('cart'))->render(),
+            'cart_count' => count($cart)
+        ]);
+    }
+
 }
