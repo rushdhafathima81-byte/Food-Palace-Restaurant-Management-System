@@ -28,24 +28,35 @@ class CheckoutController extends Controller
         $user = Auth::user();
 
         $cart = session()->get('cart', []);
-
-        $subtotal = 0;
-
-        foreach($cart as $item){
-
-            $subtotal += $item['price'] * $item['qty'];
-
-        }
+        $subtotal = collect($cart)->sum(function ($item) {
+            return $item['price'] * $item['qty'];
+        });
 
         $deliveryFee = ($type == 'home_delivery') ? 200 : 0;
 
-        $serviceCharge = 50;
+        $serviceCharge = in_array($type, [
+            'dine_in',
+            'table_reservation'
+        ]) ? 50 : 0;
 
         $tax = 0;
 
         $total = $subtotal + $deliveryFee + $serviceCharge + $tax;
 
-        return view('order.checkout',compact(
+        $estimatedTime = match($type){
+
+            'dine_in' => '20 - 25 Minutes',
+
+            'take_away' => '15 - 20 Minutes',
+
+            'home_delivery' => '30 - 45 Minutes',
+
+            'table_reservation' => 'Reserved',
+
+            default => '-'
+        };
+
+        return view('order.checkout', compact(
             'type',
             'user',
             'cart',
@@ -53,7 +64,8 @@ class CheckoutController extends Controller
             'deliveryFee',
             'serviceCharge',
             'tax',
-            'total'
+            'total',
+            'estimatedTime'
         ));
     }
 

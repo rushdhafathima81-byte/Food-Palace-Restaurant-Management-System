@@ -80,62 +80,8 @@
                         </h2>
 
                         <div class="space-y-4">
-                            <div class="flex justify-between mb-3">
-                                <span>Items Total</span>
-                                <span>Rs. {{ number_format($subtotal,2) }}</span>
-                            </div>
+                            @include('order.ordersummary')                           
 
-                            <div class="flex justify-between mb-3">
-                                <span>Delivery Fee</span>
-                                <span>Rs. {{ number_format($deliveryFee,2) }}</span>
-                            </div>
-
-                            <div class="flex justify-between mb-3">
-                                <span>Service Charge</span>
-                                <span>Rs. {{ number_format($serviceCharge,2) }}</span>
-                            </div>
-
-                            <div class="flex justify-between mb-3">
-                                <span>Tax</span>
-                                <span>Rs. {{ number_format($tax,2) }}</span>
-                            </div>
-
-                            <hr class="my-4">
-
-                            <div class="flex justify-between text-2xl font-bold">
-                                <span>Total</span>
-
-                                <span class="text-orange-500">
-                                    Rs. {{ number_format($total,2) }}
-                                </span>
-                            </div>
-
-                            <!-- <div class="flex justify-between text-gray-600">
-                                <span>Subtotal</span>
-                                <span>$40.00</span>
-                            </div> -->
-
-                            <!-- <div class="flex justify-between text-gray-600">
-                                <span>Delivery Fee</span>
-                                <span>$5.00</span>
-                            </div> -->
-
-                            <!-- <div class="flex justify-between text-gray-600">
-                                <span>Service Charge</span>
-                                <span>$2.00</span>
-                            </div>
-
-                            <!-- <div class="flex justify-between text-gray-600">
-                                <span>Tax</span>
-                                <span>$3.00</span>
-                            </div> -->
-
-                            <!-- <hr> -->
-
-                            <!-- <div class="flex justify-between text-2xl font-bold">
-                                <span>Total</span>
-                                <span class="text-orange-500">$50.00</span>
-                            </div> -->
                             
 
                         </div>

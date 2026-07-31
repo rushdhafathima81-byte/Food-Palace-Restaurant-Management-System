@@ -76,65 +76,26 @@
 
         @elseif($type == 'table_reservation')
 
-            @include('order.tablereservation')
+            @include('order.treservation')
 
         @endif
     </div>
 
     <!-- RIGHT PANEL -->
     <div class="w-full lg:w-[380px] flex-shrink-0">
-      <!-- <div class="border border-gray-200 rounded-md px-8 py-7 mb-6">
-        <h2 class="text-[22px] font-extrabold mb-5">Order Summary</h2>
+      <h2 class="text-2xl font-bold mb-6">
+          Order Summary
+      </h2> 
+      <div class="mb-6">
+          <h3 class="font-semibold">Order Type</h3>
+          <p class="text-orange-500">
+              {{ ucwords(str_replace('_', ' ', $type)) }}
+          </p>
+      </div>    
 
-        <div class="flex justify-between text-[15px] mb-4.5">
-          <span>Items Total</span>
-          <span></span>
-        </div>
-        <div class="flex justify-between text-[15px] mb-4.5">
-          <span>Delivery Fee</span>
-          <span>$20.00</span>
-        </div>
-        <div class="flex justify-between text-[15px] mb-4.5">
-          <span>Service Charge</span>
-          <span>$1.00</span>
-        </div>
-
-        <hr class="border-0 border-t-2 border-orange-500 my-2.5 mb-1.5">
-        <div class="flex justify-end text-[15px] mb-4.5">$2.00</div>
-
-        <div class="text-xl font-extrabold mb-5">Total Amount</div>
-        <div class="text-right text-3xl font-extrabold text-orange-500">$23.00</div>
-      </div> -->
-
-        <div class="flex justify-between mb-3">
-            <span>Items Total</span>
-            <span>Rs. {{ number_format($subtotal,2) }}</span>
-        </div>
-
-        <div class="flex justify-between mb-3">
-            <span>Delivery Fee</span>
-            <span>Rs. {{ number_format($deliveryFee,2) }}</span>
-        </div>
-
-        <div class="flex justify-between mb-3">
-            <span>Service Charge</span>
-            <span>Rs. {{ number_format($serviceCharge,2) }}</span>
-        </div>
-
-        <div class="flex justify-between mb-3">
-            <span>Tax</span>
-            <span>Rs. {{ number_format($tax,2) }}</span>
-        </div>
-
-        <hr class="my-4">
-
-        <div class="flex justify-between text-2xl font-bold">
-            <span>Total</span>
-
-            <span class="text-orange-500">
-                Rs. {{ number_format($total,2) }}
-            </span>
-        </div>
+       @include('order.ordersummary')    
+       
+       <hr/>
 
       <div class="text-orange-500 font-extrabold text-lg mb-4">Pay Here</div>
 

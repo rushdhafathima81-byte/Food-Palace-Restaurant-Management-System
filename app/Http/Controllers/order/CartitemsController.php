@@ -43,6 +43,8 @@ class CartitemsController extends Controller
             'product',
             'relatedProducts',
             'menuItems',
+            'cart',          // ← add this
+
             'subtotal',
             'deliveryFee',
             'serviceCharge',
