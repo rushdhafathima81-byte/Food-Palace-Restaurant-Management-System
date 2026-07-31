@@ -81,7 +81,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 //Route::get('/homehero', [HomeController::class, 'hero'])->name('homehero');
 Route::get('/about', [AboutController::class, 'about'])->name('about'); //frontend
 Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
-// Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
+//Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
 Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
 Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
 Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');

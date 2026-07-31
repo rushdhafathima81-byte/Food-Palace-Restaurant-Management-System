@@ -222,6 +222,9 @@
                                         class="w-full h-full object-cover">
                                 @endif
 
+                               <!-- href="{{ route('productdetails') }}" -->
+
+
                                 <a
                                     href="{{ route('productdetails', $item->id) }}"
                                     class="absolute bottom-2 right-2 
