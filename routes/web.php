@@ -50,9 +50,16 @@ use App\Http\Controllers\backend\ContsController;
 Route::get('/checkout',[CheckoutController::class,'index'])->name('checkout');
 
 
-Route::get('/profile', function () {
-    return view('order.profile');
-})->name('profile');
+// Route::get('/profile', function () {
+//     return view('order.profile');
+// })->name('profile');
+Route::middleware('auth')->group(function () {
+
+    Route::get('/profile', function () {
+        return view('order.profile');
+    })->name('profile');
+
+});
 
 Route::get('/dinein', function () {
     return view('order.dinein');
@@ -84,7 +91,10 @@ Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
 //Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
 Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
 Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
-Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');
+// Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');
+Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])
+->middleware('auth')
+->name('cart.add');
 Route::post('/cart/remove/{id}',[CartitemsController::class, 'remove'])
 ->name('cart.remove');
 
@@ -96,7 +106,8 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // });
 
 //login
-Route::get('/login', function () {return redirect()->route('home');})->name('login');
+// Route::get('/login', function () {return redirect()->route('home');})->name('login');
+
 Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

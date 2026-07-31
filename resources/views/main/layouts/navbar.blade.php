@@ -92,7 +92,7 @@
                      -->
                         <!-- login-->
 
-                        <button
+                        <!-- <button
                             @click="loginModal = true; activeForm = 'login';"
                             class="flex items-center gap-2 bg-black text-white px-6 py-3 underline !rounded-full hover:bg-orange-600 transition">
 
@@ -110,7 +110,86 @@
 
                             <span>Login / Sign Up</span>
 
-                        </button>
+                        </button> -->
+                        @auth
+
+                            <!-- Profile -->
+                            <div class="flex items-center gap-3">
+
+                                <a href="{{ route('profile') }}"
+                                class="flex items-center gap-2 bg-black text-white px-6 py-3 !rounded-full hover:bg-orange-600 transition">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-6 h-6 text-orange-500"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor">
+
+                                        <path stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 0115 0"/>
+
+                                    </svg>
+
+                                    <span>
+                                        {{ auth()->user()->name }}
+                                    </span>
+
+                                </a>
+
+
+                                <!-- Logout -->
+
+                                <form action="{{ route('logout') }}" method="POST">
+
+                                    @csrf
+
+                                    <button
+                                        class="text-red-500 hover:text-red-700">
+
+                                        Logout
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+
+                        @else
+
+
+                            <!-- Login -->
+
+                            <button
+                                @click="loginModal = true; activeForm = 'login';"
+                                class="flex items-center gap-2 bg-black text-white px-6 py-3 !rounded-full hover:bg-orange-600 transition">
+
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="w-6 h-6 text-orange-500">
+
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.964 0a9 9 0 10-11.964 0m11.964 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/>
+
+                                </svg>
+
+
+                                <span>
+                                    Login / Sign Up
+                                </span>
+
+
+                            </button>
+
+
+                        @endauth
 
                     </div>
 
@@ -163,11 +242,54 @@
                 <li><a href="{{ route('contact') }}" class="text-black !no-underline">Contact</a></li> 
               
                 <li>
-                    <button
+                    <!-- <button
                         @click="loginModal = true; activeForm = 'login'; open = false;"
                         class="text-black w-full text-left">
                         Login / Sign Up
-                    </button>
+                    </button> -->
+                    @auth
+
+                        <li>
+                            <a href="{{ route('profile') }}"
+                            class="text-black !no-underline">
+
+                                Profile ({{ auth()->user()->name }})
+
+                            </a>
+                        </li>
+
+                        <li>
+
+                            <form action="{{ route('logout') }}" method="POST">
+
+                                @csrf
+
+                                <button class="text-red-500">
+                                    Logout
+                                </button>
+
+                            </form>
+
+                        </li>
+
+
+                    @else
+
+
+                        <li>
+
+                            <button
+                                @click="loginModal = true; activeForm = 'login'; open = false;"
+                                class="text-black w-full text-left">
+
+                                Login / Sign Up
+
+                            </button>
+
+                        </li>
+
+
+                    @endauth
                 </li>
             </ul>    
               
