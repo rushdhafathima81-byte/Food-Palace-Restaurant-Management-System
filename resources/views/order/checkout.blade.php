@@ -23,8 +23,9 @@
           <label class="text-sm mb-2">Full Name</label>
             <input
                 type="text"
-                name="name"
-                value="{{ old('name', $user->name ?? '') }}"
+                name="customer_name"
+                value="{{ auth()->user()->full_name }}"
+                readonly
                 class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">
         </div>
         
@@ -32,8 +33,8 @@
           <label class="text-sm mb-2">Mobile Number</label>
           <input
                 type="text"
-                name="phone"
-                value="{{ old('phone', $user->phone ?? '') }}"
+                name="phone_number"
+                value="{{ old('phone_number', $user->phone_number ?? '') }}"
                 class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">       
         </div>
       </div>
