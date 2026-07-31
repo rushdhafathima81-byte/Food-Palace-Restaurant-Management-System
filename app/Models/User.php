@@ -72,4 +72,15 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
+    public function getFullNameAttribute()
+    {
+        return trim(
+            implode(' ', array_filter([
+                $this->firstname,
+                $this->middlename,
+                $this->lastname,
+            ]))
+        );
+    }
+
 }

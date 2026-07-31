@@ -222,11 +222,11 @@
                                         class="w-full h-full object-cover">
                                 @endif
 
-                               <!-- href="{{ route('productdetails') }}" -->
 
 
                                 <a
                                     href="{{ route('productdetails', $item->id) }}"
+
                                     class="absolute bottom-2 right-2 
                                     bg-gray-900 hover:bg-orange-500
                                     text-white w-9 h-9 rounded-full
