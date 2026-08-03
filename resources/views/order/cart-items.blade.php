@@ -2,9 +2,12 @@
 
     @foreach($cart as $id => $item)
 
-        <div
-            x-data="{ quantity: {{ $item['qty'] }} }"
-            class="bg-white rounded-xl shadow p-4 md:p-6 flex flex-col md:flex-row gap-6 mb-6">
+        
+            <div
+            <div
+                id="cart-item-{{ $id }}"
+                x-data="{ quantity: {{ $item['qty'] }} }"
+                class="bg-white rounded-xl shadow p-4 md:p-6 flex flex-col md:flex-row gap-6 mb-6">
 
             <!-- Product Image -->
             <img
@@ -30,7 +33,9 @@
                                 <!-- total -->
                             <h3 class="text-xl md:text-2xl text-gray-500" style="color: orange;">
                             
-                            <span x-text="({{ $item['price'] }} * quantity).toFixed(2)"></span>
+                            <span 
+                           
+                            x-text="({{ $item['price'] }} * quantity).toFixed(2)"></span>
                            </h3>
 
                             <div class="flex w-fit">
@@ -57,20 +62,16 @@
 
                     </div>
 
-                    <!--  Remove -->
-                    <div class="flex flex-row md:flex-col justify-between md:items-end items-center gap-4">
+                   
+   
 
-                        <button
-                            class="remove-cart-btn"
-                            data-id="{{ $id }}">
 
-                            <i class="fa-regular fa-trash-can text-xl text-gray-500 hover:text-red-500 transition"></i>
-
-                        </button>
-
-                    </div>
-
-                </div>
+<button
+    type="button"
+    class="remove-cart-btn"
+    data-id="{{ $id }}">
+     <i class="fa-regular fa-trash-can text-xl text-gray-500 hover:text-red-500 transition"></i>
+           </div>
 
             </div>
 

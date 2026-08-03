@@ -1,4 +1,4 @@
-@extends('order.layouts.app')
+@extends('main.layouts.app')
 @section('content')
 
     <!-- Main -->
@@ -79,11 +79,15 @@
                             Order Summary
                         </h2>
 
-                        <div class="space-y-4">
-                            @include('order.ordersummary')                           
-
-                            
-
+                        <div id="order-summary-container" class="space-y-4">
+                            @include('order.ordersummary', [
+        'cart'          => $cart,
+        'subtotal'      => $subtotal,
+        'deliveryFee'   => $deliveryFee,
+        'serviceCharge' => $serviceCharge,
+        'tax'           => 0,
+        'total'         => $total,
+    ])
                         </div>
 
                         <button 
@@ -180,13 +184,20 @@
                                 Add
                             </button> -->
 
-                            <form action="{{ route('cart.add',$item->id) }}" method="POST">
+                            <!-- <form action="{{ route('cart.add',$item->id) }}" method="POST">
                                 @csrf
 
                                 <button class="bg-orange-500 text-white px-2 py-2 rounded-lg">
                                     Add
                                 </button>
-                            </form>
+                            </form> -->
+
+                            <button
+                                type="button"
+                                class="also-like-add-btn bg-orange-500 text-white px-2 py-2 rounded-lg"
+                                data-id="{{ $item->id }}">
+                                Add
+                            </button>
 
                         </div>
 
@@ -202,122 +213,49 @@
 
     </section>
 
-
-    <!-- <script>
-        document.addEventListener('DOMContentLoaded', function () {
-
-            document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
-
-                btn.addEventListener('click', function () {
-
-                    const productId = this.dataset.id;
-
-                    fetch(`/cart/add/${productId}`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                        }
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.success) {
-                            document.getElementById('cart-items-container').innerHTML = data.cart_html;
-                        }
-                    })
-                    .catch(err => console.error(err));
-
-                });
-
-        const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-        const cartContainer = document.getElementById('cart-items-container');
-        
-
-        // ✅ Add to Cart
-        document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                const productId = this.dataset.id;
-
-                fetch(`/cart/add/${productId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                        'X-CSRF-TOKEN': csrfToken
-                    }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        cartContainer.innerHTML = data.cart_html;
-                    }
-                })
-                .catch(err => console.error('Add error:', err));
-            });
-        });
-
-        // Remove from Cart (Event Delegation - dynamic buttons-க்கும் வேலை செய்யும்)
-        cartContainer.addEventListener('click', function (e) {
-            const btn = e.target.closest('.remove-cart-btn');
-            if (btn) {
-                const productId = btn.dataset.id;
-
-                fetch(`/cart/remove/${productId}`, {
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': csrfToken
-                    }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        cartContainer.innerHTML = data.cart_html;
-                    }
-                })
-                .catch(err => console.error('Remove error:', err));
-            }
-        });
-
-        function goCheckout(type){
-
-            window.location.href ="/checkout?type=" + type;
-
-        }
-    </script> -->
-    <script>
+<script>
 document.addEventListener('DOMContentLoaded', function () {
 
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     const cartContainer = document.getElementById('cart-items-container');
+    const orderSummary = document.getElementById('order-summary-container');
 
-    // Add to Cart
-    document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+    // Add to Cart (You May Also Like)
+    document.addEventListener('click', function (e) {
 
-            const productId = this.dataset.id;
+        const btn = e.target.closest('.also-like-add-btn');
+        if (!btn) return;
 
-            fetch(`/cart/add/${productId}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken
-                }
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    cartContainer.innerHTML = data.cart_html;
-                }
-            })
-            .catch(err => console.error('Add error:', err));
+        const productId = btn.dataset.id;
+
+        fetch(`/cart/add/${productId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.success) {
+
+                cartContainer.innerHTML = data.cart_html;
+
+                orderSummary.innerHTML = data.order_summary_html;
+
+            }
+
         });
+
     });
 
-    // Remove from Cart
+    // Remove Item
     cartContainer.addEventListener('click', function (e) {
 
         const btn = e.target.closest('.remove-cart-btn');
+
         if (!btn) return;
 
         const productId = btn.dataset.id;
@@ -325,25 +263,113 @@ document.addEventListener('DOMContentLoaded', function () {
         fetch(`/cart/remove/${productId}`, {
             method: 'POST',
             headers: {
+                'Accept': 'application/json',
                 'X-CSRF-TOKEN': csrfToken
             }
         })
         .then(res => res.json())
         .then(data => {
+
             if (data.success) {
+
                 cartContainer.innerHTML = data.cart_html;
+
+                orderSummary.innerHTML = data.order_summary_html;
+
             }
-        })
-        .catch(err => console.error('Remove error:', err));
+
+        });
+
     });
 
 });
 
-// Global function
+// Checkout
 function goCheckout(type) {
+
     window.location.href = "/checkout?type=" + type;
+
+}
+
+// Quantity Update
+function updateQty(id, qty) {
+
+    fetch(`/cart/update/${id}`, {
+
+        method: 'POST',
+
+        headers: {
+
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+
+        },
+
+        body: JSON.stringify({
+            qty: qty
+        })
+
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.success) {
+
+            if (data.deleted) {
+
+                document.getElementById(`cart-item-${id}`)?.remove();
+
+            } else {
+
+                const itemTotal = document.getElementById(`item-total-${id}`);
+
+                if (itemTotal) {
+
+                    itemTotal.innerText = 'Rs. ' + Number(data.item_total).toFixed(2);
+
+                }
+
+            }
+
+            document.getElementById('order-summary-container').innerHTML =
+                data.order_summary_html;
+
+        }
+
+    })
+    .catch(err => console.log(err));
+
+}
+
+function removeFromCart(id) {
+    fetch(`/cart/remove/${id}`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Accept'      : 'application/json',
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+
+            // Cart items update — refresh இல்லாம ✅
+            document.querySelector('#cart-items').innerHTML
+                = data.cart_html;
+
+            // Order summary update ✅
+            document.querySelector('#order-summary').innerHTML
+                = data.order_summary_html;
+
+            // Cart count update ✅
+            document.querySelector('#cart-count').textContent
+                = data.cart_count;
+        }
+    })
+    .catch(err => console.error('Error:', err));
 }
 </script>
-
 
 @endsection

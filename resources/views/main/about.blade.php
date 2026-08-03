@@ -20,8 +20,8 @@
                 <!-- About Image -->
                 <img src="{{ $items->getImage() }}"
                     alt="About Image"
-                    class="relative z-10 w-[350px] h-[350px] rounded-full object-cover border-8 border-white shadow-xl"
-                    data-aos="fade-in">
+                 class="relative z-10 w-[600px] h-[600px] rounded-full object-cover border-1 border-white shadow-xl"
+                            data-aos="fade-in">
 
             </div>
     @endif
