@@ -91,7 +91,8 @@ class AuthController extends Controller
 
 }
 
-        return redirect()->route($redirectTo);
+        // return redirect()->route($redirectTo);
+        return redirect()->route('home');
     }
 
     return back()->with('error', 'Invalid Email or Password');
@@ -132,6 +133,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard');
+        // return redirect()->route('dashboard');
+         return redirect()->route('home');
     }
 }

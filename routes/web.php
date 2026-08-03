@@ -97,6 +97,11 @@ Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])
 ->name('cart.add');
 Route::post('/cart/remove/{id}',[CartitemsController::class, 'remove'])
 ->name('cart.remove');
+Route::post('/cart/update/{id}', [CartitemsController::class, 'updateQty'])->name('cart.updateQty');
+// routes/web.php
+Route::delete('/cart/remove/{id}', [CartitemsController::class, 'remove'])
+     ->name('cart.remove');
+
 
 
 Route::get('/services', [HomeController::class, 'services'])->name('services');

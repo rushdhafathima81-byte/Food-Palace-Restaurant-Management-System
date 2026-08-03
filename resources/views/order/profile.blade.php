@@ -1,65 +1,306 @@
-@extends('main.layouts.app')
-@section('content')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
 
-<div class="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-10">
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    <div class="bg-white rounded-[2.5rem] shadow-xl w-full max-w-sm p-8 text-center">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
 
-        <!-- Profile Image -->
-        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-lg mb-6">
-            <img 
-                src="{{ asset('images/profile-placeholder.jpg') }}" 
-                alt="Profile picture"
-                class="w-full h-full object-cover">
+<div class="max-w-7xl mx-auto py-10 px-5">
+
+    <div class="grid lg:grid-cols-4 gap-8">
+
+        <!-- Sidebar -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+
+            <div class="text-center">
+
+                <img src="https://i.pravatar.cc/150?img=12"
+                    class="w-28 h-28 rounded-full mx-auto border-4 border-orange-500">
+
+                <h2 class="text-2xl font-bold mt-4">
+                    Fathima Rushdha
+                </h2>
+
+                <p class="text-gray-500">
+                    Customer
+                </p>
+
+            </div>
+
+            <hr class="my-6">
+
+            <ul class="space-y-3">
+
+                <li>
+                    <a href="#" class="flex items-center gap-3 text-orange-500 font-semibold">
+                        <i class="fa fa-user"></i>
+                        My Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" class="flex items-center gap-3 hover:text-orange-500">
+                        <i class="fa fa-box"></i>
+                        My Orders
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" class="flex items-center gap-3 hover:text-orange-500">
+                        <i class="fa fa-cart-shopping"></i>
+                        My Cart
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" class="flex items-center gap-3 hover:text-orange-500">
+                        <i class="fa fa-location-dot"></i>
+                        Address
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" class="flex items-center gap-3 hover:text-orange-500">
+                        <i class="fa fa-lock"></i>
+                        Change Password
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" class="flex items-center gap-3 text-red-500">
+                        <i class="fa fa-right-from-bracket"></i>
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
         </div>
 
-        <!-- Name -->
-        <h1 class="text-4xl font-serif font-bold text-gray-900 mb-1">
-            Hi Shalini
-        </h1>
+        <!-- Main Content -->
+        <div class="lg:col-span-3 space-y-8">
 
-        <!-- Location -->
-        <p class="text-xl text-gray-400 font-serif mb-8">
-            New York
-        </p>
+            <!-- Profile Card -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
 
-        <!-- Menu Buttons -->
-        <div class="space-y-4">
+                <div class="flex justify-between items-center mb-6">
 
-            <a href="#"
-                class="flex items-center gap-4 bg-white border border-gray-200 rounded-full px-6 py-4 shadow-sm hover:shadow-md transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                        d="M3 12l9-9 9 9M4 10v10a1 1 0 001 1h4a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h4a1 1 0 001-1V10" />
-                </svg>
-                <span class="text-lg text-gray-800">My Account</span>
-            </a>
+                    <h2 class="text-3xl font-bold">
+                        Personal Information
+                    </h2>
 
-            <a href="#"
-                class="flex items-center gap-4 bg-white border border-gray-200 rounded-full px-6 py-4 shadow-sm hover:shadow-md transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                <span class="text-lg text-gray-800">My Orders</span>
-            </a>
+                    <button
+                        class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-lg">
+                        Edit Profile
+                    </button>
 
-            <a href="#"
-                class="flex items-center gap-4 bg-white border border-gray-200 rounded-full px-6 py-4 shadow-sm hover:shadow-md transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-900" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm-3 8V6a3 3 0 116 0v3H9z"/>
-                </svg>
-                <span class="text-lg text-gray-800">Change Password</span>
-            </a>
+                </div>
 
-            <a href="#"
-                class="flex items-center gap-4 bg-white border border-gray-200 rounded-full px-6 py-4 shadow-sm hover:shadow-md transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h5a2 2 0 012 2v1" />
-                </svg>
-                <span class="text-lg text-gray-800">Log Out</span>
-            </a>
+                <div class="grid md:grid-cols-2 gap-6">
+
+                    <div>
+
+                        <label class="text-gray-500">Full Name</label>
+
+                        <p class="font-semibold text-lg">
+                            Fathima Rushdha
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <label class="text-gray-500">Email</label>
+
+                        <p class="font-semibold text-lg">
+                            fathima@gmail.com
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <label class="text-gray-500">Phone</label>
+
+                        <p class="font-semibold text-lg">
+                            +94 77 1234567
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <label class="text-gray-500">Gender</label>
+
+                        <p class="font-semibold text-lg">
+                            Female
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <label class="text-gray-500">Address</label>
+
+                        <p class="font-semibold text-lg">
+                            Colombo, Sri Lanka
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <label class="text-gray-500">Joined</label>
+
+                        <p class="font-semibold text-lg">
+                            10 January 2026
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+            <div class="grid md:grid-cols-4 gap-5">
+
+                <div class="bg-white shadow-lg rounded-xl p-6 text-center">
+
+                    <h2 class="text-4xl font-bold text-orange-500">
+                        18
+                    </h2>
+
+                    <p class="text-gray-500">
+                        Total Orders
+                    </p>
+
+                </div>
+
+                <div class="bg-white shadow-lg rounded-xl p-6 text-center">
+
+                    <h2 class="text-4xl font-bold text-yellow-500">
+                        2
+                    </h2>
+
+                    <p class="text-gray-500">
+                        Pending
+                    </p>
+
+                </div>
+
+                <div class="bg-white shadow-lg rounded-xl p-6 text-center">
+
+                    <h2 class="text-4xl font-bold text-green-500">
+                        15
+                    </h2>
+
+                    <p class="text-gray-500">
+                        Delivered
+                    </p>
+
+                </div>
+
+                <div class="bg-white shadow-lg rounded-xl p-6 text-center">
+
+                    <h2 class="text-4xl font-bold text-red-500">
+                        1
+                    </h2>
+
+                    <p class="text-gray-500">
+                        Cancelled
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+
+                <div class="flex justify-between items-center mb-6">
+
+                    <h2 class="text-2xl font-bold">
+                        Recent Orders
+                    </h2>
+
+                    <button class="text-orange-500 font-semibold">
+                        View All
+                    </button>
+
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full">
+
+                        <thead class="bg-orange-500 text-white">
+
+                            <tr>
+
+                                <th class="p-3">Order ID</th>
+                                <th class="p-3">Item</th>
+                                <th class="p-3">Price</th>
+                                <th class="p-3">Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr class="border-b">
+
+                                <td class="p-3">#1001</td>
+                                <td class="p-3">Chicken Burger</td>
+                                <td class="p-3">Rs.1200</td>
+                                <td class="p-3">
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">
+                                        Delivered
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr class="border-b">
+
+                                <td class="p-3">#1002</td>
+                                <td class="p-3">Pizza</td>
+                                <td class="p-3">Rs.2400</td>
+                                <td class="p-3">
+                                    <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full">
+                                        Pending
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td class="p-3">#1003</td>
+                                <td class="p-3">Fried Rice</td>
+                                <td class="p-3">Rs.1500</td>
+                                <td class="p-3">
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full">
+                                        Cancelled
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
 
         </div>
 
@@ -67,4 +308,5 @@
 
 </div>
 
-@endsection
+</body>
+</html>

@@ -210,7 +210,7 @@
 
                 <!-- Cart -->
                 <li>
-                    <a href="{{ route('cart') }}" class="flex items-center gap-2 text-black !no-underline">
+                    <a href="#" class="flex items-center gap-2 text-black !no-underline">
                         <svg xmlns="http://www.w3.org/2000/svg"
                             class="h-6 w-6"
                             fill="none"

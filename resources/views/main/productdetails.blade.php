@@ -176,7 +176,7 @@ class="bg-orange-700 text-white px-5 py-3 rounded-r-lg">
 
 <form action="{{ route('cart.add',$product->id) }}" method="POST">
 @csrf
-
+<input type="hidden" name="qty" :value="quantity">
 <button
 class="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold">
 Add To Cart
