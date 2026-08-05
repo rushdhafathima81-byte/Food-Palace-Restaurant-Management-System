@@ -2,253 +2,130 @@
 
     <div class="max-w-7xl mx-auto px-6">
 
-
         <!-- Title -->
         <div class="text-center mb-12">
-
             <h2 class="text-3xl font-bold text-black">
                 Our Services
             </h2>
-
         </div>
-
 
         <!-- Services Carousel -->
         <div class="swiper serviceSwiper">
 
             <div class="swiper-wrapper">
 
+                @forelse($servicesections as $service)
 
-                <!-- Service Card 1 -->
-                <div class="swiper-slide">
+                    <div class="swiper-slide">
 
-                    <div class="border-2 border-orange-500 
-                                rounded-[25px] 
-                                p-6 
-                                h-[260px]
-                                bg-white
-                                text-center
-                                shadow-lg
-                                hover:shadow-xl
-                                transition">
+                        <div class="border-2 border-orange-500
+            rounded-[25px]
+            p-6
+            h-[260px]
+            bg-white
+            text-center
+            shadow-lg
+            hover:shadow-xl
+            transition
+            flex flex-col justify-center items-center">
 
-                        <i class="fa-solid fa-utensils 
-                                text-black 
-                                text-6xl 
-                                mb-5">
-                        </i>
+    @if(!empty($service->getImage()))
 
+        <img src="{{ $service->getImage() }}"
+             alt="{{ $service->name }}"
+             class="w-20 h-20 object-cover rounded-full mb-5">
 
-                        <h3 class="text-2xl font-bold mb-3">
-                            Dine-In
-                        </h3>
+    @else
 
+        <i class="fa-solid fa-utensils text-black text-6xl mb-5"></i>
 
-                        <p class="text-gray-600 text-sm leading-6">
-                            Enjoy a comfortable and welcoming dining experience 
-                            with freshly prepared meals served directly to your table.
-                        </p>
+    @endif
 
+    <h3 class="text-2xl font-bold mb-3">
+        {{ $service->name }}
+    </h3>
+
+    <p class="text-gray-600 text-sm leading-6">
+        {{ $service->description }}
+    </p>
+
+</div>
+                    </div>
+
+                @empty
+
+                    <div class="swiper-slide">
+
+                        <div class="border-2 border-gray-300
+                                    rounded-[25px]
+                                    p-6
+                                    h-[260px]
+                                    bg-white
+                                    text-center
+                                    flex items-center justify-center">
+
+                            <h3 class="text-xl font-semibold text-gray-500">
+                                No services available.
+                            </h3>
+
+                        </div>
 
                     </div>
 
-                </div>
-
-
-
-                <!-- Service Card 2 -->
-                <div class="swiper-slide">
-
-                    <div class="border-2 border-orange-500 
-                                rounded-[25px] 
-                                p-6 
-                                h-[260px]
-                                bg-white
-                                text-center
-                                hover:shadow-xl
-                                transition">
-
-
-                        <i class="fa-solid fa-bag-shopping
-                                text-black 
-                                text-6xl 
-                                mb-5">
-                        </i>
-
-
-                        <h3 class="text-2xl font-bold mb-3">
-                            Takeaway
-                        </h3>
-
-
-                        <p class="text-gray-600 text-sm leading-6">
-                            Order your favorite dishes and pick them up 
-                            at your convenience. Freshly packed and ready to enjoy.
-                        </p>
-
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Service Card 3 -->
-                <div class="swiper-slide">
-
-                    <div class="border-2 border-orange-500 
-                                rounded-[25px] 
-                                p-6 
-                                h-[260px]
-                                bg-white
-                                text-center
-                                hover:shadow-xl
-                                transition">
-
-
-                        <i class="fa-solid fa-motorcycle
-                                text-black 
-                                text-6xl 
-                                mb-5">
-                        </i>
-
-
-                        <h3 class="text-2xl font-bold mb-3">
-                            Home Delivery
-                        </h3>
-
-
-                        <p class="text-gray-600 text-sm leading-6">
-                            Get delicious meals delivered straight 
-                            to your doorstep quickly and safely.
-                        </p>
-
-
-                    </div>
-
-                </div>
-
-
-
-
-                <!-- Service Card 4 -->
-                <div class="swiper-slide">
-
-                    <div class="border-2 border-orange-500 
-                                rounded-[25px] 
-                                p-6 
-                                h-[260px]
-                                bg-white
-                                text-center
-                                hover:shadow-xl
-                                transition">
-
-
-                        <i class="fa-solid fa-chair
-                                text-black 
-                                text-6xl 
-                                mb-5">
-                        </i>
-
-
-                        <h3 class="text-2xl font-bold mb-3">
-                            Table Reservation
-                        </h3>
-
-
-                        <p class="text-gray-600 text-sm leading-6">
-                            Reserve your table in advance to enjoy 
-                            a smooth dining experience with family and friends.
-                        </p>
-
-
-                    </div>
-
-                </div>
-
-                <!-- Service Card 5 -->
-                <div class="swiper-slide">
-
-                    <div class="border-2 border-orange-500 
-                                rounded-[25px] 
-                                p-6 
-                                h-[260px]
-                                bg-white
-                                text-center
-                                hover:shadow-xl
-                                transition">
-
-
-                        <i class="fa-solid fa-chair
-                                text-black 
-                                text-6xl 
-                                mb-5">
-                        </i>
-
-
-                        <h3 class="text-2xl font-bold mb-3">
-                            Table Reservation
-                        </h3>
-
-
-                        <p class="text-gray-600 text-sm leading-6">
-                            Reserve your table in advance to enjoy 
-                            a smooth dining experience with family and friends.
-                        </p>
-
-
-                    </div>
-
-                </div>
-
-
+                @endforelse
 
             </div>
 
+            <!-- Optional navigation -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
 
         </div>
-
 
     </div>
 
 </section>
 
- 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-var swiper = new Swiper(".serviceSwiper", {
+    new Swiper(".serviceSwiper", {
 
-    slidesPerView: 4,
+        slidesPerView: 4,
+        spaceBetween: 25,
+        loop: true,
 
-    spaceBetween: 25,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
 
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
 
-    loop:true,
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
 
-
-    autoplay:{
-        delay:5000,
-        disableOnInteraction:false,
-    },
-
-
-    breakpoints: {
-
+        breakpoints: {
             320: {
                 slidesPerView: 1,
             },
-
             640: {
                 slidesPerView: 2,
             },
-
             1024: {
                 slidesPerView: 4,
             }
-
         }
 
+    });
+
 });
-
-
-</script>   
+</script>

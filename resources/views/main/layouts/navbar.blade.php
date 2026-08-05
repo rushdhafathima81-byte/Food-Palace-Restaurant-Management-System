@@ -63,7 +63,7 @@
                     
                     <div class="hidden lg:flex items-center gap-5">
                         <!-- Cart -->
-                        <a href="#" class="text-black hover:text-orange-500 transition">
+                        <!-- <a href="#" class="text-black hover:text-orange-500 transition">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="h-6 w-6"
                                 fill="none"
@@ -74,10 +74,10 @@
                                     stroke-width="2"
                                     d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12m-9 0a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2"/>
                             </svg>
-                        </a>
+                        </a> -->
 
                         <!-- Search -->
-                        <a href="#" class="text-black hover:text-orange-500 transition">
+                        <!-- <a href="#" class="text-black hover:text-orange-500 transition">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="h-6 w-6"
                                 fill="none"
@@ -89,10 +89,10 @@
                                     d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/>
                             </svg>
                         </a>
-                    
+                     -->
                         <!-- login-->
 
-                        <button
+                        <!-- <button
                             @click="loginModal = true; activeForm = 'login';"
                             class="flex items-center gap-2 bg-black text-white px-6 py-3 underline !rounded-full hover:bg-orange-600 transition">
 
@@ -110,8 +110,167 @@
 
                             <span>Login / Sign Up</span>
 
-                        </button>
+                        </button> -->
+                        <!-- @auth -->
 
+                            <!-- Profile -->
+                            <!-- <div class="flex items-center gap-3"> -->
+
+                                <!-- <a href="{{ route('profile') }}"
+                                class="flex items-center gap-2 bg-black text-white px-6 py-3 !rounded-full hover:bg-orange-600 transition">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-6 h-6 text-orange-500"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor">
+
+                                        <path stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 0115 0"/>
+
+                                    </svg>
+
+                                    <span>
+                                        {{ auth()->user()->name }}
+                                    </span>
+
+                                </a> -->
+
+
+                                <!-- Logout -->
+
+                                <!-- <form action="{{ route('logout') }}" method="POST">
+
+                                    @csrf
+
+                                    <button
+                                        class="text-red-500 hover:text-red-700">
+
+                                        Logout
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+
+                        @else -->
+
+
+                            <!-- Login -->
+
+                            <!-- <button
+                                @click="loginModal = true; activeForm = 'login';"
+                                class="flex items-center gap-2 bg-black text-white px-6 py-3 !rounded-full hover:bg-orange-600 transition">
+
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="w-6 h-6 text-orange-500">
+
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.964 0a9 9 0 10-11.964 0m11.964 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/>
+
+                                </svg>
+
+
+                                <span>
+                                    Login / Sign Up
+                                </span>
+
+
+                            </button>
+
+
+                        @endauth -->
+@auth
+
+    <!-- Profile Dropdown -->
+    <div class="relative" x-data="{ profileOpen: false }">
+
+        <button
+            @click="profileOpen = !profileOpen"
+            @click.outside="profileOpen = false"
+            class="flex items-center gap-3 focus:outline-none">
+
+            
+
+                 <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold text-lg uppercase">
+                    {{ substr(auth()->user()->firstname, 0, 1) }}{{ substr(auth()->user()->lastname, 0, 1) }}
+                </div>
+
+            <div class="hidden md:block text-left">
+                <h6 class="mb-0 text-sm font-semibold text-black leading-tight">
+                    {{ auth()->user()->name }}
+                </h6>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4 text-gray-500"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7"/>
+            </svg>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div
+            x-show="profileOpen"
+            x-transition
+            class="absolute right-0 mt-3 w-56 bg-white rounded-xl shadow-lg py-2 z-50">
+
+            <a href="{{ route('profile') }}"
+               class="block px-4 py-2 text-sm text-black hover:bg-orange-50 hover:text-orange-500 !no-underline">
+                Profile
+            </a>
+
+            <a href="#"
+               class="block px-4 py-2 text-sm text-black hover:bg-orange-50 hover:text-orange-500 !no-underline">
+                Privacy Setting
+            </a>
+
+            <hr class="my-2 border-gray-200">
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit"
+                    class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+
+@else
+
+    <!-- Login -->
+    <button
+        @click="loginModal = true; activeForm = 'login';"
+        class="flex items-center gap-2 bg-black text-white px-6 py-3 !rounded-full hover:bg-orange-600 transition">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6 text-orange-500">
+
+            <path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.964 0a9 9 0 10-11.964 0m11.964 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+
+        <span>Login / Sign Up</span>
+    </button>
+
+@endauth
                     </div>
 
                     <button
@@ -163,11 +322,92 @@
                 <li><a href="{{ route('contact') }}" class="text-black !no-underline">Contact</a></li> 
               
                 <li>
-                    <button
+                    <!-- <button
                         @click="loginModal = true; activeForm = 'login'; open = false;"
                         class="text-black w-full text-left">
                         Login / Sign Up
-                    </button>
+                    </button> -->
+                  @auth
+
+    <!-- Profile Dropdown -->
+    <div class="relative" x-data="{ profileOpen: false }">
+
+        <button
+            @click="profileOpen = !profileOpen"
+            @click.outside="profileOpen = false"
+            class="flex items-center gap-3 focus:outline-none">
+
+            
+
+                 <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold text-lg uppercase">
+                    {{ substr(auth()->user()->firstname, 0, 1) }}{{ substr(auth()->user()->lastname, 0, 1) }}
+                </div>
+
+            <div class="hidden md:block text-left">
+                <h6 class="mb-0 text-sm font-semibold text-black leading-tight">
+                    {{ auth()->user()->name }}
+                </h6>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4 text-gray-500"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7"/>
+            </svg>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div
+            x-show="profileOpen"
+            x-transition
+            class="absolute right-0 mt-3 w-56 bg-white rounded-xl shadow-lg py-2 z-50">
+
+            <a href="{{ route('profile') }}"
+               class="block px-4 py-2 text-sm text-black hover:bg-orange-50 hover:text-orange-500 !no-underline">
+                Profile
+            </a>
+
+            <a href="#"
+               class="block px-4 py-2 text-sm text-black hover:bg-orange-50 hover:text-orange-500 !no-underline">
+                Privacy Setting
+            </a>
+
+            <hr class="my-2 border-gray-200">
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit"
+                    class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+
+@else
+
+    <!-- Login -->
+    <button
+        @click="loginModal = true; activeForm = 'login';"
+        class="flex items-center gap-2 bg-black text-white px-6 py-3 !rounded-full hover:bg-orange-600 transition">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6 text-orange-500">
+
+            <path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.964 0a9 9 0 10-11.964 0m11.964 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+
+        <span>Login / Sign Up</span>
+    </button>
+
+@endauth
                 </li>
             </ul>    
               

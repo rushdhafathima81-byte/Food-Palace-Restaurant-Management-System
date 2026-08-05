@@ -15,6 +15,7 @@ class MenuItem extends Model
         'image',
         'description',
         'category_id',
+        'is_featured',
         'status',
     ];
 
@@ -28,6 +29,14 @@ class MenuItem extends Model
         return $this->belongsToMany(
             SpecialOffer::class,
             'special_offer_menu_item'
+        );
+    }
+
+    public function comboMeals()
+    {
+        return $this->belongsToMany(
+            ComboMeal::class,
+            'combo_meal_menu_item'
         );
     }
 }

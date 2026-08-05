@@ -64,8 +64,11 @@
                     <thead>
                         <tr>
                             <th>Image</th>
+                            <th>Sub Title</th>
                             <th>Name1</th>
                             <th>Name2</th>
+                            <th>Name3</th>
+                            <th>Name4</th>
                             <th>Description</th>
                             <th>Button Text</th>
                             <th>Button Link</th>
@@ -90,6 +93,12 @@
                                 <td>{{ $hero->sub_title }}</td>
 
                                 <td>{{ $hero->title_line_1 }}</td>
+                                
+                                <td>{{ $hero->title_line_2 }}</td>
+
+                                <td>{{ $hero->title_line_3 }}</td>
+
+                                <td>{{ $hero->title_line_4 }}</td>
 
                                 <td>{{ $hero->description }}</td>
 

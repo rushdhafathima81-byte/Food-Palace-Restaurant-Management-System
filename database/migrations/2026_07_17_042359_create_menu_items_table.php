@@ -27,6 +27,7 @@ return new class extends Migration
                 'Drinks'
             ]);
 
+
             $table->boolean('status')->default(true);
 
             $table->timestamps();

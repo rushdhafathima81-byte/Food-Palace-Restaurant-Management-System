@@ -11,7 +11,7 @@
                 allowfullscreen
                 referrerpolicy="no-referrer-when-downgrade">
             </iframe>
-
+@forelse($contactlist as $cont)
             <!-- Orange Card -->
             <div
                 
@@ -28,18 +28,18 @@
 
                 <!-- Title -->
                 <h2 class="text-white text-[19px] font-bold leading-tight">
-                    Food Palace
+                     {{ $cont->title }}
                 </h2>
 
                 <h3 class="text-black text-[18px] font-semibold mt-1">
-                    Colombo
+                    {{ $cont->location }}
                 </h3>
 
                 <!-- Address -->
                 <div class="mt-8 space-y-1">
 
                     <p class="text-white text-[15px] leading-4 font-medium">
-                        Main Street,colombo.Srilanka
+                        {{ $cont->street }}
                     </p>
 
                     <p class="text-white text-[15px] leading-4 font-medium">
@@ -52,11 +52,11 @@
                 <div class="mt-3 space-y-1">
 
                     <p class="text-white text-[15px] leading-4font-semibold">
-                        Phone number
+                        {{ $cont->call }}
                     </p>
 
                     <p class="text-black text-[18px] leading-4 font-extrabold mt-1">
-                        +94758545896
+                        {{ $cont->mobilenum }}
                     </p>
 
                 </div>
@@ -65,17 +65,23 @@
                 <div class="mt-3">
 
                     <p class="text-white text-[15px] leading-4 font-semibold">
-                        Website
+                        {{ $cont->email }}
                     </p>
 
                     <p class="text-black text-[18px] font-extrabold mt-1 ">
-                        www.foodpalace.com
+                        {{ $cont->eadrress }}
                     </p>
 
                 </div>
 
             </div>
+@empty
 
+<h2 class="text-center text-red-500 text-2xl">
+    No records found
+</h2>
+
+@endforelse
         </div>
 
     </div>

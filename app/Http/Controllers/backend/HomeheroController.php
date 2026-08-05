@@ -44,6 +44,9 @@ class HomeheroController extends Controller
     $request->validate([
         'sub_title' => 'required|string|max:255',
         'title_line_1' => 'required|string|max:255',
+        'title_line_2' => 'required|string|max:255',
+        'title_line_3' => 'required|string|max:255',
+        'title_line_4' => 'required|string|max:255',
         'description' => 'required|string',
         'button_text' => 'nullable|string|max:255',
         'button_link' => 'nullable|string|max:255',
@@ -68,6 +71,12 @@ HeroSection::create([
     'sub_title' => $request->sub_title,
 
     'title_line_1' => $request->title_line_1,
+
+    'title_line_2' => $request->title_line_2,
+
+    'title_line_3' => $request->title_line_3,
+
+    'title_line_4' => $request->title_line_4,
 
     'description' => $request->description,
 
@@ -122,6 +131,9 @@ HeroSection::create([
         $request->validate([
             'sub_title' => 'required|string|max:255',
             'title_line_1' => 'required|string|max:255',
+            'title_line_2' => 'required|string|max:255',
+            'title_line_3' => 'required|string|max:255',
+            'title_line_4' => 'required|string|max:255',
             'description' => 'required|string',
             'button_text' => 'nullable|string|max:255',
             'button_link' => 'nullable|string|max:255',
@@ -151,6 +163,9 @@ HeroSection::create([
         // Update other fields
         $herosections->sub_title = $request->sub_title;
         $herosections->title_line_1 = $request->title_line_1;
+        $herosections->title_line_2 = $request->title_line_2;
+        $herosections->title_line_3 = $request->title_line_3;
+        $herosections->title_line_4 = $request->title_line_4;
         $herosections->description = $request->description;
         $herosections->button_text = $request->button_text;
         $herosections->button_link = $request->button_link;
