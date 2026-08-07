@@ -85,83 +85,76 @@
             
         </div> -->
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            @foreach($menuItems as $item)
+    @foreach($menuItems as $item)
 
-                <div class="group bg-white rounded-2xl shadow-md overflow-hidden 
-                            hover:shadow-xl transition duration-300">
+        <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex items-center justify-between gap-4">
 
-                    <!-- Image -->
-                    <a href="{{ route('productdetails', $item->id) }}">
+            <!-- Content -->
+            <div class="flex-1">
 
-                        <div class="overflow-hidden">
+                <a href="{{ route('productdetails', $item->id) }}"
+                    class="!no-underline text-black">
 
-                            <img
-                                src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
-                                alt="{{ $item->name }}"
-                                class="w-full h-64 object-cover 
-                                    group-hover:scale-110 transition duration-500">
+                    <h3 class="text-lg font-bold text-gray-900 hover:text-orange-500 transition">
+                        {{ $item->name }}
+                    </h3>
 
-                        </div>
+                </a>
 
-                    </a>
+                <p class="text-gray-500 text-sm mt-2 line-clamp-3">
+                    {{ $item->description }}
+                </p>
 
+                <div class="mt-3 flex items-center gap-3">
 
-                    <!-- Content -->
-                    <div class="p-5">
+                    <span class="text-orange-500 font-bold text-xl">
+                        Rs. {{ number_format($item->price,2) }}
+                    </span>
 
-                        <a href="{{ route('productdetails', $item->id) }}" class="!no-underline text-black">
-
-                            <h3 class="text-xl font-bold text-gray-900 
-                                    hover:text-orange-500 transition !no-underline">
-
-                                {{ $item->name }}
-
-                            </h3>
-
-                        </a>
-
-
-                        <p class="text-gray-500 text-sm mt-2 line-clamp-2">
-
-                            {{ $item->description }}
-
-                        </p>
-
-
-                        <div class="flex justify-between items-center mt-5">
-
-
-                            <span class="text-xl font-bold text-orange-500">
-
-                                {{ number_format($item->price,2) }}
-
-                            </span>
-
-
-
-                            <a href="{{ route('productdetails', $item->id) }}"
-                                class="bg-orange-500 hover:bg-orange-600 
-                                        text-white px-5 py-2 rounded-full 
-                                        font-semibold transition !no-underline">
-
-                                    Add 
-
-                            </a>
-
-
-                        </div>
-
-
-                    </div>
+                    @if($item->category)
+                        <span class="text-xs bg-orange-100 text-orange-600 px-3 py-1 rounded-full">
+                            {{ $item->category->name }}
+                        </span>
+                    @endif
 
                 </div>
 
+            </div>
 
-            @endforeach
+            <!-- Image -->
+            <div class="relative w-32 h-32 shrink-0 rounded-xl overflow-hidden">
+
+                <a href="{{ route('productdetails', $item->id) }}">
+
+                    <img
+                        src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
+                        alt="{{ $item->name }}"
+                        class="w-full h-full object-cover hover:scale-110 transition duration-500">
+
+                </a>
+
+                <!-- Add Button -->
+                <a href="{{ route('productdetails', $item->id) }}"
+                    class="absolute bottom-2 right-2
+                           bg-gray-900 hover:bg-orange-500
+                           text-white w-10 h-10 rounded-full
+                           flex items-center justify-center
+                           text-xl font-bold transition
+                           !no-underline">
+
+                    +
+
+                </a>
+
+            </div>
 
         </div>
+
+    @endforeach
+
+</div>
 
     </div>
 
