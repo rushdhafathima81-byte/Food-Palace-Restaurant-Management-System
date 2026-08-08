@@ -81,14 +81,14 @@
 
                         <div id="order-summary-container" class="space-y-4">
                             @include('order.ordersummary', [
-        'cart'          => $cart,
-        'subtotal'      => $subtotal,
-        'deliveryFee'   => $deliveryFee,
-        'serviceCharge' => $serviceCharge,
-        'tax'           => 0,
-        'total'         => $total,
-    ])
-                        </div>
+                                'cart'          => $cart,
+                                'subtotal'      => $subtotal,
+                                'deliveryFee'   => $deliveryFee,
+                                'serviceCharge' => $serviceCharge,
+                                'tax'           => 0,
+                                'total'         => $total,
+                            ])
+                         </div>
 
                         <button 
                             onclick="document.getElementById('orderTypePopup').classList.remove('hidden')"
@@ -112,36 +112,171 @@
                                     </button>
                                 </div>
 
-                                <div class="grid grid-cols-2 gap-4">         
+                              
+                        <div class="flex flex-col gap-3">
 
-                                    <button onclick="goCheckout('dine_in')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-                                        Dine In
-                                    </button>
+                            <!-- Dine In -->
+                            <button
+                                onclick="goCheckout('dine_in')"
+                                class="flex items-center gap-4 w-full px-6 py-3 rounded-full
+                                    font-semibold text-white group transition duration-300
+                                    bg-gradient-to-r from-orange-400 to-pink-500
+                                    hover:from-pink-500 hover:to-orange-400
+                                    shadow-md hover:shadow-pink-300">
 
-                                    <button onclick="goCheckout('take_away')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-                                        Take Away
-                                    </button>
-
-                                    <button onclick="goCheckout('home_delivery')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-                                        Home Delivery
-                                    </button>
-
-                                    <button onclick="goCheckout('table_reservation')" class="border border-orange-500 text-orange-500 py-3 rounded-xl hover:bg-orange-50">
-                                        Table Reservation
-                                    </button>
-                                
-
+                                <!-- Icon -->
+                                <div class="bg-white bg-opacity-25 p-2 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-5 h-5 text-white"
+                                        fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845
+                                                8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056
+                                                4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15
+                                                10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0v1.5a2.25 2.25 0
+                                                01-2.25 2.25h-7.5A2.25 2.25 0 016 12V10.5m12
+                                                3v3.75A2.25 2.25 0 0115.75 19.5h-7.5A2.25 2.25 0
+                                                016 17.25V13.5"/>
+                                    </svg>
                                 </div>
 
-                            </div>
+                                <span class="text-base tracking-wide">Dine In</span>
 
-                        </div>
-                    </div>
-                </div>
+                                <!-- Arrow -->
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100
+                                            group-hover:translate-x-1 transition duration-300"
+                                    fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                                </svg>
 
-            </div>
+                            </button>
 
-        </section>
+                            <!-- Take Away -->
+                            <button
+                                onclick="goCheckout('take_away')"
+                                class="flex items-center gap-4 w-full px-6 py-3 rounded-full
+                                    font-semibold text-white group transition duration-300
+                                    bg-gradient-to-r from-yellow-400 to-orange-500
+                                    hover:from-orange-500 hover:to-yellow-400
+                                    shadow-md hover:shadow-orange-300">
+
+                                <div class="bg-white bg-opacity-25 p-2 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-5 h-5 text-white"
+                                        fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993
+                                                l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125
+                                                1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0
+                                                015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+                                    </svg>
+                                </div>
+
+                                <span class="text-base tracking-wide">Take Away</span>
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100
+                                            group-hover:translate-x-1 transition duration-300"
+                                    fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                                </svg>
+
+                            </button>
+
+                            <!-- Home Delivery -->
+                            <button
+                                onclick="goCheckout('home_delivery')"
+                                class="flex items-center gap-4 w-full px-6 py-3 rounded-full
+                                    font-semibold text-white group transition duration-300
+                                    bg-gradient-to-r from-green-400 to-teal-500
+                                    hover:from-teal-500 hover:to-green-400
+                                    shadow-md hover:shadow-teal-300">
+
+                                <div class="bg-white bg-opacity-25 p-2 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-5 h-5 text-white"
+                                        fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0
+                                                00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0
+                                                01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0
+                                                01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621
+                                                0 1.129-.504 1.09-1.124a17.902 17.902 0
+                                                00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25
+                                                M8.25 18.75V8.25m0 10.5H14.25m0-10.5v10.5m0-10.5
+                                                H8.25M3.375 14.25h.375m16.5-6H14.25"/>
+                                    </svg>
+                                </div>
+
+                                <span class="text-base tracking-wide">Home Delivery</span>
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100
+                                            group-hover:translate-x-1 transition duration-300"
+                                    fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                                </svg>
+
+                            </button>
+
+                            <!-- Table Reservation -->
+                            <button
+                                onclick="goCheckout('table_reservation')"
+                                class="flex items-center gap-4 w-full px-6 py-3 rounded-full
+                                    font-semibold text-white group transition duration-300
+                                    bg-gradient-to-r from-purple-500 to-indigo-500
+                                    hover:from-indigo-500 hover:to-purple-500
+                                    shadow-md hover:shadow-indigo-300">
+
+                                <div class="bg-white bg-opacity-25 p-2 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-5 h-5 text-white"
+                                        fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25
+                                                2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121
+                                                7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5
+                                                A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25
+                                                0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5
+                                                m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12
+                                                V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008
+                                                v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008z
+                                                M7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008
+                                                H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008z
+                                                m0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008
+                                                h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008z
+                                                m0 2.25h.008v.008H16.5V15z"/>
+                                    </svg>
+                                </div>
+
+                                <span class="text-base tracking-wide">Table Reservation</span>
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100
+                                            group-hover:translate-x-1 transition duration-300"
+                                    fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="2">
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </section>
 
     <!-- You May Also Like -->
        
