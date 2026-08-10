@@ -16,6 +16,6 @@
       </label>
 
       <textarea
-    name="instruction"
-    class="border rounded-md w-full p-3"></textarea>
+              name="instruction"
+              class="border rounded-md w-full p-3"></textarea>
    
