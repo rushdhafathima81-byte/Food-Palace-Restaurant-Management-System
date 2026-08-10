@@ -4,12 +4,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Orelega+One&family=Ponomar&family=Taprom&display=swap');
 @import 'tailwindcss';
 
-@import "@fortawesome/fontawesome-free/css/all.min.css";
-
 @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Orelega+One&family=Ponomar&family=Taprom&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Fresca&family=Orelega+One&family=Ponomar&family=Taprom&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Fresca&family=Orelega+One&family=Ponomar&family=Port+Lligat+Sans&family=Taprom&display=swap');
-
+@import "@fortawesome/fontawesome-free/css/all.min.css";
 
 @import 'bootstrap/dist/css/bootstrap.min.css';
 

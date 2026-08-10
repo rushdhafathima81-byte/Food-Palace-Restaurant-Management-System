@@ -10,17 +10,15 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware) {
+   ->withMiddleware(function (Middleware $middleware) {
 
-        $middleware->alias([
-            'prevent-back' => \App\Http\Middleware\PreventBack::class,
-        ]);
+    $middleware->alias([
+        'prevent-back' => \App\Http\Middleware\PreventBack::class,
+    ]);
 
-    })
-    // ->withMiddleware(function (Middleware $middleware) {
-    //     // 👇 இதை சேருங்க
-    //     $middleware->append(\App\Http\Middleware\PreventBack::class);
-    // })
+    $middleware->append(\App\Http\Middleware\PreventBack::class);
+
+})
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();

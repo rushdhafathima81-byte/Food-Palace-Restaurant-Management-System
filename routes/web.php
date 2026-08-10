@@ -50,17 +50,18 @@ use App\Http\Controllers\backend\ContsController;
 Route::get('/checkout',[CheckoutController::class,'index'])->name('checkout');
 
 
-// Route::get('/profile', function () {
-//     return view('order.profile');
-// })->name('profile');
 Route::middleware('auth')->group(function () {
 
     Route::get('/profile', function () {
-        return view('order.profile');
+        $user = auth()->user();
+
+        return view('order.profile', compact('user'));
     })->name('profile');
 
-});
+    Route::get('/profile/edit', [AuthController::class, 'editProfile'])->name('profile.edit');
+    Route::put('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update');
 
+});
 Route::get('/dinein', function () {
     return view('order.dinein');
 })->name('dinein');
