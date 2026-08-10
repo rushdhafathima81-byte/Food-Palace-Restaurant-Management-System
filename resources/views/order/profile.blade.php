@@ -8,7 +8,7 @@
 
         <!-- Dashboard Header -->
         <div class="mb-8">
-            <h1 class="text-4xl font-bold text-gray-800">My Dashboard</h1>
+            <h1 class="text-4xl font-bold text-gray-800">Welcome, {{ $user->firstname }}!</h1>
             <p class="text-gray-500 mt-2">Manage your profile and account information</p>
         </div>
 

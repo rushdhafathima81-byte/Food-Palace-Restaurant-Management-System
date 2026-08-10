@@ -119,6 +119,8 @@ class AuthController extends Controller
             'email' => 'required|email|unique:users,email',
             'phone_number' => 'required|string|max:20',
             'password' => 'required|confirmed|min:8',
+            'gender' => 'nullable|in:Male,Female,Other',
+            'address' => 'nullable|string|max:255',
         ]);
 
         $user = User::create([
@@ -128,6 +130,9 @@ class AuthController extends Controller
             'phone_number' =>  $request->phone_number,
             'password' => Hash::make($request->password),
             'role' => 'customer',
+            'gender' => $request->gender,
+            'address' => $request->address,
+            'updated_at' => now(),
             'status' => 'active',
         ]);
 
