@@ -133,11 +133,43 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-<<<<<<< HEAD
         return redirect()->route('profile.edit')->with('info', 'Welcome! Please complete your profile.');
-=======
         // return redirect()->route('dashboard');
          return redirect()->route('home');
->>>>>>> 5355222ef78ba0dbea2de7b0dc314642ba7bcc75
+    }
+    public function editProfile()
+    {
+        $user = auth()->user();
+
+        return view('order.profile-edit', compact('user'));
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = auth()->user();
+
+        $request->validate([
+            'firstname'    => 'required|string|max:255',
+            'lastname'     => 'required|string|max:255',
+            'phone_number' => 'required|string|max:20',
+            'address'      => 'nullable|string|max:255',
+            'gender'       => 'nullable|in:Male,Female,Other',
+            'profile_picture' => 'nullable|image|max:2048',
+        ]);
+
+        $user->firstname = $request->firstname;
+        $user->lastname = $request->lastname;
+        $user->phone_number = $request->phone_number;
+        $user->address = $request->address;
+        $user->gender = $request->gender;
+
+        if ($request->hasFile('profile_picture')) {
+            $path = $request->file('profile_picture')->store('profile_pictures', 'public');
+            $user->profile_picture = $path;
+        }
+
+        $user->save();
+
+        return redirect()->route('profile')->with('success', 'Profile updated successfully!');
     }
 }
