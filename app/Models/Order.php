@@ -3,52 +3,33 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
 {
+    protected $fillable = [
+        'user_id',
+        'order_type',
+        'payment_method',
+        'payment_status',
+        'status',
+        'subtotal',
+        'discount',
+        'delivery_fee',
+        'service_charge',
+        'tax',
+        'total',
+        'notes',
+    ];
 
-protected $fillable=[
-    'user_id',
-    'table_id',
-    'order_type',
-    'status',
-    'total_amount'
-];
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
-
-// Order belongs to customer
-
-public function user()
-{
-    return $this->belongsTo(User::class);
-}
-
-
-// Order belongs to table
-
-public function table()
-{
-    return $this->belongsTo(
-        RestaurantTable::class,
-        'table_id'
-    );
-}
-
-
-// One order has many order items
-
-public function orderItems()
-{
-    return $this->hasMany(OrderItem::class);
-}
-
-
-// One order has one payment
-
-// public function payment()
-// {
-//     return $this->hasOne(Payment::class);
-// }
-
+    public function items(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 }
