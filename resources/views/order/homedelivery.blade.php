@@ -1,5 +1,5 @@
 
-      
+      <h3 class="text-xl font-extrabold mb-5">Home Delivery Details</h3>
       <div>
         <label class="text-base mb-2 block">Delivery Instruction</label>
         <textarea placeholder="Type here........" rows="4"

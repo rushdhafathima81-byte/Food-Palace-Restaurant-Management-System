@@ -27,7 +27,77 @@ class AuthController extends Controller
     //     return back()->with('error', 'Invalid Email or Password');
     // }
 
-    public function authenticate(Request $request)
+//     public function authenticate(Request $request)
+// {
+//     $credentials = $request->validate([
+//         'email' => 'required|email',
+//         'password' => 'required',
+//     ]);
+
+//     if (Auth::attempt($credentials)) {
+//         $request->session()->regenerate();
+
+//         // எந்த page-ல இருந்து login popup திறந்ததோ, அதுக்கு எங்க போகணும்னு mapping
+//         $map = [
+//             'productdetails' => 'cartitems',
+//             'menu'           => 'cartitems',
+//             // தேவைனா இன்னும் pages சேர்க்கலாம்
+//         ];
+
+//         $currentRoute = $request->input('redirect_from');
+//         $redirectTo = $map[$currentRoute] ?? 'dashboard'; // default dashboard
+//         $redirectId   = $request->input('redirect_id');
+
+//         // if ($redirectTo === 'cartitems' && $redirectId) {
+//         //     return redirect()->route('cartitems', ['id' => $redirectId]);
+            
+//         // }
+
+//         if ($redirectTo === 'cartitems' && $redirectId) {
+
+//     $product=MenuItem::find($request->product_id);
+
+//     if($product){
+
+//         $cart=session()->get('cart',[]);
+
+//         if(isset($cart[$product->id])){
+
+//             $cart[$product->id]['qty']++;
+
+//         }else{
+
+//             $cart[$product->id]=[
+
+//                 'name'=>$product->name,
+
+//                 'price'=>$product->price,
+
+//                 'image'=>$product->image,
+
+//                 'qty'=>1
+
+//             ];
+
+//         }
+
+//         session()->put('cart',$cart);
+
+//     }
+
+//     return redirect()->route('cartitems',[
+//         'id'=>$redirectId
+//     ]);
+
+// }
+
+        // return redirect()->route($redirectTo);
+//         return redirect()->route('home');
+//     }
+
+//     return back()->with('error', 'Invalid Email or Password');
+// }
+public function authenticate(Request $request)
 {
     $credentials = $request->validate([
         'email' => 'required|email',
@@ -35,63 +105,56 @@ class AuthController extends Controller
     ]);
 
     if (Auth::attempt($credentials)) {
+
         $request->session()->regenerate();
 
-        // எந்த page-ல இருந்து login popup திறந்ததோ, அதுக்கு எங்க போகணும்னு mapping
+        $user = Auth::user();
+
+        // Admin & Super Admin → Dashboard
+        if (in_array($user->role, ['admin', 'super_admin'])) {
+            return redirect()->route('dashboard');
+        }
+
+        // Normal customer login flow
         $map = [
             'productdetails' => 'cartitems',
-            'menu'           => 'cartitems',
-            // தேவைனா இன்னும் pages சேர்க்கலாம்
+            'menu'          => 'cartitems',
         ];
 
         $currentRoute = $request->input('redirect_from');
-        $redirectTo = $map[$currentRoute] ?? 'dashboard'; // default dashboard
-        $redirectId   = $request->input('redirect_id');
-
-        // if ($redirectTo === 'cartitems' && $redirectId) {
-        //     return redirect()->route('cartitems', ['id' => $redirectId]);
-            
-        // }
+        $redirectTo = $map[$currentRoute] ?? 'home';
+        $redirectId = $request->input('redirect_id');
 
         if ($redirectTo === 'cartitems' && $redirectId) {
 
-    $product=MenuItem::find($request->product_id);
+            $product = MenuItem::find($request->product_id);
 
-    if($product){
+            if ($product) {
 
-        $cart=session()->get('cart',[]);
+                $cart = session()->get('cart', []);
 
-        if(isset($cart[$product->id])){
+                if (isset($cart[$product->id])) {
 
-            $cart[$product->id]['qty']++;
+                    $cart[$product->id]['qty']++;
 
-        }else{
+                } else {
 
-            $cart[$product->id]=[
+                    $cart[$product->id] = [
+                        'name'  => $product->name,
+                        'price' => $product->price,
+                        'image' => $product->image,
+                        'qty'   => 1
+                    ];
+                }
 
-                'name'=>$product->name,
+                session()->put('cart', $cart);
+            }
 
-                'price'=>$product->price,
-
-                'image'=>$product->image,
-
-                'qty'=>1
-
-            ];
-
+            return redirect()->route('cartitems', [
+                'id' => $redirectId
+            ]);
         }
 
-        session()->put('cart',$cart);
-
-    }
-
-    return redirect()->route('cartitems',[
-        'id'=>$redirectId
-    ]);
-
-}
-
-        // return redirect()->route($redirectTo);
         return redirect()->route('home');
     }
 

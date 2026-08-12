@@ -1,3 +1,4 @@
+<h3 class="text-xl font-extrabold mb-5">Table Reservation Details</h3>
 <label>Reservation Date</label>
 
 <input
