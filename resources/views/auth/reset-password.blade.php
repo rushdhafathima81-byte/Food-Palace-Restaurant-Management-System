@@ -24,12 +24,12 @@ name="token"
 value="{{ $token }}">
 
 
-
-<input 
-type="email"
-name="email"
-placeholder="Email"
-class="w-full border-b-2 py-3 mb-5">
+<input
+    type="email"
+    name="email"
+    value="{{ old('email', $email ?? '') }}"
+    placeholder="Email"
+    class="w-full border-b-2 py-3 mb-5">
 
 
 
