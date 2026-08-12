@@ -50,9 +50,9 @@
               class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">
         </div>
 
-        <p class="text-sm mb-3.5">
+        <p class="text-sm mb-3.5 " >
           If these details are incorrect,
-          <a href="#" class="text-orange-500 font-semibold hover:underline">please click here to update your details</a>
+          <a href="{{ route('profile.edit') }}" class="text-orange-500 font-semibold hover:underline" style="color: orange;">please click here to update your details</a>
         </p>
 
         <div class="flex items-center gap-2.5 mb-8">
