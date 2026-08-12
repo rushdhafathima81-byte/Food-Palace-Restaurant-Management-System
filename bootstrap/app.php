@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
     $middleware->alias([
         'prevent-back' => \App\Http\Middleware\PreventBack::class,
+        'admin' => \App\Http\Middleware\AdminMiddleware::class,
     ]);
 
     $middleware->append(\App\Http\Middleware\PreventBack::class);
@@ -22,3 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
+
+    
+
+   

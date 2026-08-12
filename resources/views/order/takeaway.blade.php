@@ -1,3 +1,4 @@
+<h3 class="text-xl font-extrabold mb-5">Takeaway Details</h3>
 <label>Pickup Time</label>
 
 <input

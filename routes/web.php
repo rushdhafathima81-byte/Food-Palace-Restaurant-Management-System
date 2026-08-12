@@ -8,6 +8,8 @@ use App\Http\Controllers\MailController;
 use App\Http\Controllers\main\MenuController;
 use App\Http\Controllers\main\ProductdetailsController;
 use App\Http\Controllers\order\CheckoutController;
+use App\Http\Controllers\order\OrderController;
+
 
 
 use App\Http\Controllers\order\CartitemsController;
@@ -105,6 +107,10 @@ Route::delete('/cart/remove/{id}', [CartitemsController::class, 'remove'])
 
 
 
+Route::post('/order/store', [OrderController::class, 'store'])
+    ->name('order.store');
+
+
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // Route::get('/contact_form', function () {
@@ -140,55 +146,51 @@ Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword']
 Route::post('/send', [MailController::class, 'sendContactMail'])
     ->name('send.contact_mail');
 
-//dashboard
-Route::middleware(['auth', 'prevent-back'])->group(function () {
+//Admin routes
+Route::middleware(['admin', 'prevent-back'])->group(function () {
 
-
-//homeherodashboard
-Route::get('/homehero/create', [HomeheroController::class,'homehero_create'])->name('homehero.create');;
-Route::post('/homehero/store',[HomeheroController::class,'homehero_store'])->name('homehero.store');
-Route::get('/homehero/list', [HomeheroController::class,'homehero_list'])->name('homehero.list');
-Route::get('/homehero/edit/{id}', [HomeheroController::class, 'edit'])->name('homehero.edit');
-Route::put('/homehero/update/{id}', [HomeheroController::class, 'update'])->name('homehero.update');
-Route::delete('/homehero/delete/{id}', [HomeheroController::class, 'destroy'])->name('homehero.destroy');
-
-//testimonial
-Route::get('/testimonial/create', [TestimonialController::class,'testimonial_create'])->name('testimonial.create');;
-Route::post('/testimonial/store',[TestimonialController::class,'testimonial_store'])->name('testimonial.store');
-Route::get('/testimonial/list', [TestimonialController::class,'testimonial_list'])->name('testimonial.list');
-Route::get('/testimonial/edit/{id}', [TestimonialController::class, 'edit'])->name('testimonial.edit');
-Route::put('/testimonial/update/{id}', [TestimonialController::class, 'update'])->name('testimonial.update');
-Route::delete('/testimonial/delete/{id}', [TestimonialController::class, 'destroy'])->name('testimonial.destroy');
-
-
-//aboutpage
-Route::get('/about/create', [AboutlController::class,'about_create'])->name('about.create');;
-Route::post('/about/store',[AboutlController::class,'about_store'])->name('about.store');
-Route::get('/about/list', [AboutlController::class,'about_list'])->name('about.list');
-Route::get('/about/edit/{id}', [AboutlController::class, 'edit'])->name('about.edit');
-Route::put('/about/update/{id}', [AboutlController::class, 'update'])->name('about.update');
-Route::delete('/about/delete/{id}', [AboutlController::class, 'destroy'])->name('about.destroy');
-
-Route::get('/contact/create', [ContsController::class,'contact_create'])->name('contact.create');;
-Route::post('/contact/store',[ContsController::class,'contact_store'])->name('contact.store');
-Route::get('/contact/list', [ContsController::class,'contact_list'])->name('contact.list');
-Route::get('/contact/edit/{id}', [ContsController::class, 'edit'])->name('contact.edit');
-Route::put('/contact/update/{id}', [ContsController::class, 'update'])->name('contact.update');
-Route::delete('/contact/delete/{id}', [ContsController::class, 'destroy'])->name('contact.destroy');
-
-
-
-//service
-Route::get('/services/create', [ServicesController::class, 'Services_create']) ->name('services.create');
-Route::post('/services/store', [ServicesController::class, 'Services_store'])->name('services.store');
-Route::get('/services/list', [ServicesController::class, 'Services_list'])->name('services.list');
-Route::get('/services/edit/{id}', [ServicesController::class, 'edit'])->name('services.edit');
-Route::put('/services/update/{id}', [ServicesController::class, 'update'])->name('services.update');
-Route::delete('/services/delete/{id}', [ServicesController::class, 'destroy'])->name('services.destroy');
-
-
-
+    //dashboard
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+
+    //homeherodashboard
+    Route::get('/homehero/create', [HomeheroController::class,'homehero_create'])->name('homehero.create');;
+    Route::post('/homehero/store',[HomeheroController::class,'homehero_store'])->name('homehero.store');
+    Route::get('/homehero/list', [HomeheroController::class,'homehero_list'])->name('homehero.list');
+    Route::get('/homehero/edit/{id}', [HomeheroController::class, 'edit'])->name('homehero.edit');
+    Route::put('/homehero/update/{id}', [HomeheroController::class, 'update'])->name('homehero.update');
+    Route::delete('/homehero/delete/{id}', [HomeheroController::class, 'destroy'])->name('homehero.destroy');
+
+    //testimonial
+    Route::get('/testimonial/create', [TestimonialController::class,'testimonial_create'])->name('testimonial.create');;
+    Route::post('/testimonial/store',[TestimonialController::class,'testimonial_store'])->name('testimonial.store');
+    Route::get('/testimonial/list', [TestimonialController::class,'testimonial_list'])->name('testimonial.list');
+    Route::get('/testimonial/edit/{id}', [TestimonialController::class, 'edit'])->name('testimonial.edit');
+    Route::put('/testimonial/update/{id}', [TestimonialController::class, 'update'])->name('testimonial.update');
+    Route::delete('/testimonial/delete/{id}', [TestimonialController::class, 'destroy'])->name('testimonial.destroy');
+
+    //aboutpage
+    Route::get('/about/create', [AboutlController::class,'about_create'])->name('about.create');;
+    Route::post('/about/store',[AboutlController::class,'about_store'])->name('about.store');
+    Route::get('/about/list', [AboutlController::class,'about_list'])->name('about.list');
+    Route::get('/about/edit/{id}', [AboutlController::class, 'edit'])->name('about.edit');
+    Route::put('/about/update/{id}', [AboutlController::class, 'update'])->name('about.update');
+    Route::delete('/about/delete/{id}', [AboutlController::class, 'destroy'])->name('about.destroy');
+
+    //contactpage
+    Route::get('/contact/create', [ContsController::class,'contact_create'])->name('contact.create');;
+    Route::post('/contact/store',[ContsController::class,'contact_store'])->name('contact.store');
+    Route::get('/contact/list', [ContsController::class,'contact_list'])->name('contact.list');
+    Route::get('/contact/edit/{id}', [ContsController::class, 'edit'])->name('contact.edit');
+    Route::put('/contact/update/{id}', [ContsController::class, 'update'])->name('contact.update');
+    Route::delete('/contact/delete/{id}', [ContsController::class, 'destroy'])->name('contact.destroy');
+
+    //service
+    Route::get('/services/create', [ServicesController::class, 'Services_create']) ->name('services.create');
+    Route::post('/services/store', [ServicesController::class, 'Services_store'])->name('services.store');
+    Route::get('/services/list', [ServicesController::class, 'Services_list'])->name('services.list');
+    Route::get('/services/edit/{id}', [ServicesController::class, 'edit'])->name('services.edit');
+    Route::put('/services/update/{id}', [ServicesController::class, 'update'])->name('services.update');
+    Route::delete('/services/delete/{id}', [ServicesController::class, 'destroy'])->name('services.destroy');
 
     Route::get('/homehero/create', [HomeheroController::class, 'homehero_create'])->name('homehero.create');
     Route::post('/homehero/store', [HomeheroController::class, 'homehero_store'])->name('homehero.store');
@@ -205,23 +207,20 @@ Route::delete('/services/delete/{id}', [ServicesController::class, 'destroy'])->
     Route::put('/categories/update/{id}', [CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/delete/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
+    Route::get('/menuitem/create',[MenuItemController::class,'create'])->name('menuitem.create');
+    Route::post('/menuitem/store',[MenuItemController::class,'store'])->name('menuitem.store');
+    Route::get('/menuitem/list',[MenuitemController::class,'list'])->name('menuitem.list');
+    Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
+    Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
+    Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
+    Route::post('/menuitems/{id}/toggle-featured', [MenuItemController::class, 'toggleFeatured'])->name('menuitems.toggleFeatured');
 
-
-Route::get('/menuitem/create',[MenuItemController::class,'create'])->name('menuitem.create');
-Route::post('/menuitem/store',[MenuItemController::class,'store'])->name('menuitem.store');
-Route::get('/menuitem/list',[MenuitemController::class,'list'])->name('menuitem.list');
-Route::get('/menuitem/edit/{id}', [MenuitemController::class, 'edit'])->name('menuitem.edit');
-Route::put('/menuitem/update/{id}', [MenuitemController::class, 'update'])->name('menuitem.update');
-Route::delete('/menuitem/delete/{id}', [MenuitemController::class, 'destroy'])->name('menuitem.destroy');
-Route::post('/menuitems/{id}/toggle-featured', [MenuItemController::class, 'toggleFeatured'])->name('menuitems.toggleFeatured');
-
-Route::get('/specialoffers/list', [SpecialOfferController::class, 'list'])->name('specialoffers.list');
-Route::get('/specialoffers/create', [SpecialOfferController::class, 'create'])->name('specialoffers.create');
-Route::post('/specialoffers/store', [SpecialOfferController::class, 'store'])->name('specialoffers.store');
-Route::get('/specialoffers/edit/{id}', [SpecialOfferController::class, 'edit'])->name('specialoffers.edit');
-Route::put('/specialoffers/update/{id}', [SpecialOfferController::class, 'update'])->name('specialoffers.update');
-Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'destroy'])->name('specialoffers.destroy');
-
+    Route::get('/specialoffers/list', [SpecialOfferController::class, 'list'])->name('specialoffers.list');
+    Route::get('/specialoffers/create', [SpecialOfferController::class, 'create'])->name('specialoffers.create');
+    Route::post('/specialoffers/store', [SpecialOfferController::class, 'store'])->name('specialoffers.store');
+    Route::get('/specialoffers/edit/{id}', [SpecialOfferController::class, 'edit'])->name('specialoffers.edit');
+    Route::put('/specialoffers/update/{id}', [SpecialOfferController::class, 'update'])->name('specialoffers.update');
+    Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'destroy'])->name('specialoffers.destroy');
 
     Route::get('/combomeals/create', [ComboMealController::class, 'create'])->name('combomeals.create');
     Route::post('/combomeals/store', [ComboMealController::class, 'store'])->name('combomeals.store');
@@ -237,10 +236,5 @@ Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'des
     Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
     Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
 
-
-
-
-
-    
 });
 
