@@ -42,6 +42,7 @@ use App\Http\Controllers\backend\MenuheroController;
 
 
 use App\Http\Controllers\backend\ContsController;
+use App\Http\Controllers\PaypalController;
 
 
 // Route::get('/cartitems', function () {
@@ -235,6 +236,16 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/menuhero/edit/{id}', [MenuheroController::class, 'edit'])->name('menuhero.edit');
     Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
     Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
+ 
 
+    // Handle Paypal Payment Route 
+    Route::get('handle-payment', [PaypalController::class, 'handlePayment'])->name('make.payment');
+    Route::get('payment-success', [PaypalController::class, 'paymentSuccess'])->name('success.payment');
+    Route::get('payment-failed', [PaypalController::class, 'paymentFailed'])->name('failed.payment');
+
+
+
+
+    
 });
 
