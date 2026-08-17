@@ -9,6 +9,7 @@ use App\Http\Controllers\main\MenuController;
 use App\Http\Controllers\main\ProductdetailsController;
 use App\Http\Controllers\order\CheckoutController;
 use App\Http\Controllers\order\OrderController;
+use App\Http\Controllers\StripeController;
 
 
 
@@ -64,6 +65,19 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update');
 
 });
+
+//stripe
+
+Route::get('/stripe/checkout', [StripeController::class, 'checkout'])
+    ->name('stripe.checkout');
+
+Route::get('/stripe/success', [StripeController::class, 'success'])
+    ->name('stripe.success');
+
+Route::get('/stripe/cancel', [StripeController::class, 'cancel'])
+    ->name('stripe.cancel');
+
+    //order types
 Route::get('/dinein', function () {
     return view('order.dinein');
 })->name('dinein');

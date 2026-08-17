@@ -14,288 +14,344 @@
   <!-- PAGE -->
   <form action="{{ route('order.store') }}" method="POST">
     @csrf 
-    <div class="flex flex-col lg:flex-row gap-6 px-10 py-8 items-start">
+    <input type="hidden" name="type" value="{{ $type }}">
+        <div class="flex flex-col lg:flex-row gap-6 px-10 py-8 items-start">
 
-      <!-- LEFT PANEL -->
-      <div class="flex-1 w-full border border-gray-200 rounded-md px-10 py-8">
-        <h2 class="text-2xl font-extrabold mb-6">Customer Information</h2>
+        <!-- LEFT PANEL -->
+        <div class="flex-1 w-full border border-gray-200 rounded-md px-10 py-8">
+            <h2 class="text-2xl font-extrabold mb-6">Customer Information</h2>
 
-        <div class="flex flex-col sm:flex-row gap-6 mb-5">
-          <div class="flex-1 flex flex-col">
-            <label class="text-sm mb-2">Full Name</label>
-              <input
-                  type="text"
-                  name="customer_name"
-                  value="{{ auth()->user()->full_name }}"
-                  readonly
-                  class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">
-          </div>
-          
-          <div class="flex-1 flex flex-col">
-            <label class="text-sm mb-2">Mobile Number</label>
+            <div class="flex flex-col sm:flex-row gap-6 mb-5">
+            <div class="flex-1 flex flex-col">
+                <label class="text-sm mb-2">Full Name</label>
+                <input
+                    type="text"
+                    name="customer_name"
+                    value="{{ auth()->user()->full_name }}"
+                    readonly
+                    class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">
+            </div>
+            
+            <div class="flex-1 flex flex-col">
+                <label class="text-sm mb-2">Mobile Number</label>
+                <input
+                    type="text"
+                    name="phone_number"
+                    value="{{ old('phone_number', $user->phone_number ?? '') }}"
+                    class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">       
+            </div>
+            </div>
+
+            <div class="mb-5">
+            <label class="text-sm mb-2 block">Email</label>
             <input
-                  type="text"
-                  name="phone_number"
-                  value="{{ old('phone_number', $user->phone_number ?? '') }}"
-                  class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">       
-          </div>
+                type="email"
+                name="email"
+                value="{{ old('email', $user->email ?? '') }}"
+                class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">
+            </div>
+
+            <p class="text-sm mb-3.5 " >
+            If these details are incorrect,
+            <a href="{{ route('profile.edit') }}" class="text-orange-500 font-semibold hover:underline" style="color: orange;">please click here to update your details</a>
+            </p>
+
+            <div class="flex items-center gap-2.5 mb-8">
+            <input type="checkbox" class="w-4 h-4 accent-orange-500">
+            <span class="text-sm font-bold">I Confirm these details are correct</span>
+            </div>
+
+            <!-- <h3 class="text-xl font-extrabold mb-5">
+                Order Details
+            </h3> -->
+
+            @if($type == 'dine_in')
+
+                @include('order.dinein')
+
+            @elseif($type == 'take_away')
+
+                @include('order.takeaway')
+
+            @elseif($type == 'home_delivery')
+
+                @include('order.homedelivery')
+
+            @elseif($type == 'table_reservation')
+
+                @include('order.treservation')
+
+            @endif
+
+            {{-- Payment Method --}}
+
+            <div class="mt-8 pt-6 border-t border-gray-200">
+
+            <h3 class="text-lg font-extrabold text-orange-500 mb-4">
+                Payment Method
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                {{-- Cash on Delivery --}}
+                <label class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="cash_on_delivery"
+                        checked
+                        class="w-4 h-4 accent-orange-500 flex-shrink-0"
+                    >
+
+                    <span class="text-xl">💵</span>
+
+                    <span class="font-semibold text-sm">
+                        Cash on Delivery
+                    </span>
+
+                </label>
+
+
+                {{-- Card Payment --}}
+                <label class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
+
+                    <input 
+                        type="radio" 
+                        name="payment_method" 
+                        value="card"
+                        id="cardPayment"
+                        class="w-4 h-4 accent-orange-500 flex-shrink-0"
+                    >
+
+                    <span class="text-xl">💳</span>
+
+                    <span class="font-semibold text-sm">
+                        Card Payment
+                    </span>
+
+                </label>
+
+
+                {{-- Online Payment --}}
+                <label class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="online"
+                        class="w-4 h-4 accent-orange-500 flex-shrink-0"
+                    >
+
+                    <span class="text-xl">🖥️</span>
+
+                    <span class="font-semibold text-sm">
+                        Online Payment
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- {{-- Place Order --}}
+            <div class="flex justify-center mt-6">
+
+                <button
+                    type="submit"
+                    class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-12 py-3 rounded-md transition"
+                >
+                    Place Order
+                </button>
+
+            </div> -->
+
+            </div>
+
         </div>
 
-        <div class="mb-5">
-          <label class="text-sm mb-2 block">Email</label>
-          <input
-              type="email"
-              name="email"
-              value="{{ old('email', $user->email ?? '') }}"
-              class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">
+        <!-- RIGHT PANEL -->
+        <div class="w-full lg:w-[380px] flex-shrink-0">
+            <h2 class="text-2xl font-bold mb-6">
+                Order Summary
+            </h2> 
+            <!-- <div class="mb-6">
+                <p class="text-orange-500">
+                    {{ ucwords(str_replace('_', ' ', $type)) }}
+                </p>
+            </div>     -->
+
+            @include('order.ordersummary')    
+            
+            <hr/>
+
         </div>
 
-        <p class="text-sm mb-3.5 " >
-          If these details are incorrect,
-          <a href="{{ route('profile.edit') }}" class="text-orange-500 font-semibold hover:underline" style="color: orange;">please click here to update your details</a>
+        </div>
+  </form>  
+  <!-- Payment Gateway Popup -->
+<div
+    id="paymentGatewayModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+>
+    <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-xl">
+
+        <div class="flex justify-between items-center mb-5">
+            <h2 class="text-xl font-bold">
+                Select Payment Gateway
+            </h2>
+
+            <button
+                type="button"
+                id="closePaymentModal"
+                class="text-gray-500 hover:text-red-500 text-xl"
+            >
+                ✕
+            </button>
+        </div>
+
+        <p class="text-sm text-gray-500 mb-5">
+            Choose your preferred payment gateway
         </p>
 
-        <div class="flex items-center gap-2.5 mb-8">
-          <input type="checkbox" class="w-4 h-4 accent-orange-500">
-          <span class="text-sm font-bold">I Confirm these details are correct</span>
-        </div>
 
-          <!-- <h3 class="text-xl font-extrabold mb-5">
-            Order Details
-          </h3> -->
-
-          @if($type == 'dine_in')
-
-              @include('order.dinein')
-
-          @elseif($type == 'take_away')
-
-              @include('order.takeaway')
-
-          @elseif($type == 'home_delivery')
-
-              @include('order.homedelivery')
-
-          @elseif($type == 'table_reservation')
-
-              @include('order.treservation')
-
-          @endif
-
-          {{-- Payment Method --}}
-
-        <div class="mt-8 pt-6 border-t border-gray-200">
-
-          <h3 class="text-lg font-extrabold text-orange-500 mb-4">
-              Payment Method
-          </h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-
-              {{-- Cash on Delivery --}}
-              <label class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
-
-                  <input
-                      type="radio"
-                      name="payment_method"
-                      value="cash_on_delivery"
-                      checked
-                      class="w-4 h-4 accent-orange-500 flex-shrink-0"
-                  >
-
-                  <span class="text-xl">💵</span>
-
-                  <span class="font-semibold text-sm">
-                      Cash on Delivery
-                  </span>
-
-              </label>
-
-
-              {{-- Card Payment --}}
-              <label class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
-
-                  <input
-                      type="radio"
-                      name="payment_method"
-                      value="card"
-                      class="w-4 h-4 accent-orange-500 flex-shrink-0"
-                  >
-
-                  <span class="text-xl">💳</span>
-
-                  <span class="font-semibold text-sm">
-                      Card Payment
-                  </span>
-
-              </label>
-
-
-              {{-- Online Payment --}}
-              <label class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
-
-                  <input
-                      type="radio"
-                      name="payment_method"
-                      value="online"
-                      class="w-4 h-4 accent-orange-500 flex-shrink-0"
-                  >
-
-                  <span class="text-xl">🖥️</span>
-
-                  <span class="font-semibold text-sm">
-                      Online Payment
-                  </span>
-
-              </label>
-
-          </div>
-
-
-          {{-- Place Order --}}
-          <div class="flex justify-center mt-6">
-
-              <button
-                  type="submit"
-                  class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-12 py-3 rounded-md transition"
-              >
-                  Place Order
-              </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- RIGHT PANEL -->
-      <div class="w-full lg:w-[380px] flex-shrink-0">
-        <h2 class="text-2xl font-bold mb-6">
-            Order Summary
-        </h2> 
-        <!-- <div class="mb-6">
-            <p class="text-orange-500">
-                {{ ucwords(str_replace('_', ' ', $type)) }}
-            </p>
-        </div>     -->
-
-        @include('order.ordersummary')    
-        
-        <hr/>
-
-        <!-- <div class="text-orange-500 font-extrabold text-lg mb-4">Pay Here</div>
-
-        <div class="flex items-center gap-4 border border-gray-200 rounded-md px-5 py-4 mb-4 font-bold text-base cursor-pointer shadow-[2px_2px_0_rgba(0,0,0,0.03)] hover:bg-orange-50">
-          <span class="text-xl">💵</span>
-          <span>Cash On Delivery</span>
-        </div>
-        <div class="flex items-center gap-4 border border-gray-200 rounded-md px-5 py-4 mb-4 font-bold text-base cursor-pointer shadow-[2px_2px_0_rgba(0,0,0,0.03)] hover:bg-orange-50">
-          <span class="text-xl">💳</span>
-          <span>Card Payment</span>
-        </div>
-        <div class="flex items-center gap-4 border border-gray-200 rounded-md px-5 py-4 mb-4 font-bold text-base cursor-pointer shadow-[2px_2px_0_rgba(0,0,0,0.03)] hover:bg-orange-50">
-          <span class="text-xl">🖥️</span>
-          <span>Online Payment</span>
-        </div> -->
-        <!-- Payment Method -->
-          <!-- <div class="mt-8">
-
-              <h3 class="text-orange-500 font-extrabold text-lg mb-4">
-                  Payment Method
-              </h3>
-
-              <div class="space-y-3">
-
-                  <label class="flex items-center gap-4 border border-gray-200 rounded-md px-5 py-4 cursor-pointer hover:bg-orange-50">
-
-                      <input
-                          type="radio"
-                          name="payment_method"
-                          value="cash_on_delivery"
-                          class="w-4 h-4 accent-orange-500"
-                          checked
-                      >
-
-                      <span class="text-xl">💵</span>
-
-                      <div>
-                          <p class="font-bold">
-                              Cash on Delivery
-                          </p>
-
-                          <p class="text-sm text-gray-500">
-                              Pay when your order is delivered
-                          </p>
-                      </div>
-
-                  </label>
-
-
-                  <label class="flex items-center gap-4 border border-gray-200 rounded-md px-5 py-4 cursor-pointer hover:bg-orange-50">
-
-                      <input
-                          type="radio"
-                          name="payment_method"
-                          value="card"
-                          class="w-4 h-4 accent-orange-500"
-                      >
-
-                      <span class="text-xl">💳</span>
-
-                      <div>
-                          <p class="font-bold">
-                              Card Payment
-                          </p>
-
-                          <p class="text-sm text-gray-500">
-                              Pay using your debit or credit card
-                          </p>
-                      </div>
-
-                  </label>
-
-
-                  <label class="flex items-center gap-4 border border-gray-200 rounded-md px-5 py-4 cursor-pointer hover:bg-orange-50">
-
-                      <input
-                          type="radio"
-                          name="payment_method"
-                          value="online"
-                          class="w-4 h-4 accent-orange-500"
-                      >
-
-                      <span class="text-xl">🖥️</span>
-
-                      <div>
-                          <p class="font-bold">
-                              Online Payment
-                          </p>
-
-                          <p class="text-sm text-gray-500">
-                              Pay securely online
-                          </p>
-                      </div>
-
-                  </label>
-
-              </div>
-
-          </div>
-
-
-        Place Order
-          <button
-              type="submit"
-              class="w-full mt-6 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-md transition"
-          >
-              Place Order
-          </button> -->
-
-
-
-      </div>
+        <!-- Stripe -->
+        <button
+            type="button"
+            id="stripeGateway"
+            class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+        >
+            <span class="text-2xl">💳</span>
+
+            <div class="text-left">
+                <p class="font-bold">Stripe</p>
+                <p class="text-sm text-gray-500">
+                    Pay securely using Stripe
+                </p>
+            </div>
+        </button>
+
+
+        <!-- PayHere -->
+        <button
+            type="button"
+            id="payhereGateway"
+            class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+        >
+            <span class="text-2xl">💳</span>
+
+            <div class="text-left">
+                <p class="font-bold">PayHere</p>
+                <p class="text-sm text-gray-500">
+                    Pay using PayHere
+                </p>
+            </div>
+        </button>
+
+
+        <!-- PayPal -->
+        <button
+            type="button"
+            id="paypalGateway"
+            class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+        >
+            <span class="text-2xl">💰</span>
+
+            <div class="text-left">
+                <p class="font-bold">PayPal</p>
+                <p class="text-sm text-gray-500">
+                    Pay using PayPal
+                </p>
+            </div>
+        </button>
 
     </div>
-  </form>  
+</div>
+
+<script>
+
+    const cardPayment = document.getElementById('cardPayment');
+    const paymentGatewayModal = document.getElementById('paymentGatewayModal');
+    const closePaymentModal = document.getElementById('closePaymentModal');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Open Payment Gateway Popup
+    |--------------------------------------------------------------------------
+    */
+
+    cardPayment.addEventListener('change', function () {
+
+        if (this.checked) {
+            paymentGatewayModal.classList.remove('hidden');
+        }
+
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Close Popup
+    |--------------------------------------------------------------------------
+    */
+
+    closePaymentModal.addEventListener('click', function () {
+
+        paymentGatewayModal.classList.add('hidden');
+
+        // Unselect card payment
+        cardPayment.checked = false;
+
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Stripe
+    |--------------------------------------------------------------------------
+    */
+
+    document.getElementById('stripeGateway')
+        .addEventListener('click', function () {
+
+            
+            const total = {{ $total }};
+            const type = "{{ $type }}";
+
+            window.location.href =
+                "{{ route('stripe.checkout') }}" +
+                "?total=" + total +
+                "&type=" + encodeURIComponent(type);
+        });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PayHere
+    |--------------------------------------------------------------------------
+    */
+
+    document.getElementById('payhereGateway')
+        .addEventListener('click', function () {
+
+            alert('PayHere payment integration will be available soon.');
+
+        });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PayPal
+    |--------------------------------------------------------------------------
+    */
+
+    document.getElementById('paypalGateway')
+        .addEventListener('click', function () {
+
+            alert('PayPal payment integration will be available soon.');
+
+        });
+
+</script>
 
 @endsection
