@@ -13,23 +13,29 @@ class OrderController extends Controller
         OrderSummaryService $orderSummaryService
     ) {
         $request->validate([
-            'payment_method' => 'required|in:cash_on_delivery,card,online',
+            'payment_method' => 'required|in:cash_on_delivery,card,online,paypal',
+            'type' => 'required|in:dine_in,take_away,home_delivery,table_reservation',
         ]);
 
         $paymentMethod = $request->payment_method;
+        $type = $request->type;
 
         /*
         |--------------------------------------------------------------------------
         | Cash on Delivery
         |--------------------------------------------------------------------------
         */
+
         if ($paymentMethod === 'cash_on_delivery') {
 
-            // Existing order save logic will be added later
+            // Existing order save logic can be added here later.
 
             return redirect()
                 ->route('order.success')
-                ->with('success', 'Order placed successfully.');
+                ->with(
+                    'success',
+                    'Order placed successfully.'
+                );
         }
 
 
@@ -38,30 +44,17 @@ class OrderController extends Controller
         | Card Payment - Stripe
         |--------------------------------------------------------------------------
         */
-        if ($paymentMethod === 'card') {
-
-        //         $cart = session()->get('cart', []);
-
-        //         $type = $request->type;
-
-        //         // Save order type for Stripe success
-        //         session()->put('order_type', $type);
-
-        //         $summary = $orderSummaryService->calculate(
-        //             $cart,
-        //             $type
-        //         );
-
-        //         return redirect()->route('stripe.checkout', [
-        //             'total' => $summary['total'],
-        //             'type' => $type,]);
-        // }
 
         if ($paymentMethod === 'card') {
 
             $cart = session()->get('cart', []);
 
-            $type = $request->type;
+            if (empty($cart)) {
+                return back()->with(
+                    'error',
+                    'Your cart is empty.'
+                );
+            }
 
             $summary = $orderSummaryService->calculate(
                 $cart,
@@ -80,12 +73,48 @@ class OrderController extends Controller
         | Online Payment
         |--------------------------------------------------------------------------
         */
+
         if ($paymentMethod === 'online') {
 
-            // Online payment gateway will be added later
-
-            return back()
-                ->with('error', 'Online payment is not available yet.');
+            return back()->with(
+                'error',
+                'Online payment is not available yet.'
+            );
         }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | PayPal Payment
+        |--------------------------------------------------------------------------
+        */
+
+        if ($paymentMethod === 'paypal') {
+
+            $cart = session()->get('cart', []);
+
+            if (empty($cart)) {
+                return back()->with(
+                    'error',
+                    'Your cart is empty.'
+                );
+            }
+
+            return redirect()->route('paypal.checkout', [
+                'type' => $type,
+            ]);
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Invalid Payment Method
+        |--------------------------------------------------------------------------
+        */
+
+        return back()->with(
+            'error',
+            'Invalid payment method.'
+        );
     }
 }
