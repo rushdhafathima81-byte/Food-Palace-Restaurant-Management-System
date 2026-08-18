@@ -12,7 +12,6 @@ use App\Http\Controllers\order\OrderController;
 use App\Http\Controllers\StripeController;
 
 
-
 use App\Http\Controllers\order\CartitemsController;
 
 use App\Http\Controllers\Auth\AuthController;
@@ -66,6 +65,17 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update');
 
 });
+
+//Paypal Route
+
+Route::get('/paypal/checkout', [PaypalController::class, 'checkout'])
+    ->name('paypal.checkout');
+
+Route::get('/paypal/success', [PaypalController::class, 'success'])
+    ->name('paypal.success');
+
+Route::get('/paypal/cancel', [PaypalController::class, 'cancel'])
+    ->name('paypal.cancel');
 
 //stripe
 
