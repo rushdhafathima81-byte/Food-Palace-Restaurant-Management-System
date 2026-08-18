@@ -79,6 +79,9 @@ Route::get('/paypal/success', [PaypalController::class, 'success'])
 Route::get('/paypal/cancel', [PaypalController::class, 'cancel'])
     ->name('paypal.cancel');
 
+Route::post('/paypal/capture', [PaypalController::class, 'capture'])
+    ->name('paypal.capture');    
+
 //stripe
 
 Route::get('/stripe/checkout', [StripeController::class, 'checkout'])
