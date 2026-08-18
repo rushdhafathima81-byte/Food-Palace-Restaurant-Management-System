@@ -14,6 +14,13 @@ return [
     |
     */
 
+
+     'payhere' => [
+    'merchant_id' => trim(env('PAYHERE_MERCHANT_ID')),
+    'merchant_secret' => trim(env('PAYHERE_MERCHANT_SECRET')),
+    'sandbox' => env('PAYHERE_SANDBOX', true),
+],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

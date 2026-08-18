@@ -10,6 +10,8 @@ use App\Http\Controllers\main\ProductdetailsController;
 use App\Http\Controllers\order\CheckoutController;
 use App\Http\Controllers\order\OrderController;
 use App\Http\Controllers\StripeController;
+use App\Http\Controllers\PaymentController;
+
 
 
 
@@ -76,6 +78,21 @@ Route::get('/stripe/success', [StripeController::class, 'success'])
 
 Route::get('/stripe/cancel', [StripeController::class, 'cancel'])
     ->name('stripe.cancel');
+
+
+//payhere
+
+Route::get('/', function () {
+    return redirect()->route('checkout');
+});
+
+Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
+Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payhere.notify');
+Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
+
+
+
 
     //order types
 Route::get('/dinein', function () {
