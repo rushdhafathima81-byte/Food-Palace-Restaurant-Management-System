@@ -332,12 +332,18 @@
     */
 
     document.getElementById('payhereGateway')
-        .addEventListener('click', function () {
+    .addEventListener('click', function () {
 
-            alert('PayHere payment integration will be available soon.');
+        const total = {{ $total }};
+        const type = "{{ $type }}";
 
-        });
+        window.location.href =
+            // "{{ route('payhere.checkout') }}" +
+             "http://localhost:8000/payment/checkout" +
+            "?total=" + total +
+            "&type=" + encodeURIComponent(type);
 
+    });
 
     /*
     |--------------------------------------------------------------------------

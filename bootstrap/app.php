@@ -19,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
     $middleware->append(\App\Http\Middleware\PreventBack::class);
 
+     $middleware->validateCsrfTokens(except: [
+            'payhere/notify',
+        ]);
+
 })
     ->withExceptions(function (Exceptions $exceptions) {
         //
