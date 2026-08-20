@@ -6,21 +6,35 @@ use App\Services\OrderSummaryService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\PaymentGateway; 
 use App\Models\MenuItem;
 
 class CheckoutController extends Controller
 {
+    // public function checkout(Request $request)
+    // {
+
+    //     $orderType = $request->type;
+
+
+    //     return view('order.checkout',[
+    //         'orderType'=>$orderType,
+             
+    //     ]);
+
+    // }
+
     public function checkout(Request $request)
-    {
+{
+    $orderType = $request->type;
 
-        $orderType = $request->type;
+    $gateways = PaymentGateway::where('is_enabled', true)->get()->keyBy('slug');
 
-
-        return view('order.checkout',[
-            'orderType'=>$orderType
-        ]);
-
-    }
+    return view('order.checkout',[
+        'orderType' => $orderType,
+        'gateways' => $gateways,
+    ]);
+}
 
     // public function index(Request $request)
     // {
@@ -69,45 +83,85 @@ class CheckoutController extends Controller
     //         'estimatedTime'
     //     ));
     // }
+    // public function index(
+    //     Request $request,
+    //     OrderSummaryService $orderSummaryService
+    // ) {
+    //     $type = $request->type;
+
+    //     $user = Auth::user();
+
+    //     $cart = session()->get('cart', []);
+
+    //     $summary = $orderSummaryService->calculate(
+    //         $cart,
+    //         $type
+    //     );
+
+    //     $estimatedTime = match ($type) {
+
+    //         'dine_in' => '20 - 25 Minutes',
+
+    //         'take_away' => '15 - 20 Minutes',
+
+    //         'home_delivery' => '30 - 45 Minutes',
+
+    //         'table_reservation' => 'Reserved',
+
+    //         default => '-',
+    //     };
+
+    //     return view('order.checkout', array_merge(
+
+    //         compact(
+    //             'type',
+    //             'user',
+    //             'cart',
+    //             'estimatedTime'
+    //         ),
+
+    //         $summary
+    //     ));
+    // }
+
+
     public function index(
-        Request $request,
-        OrderSummaryService $orderSummaryService
-    ) {
-        $type = $request->type;
+    Request $request,
+    OrderSummaryService $orderSummaryService
+) {
+    $type = $request->type;
 
-        $user = Auth::user();
+    $user = Auth::user();
 
-        $cart = session()->get('cart', []);
+    $cart = session()->get('cart', []);
 
-        $summary = $orderSummaryService->calculate(
-            $cart,
-            $type
-        );
+    $summary = $orderSummaryService->calculate(
+        $cart,
+        $type
+    );
 
-        $estimatedTime = match ($type) {
+    $estimatedTime = match ($type) {
+        'dine_in' => '20 - 25 Minutes',
+        'take_away' => '15 - 20 Minutes',
+        'home_delivery' => '30 - 45 Minutes',
+        'table_reservation' => 'Reserved',
+        default => '-',
+    };
 
-            'dine_in' => '20 - 25 Minutes',
+    $gateways = PaymentGateway::where('is_enabled', true)->get()->keyBy('slug');
 
-            'take_away' => '15 - 20 Minutes',
+    return view('order.checkout', array_merge(
 
-            'home_delivery' => '30 - 45 Minutes',
+        compact(
+            'type',
+            'user',
+            'cart',
+            'estimatedTime',
+            'gateways'
+        ),
 
-            'table_reservation' => 'Reserved',
-
-            default => '-',
-        };
-
-        return view('order.checkout', array_merge(
-
-            compact(
-                'type',
-                'user',
-                'cart',
-                'estimatedTime'
-            ),
-
-            $summary
-        ));
-    }
+        $summary
+    ));
+}
 
 }

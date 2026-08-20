@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\order;
 
 use App\Http\Controllers\Controller;
+use App\Models\PaymentGateway;
 use Illuminate\Http\Request;
 use App\Services\OrderSummaryService;
 
