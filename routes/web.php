@@ -97,15 +97,22 @@ Route::get('/stripe/cancel', [StripeController::class, 'cancel'])
 
 //payhere
 
-Route::get('/', function () {
-    return redirect()->route('checkout');
+// Route::get('/', function () {
+//     return redirect()->route('checkout');
+// });
+
+// Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
+// Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payhere.notify');
+// Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+// Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/checkout', [\App\Http\Controllers\order\CheckoutController::class, 'index'])->name('checkout');
+    Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
+    Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+    Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
 });
-
-Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
 Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payhere.notify');
-Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
-Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
-
 
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {

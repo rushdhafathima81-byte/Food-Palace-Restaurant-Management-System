@@ -383,52 +383,48 @@
 
 
 
-
-
 <script>
 
-    <script>
+    const cardPayment = document.getElementById('cardPayment');
+    const paymentGatewayModal = document.getElementById('paymentGatewayModal');
+    const closePaymentModal = document.getElementById('closePaymentModal');
 
-        const cardPayment = document.getElementById('cardPayment');
-        const paymentGatewayModal = document.getElementById('paymentGatewayModal');
-        const closePaymentModal = document.getElementById('closePaymentModal');
+    /*
+    |--------------------------------------------------------------------------
+    | Open Payment Gateway Popup
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Open Payment Gateway Popup
-        |--------------------------------------------------------------------------
-        */
+    cardPayment.addEventListener('change', function () {
 
-        cardPayment.addEventListener('change', function () {
+        if (this.checked) {
+            paymentGatewayModal.classList.remove('hidden');
+        }
 
-            if (this.checked) {
-                paymentGatewayModal.classList.remove('hidden');
-            }
-
-        });
+    });
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Close Popup
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | Close Popup
+    |--------------------------------------------------------------------------
+    */
 
-        closePaymentModal.addEventListener('click', function () {
+    closePaymentModal.addEventListener('click', function () {
 
-            paymentGatewayModal.classList.add('hidden');
+        paymentGatewayModal.classList.add('hidden');
 
-            // Unselect card payment
-            cardPayment.checked = false;
+        // Unselect card payment
+        cardPayment.checked = false;
 
-        });
+    });
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Stripe
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | Stripe
+    |--------------------------------------------------------------------------
+    */
 
     const stripeBtn = document.getElementById('stripeGateway');
     if (stripeBtn) {
@@ -443,25 +439,13 @@
                 "&type=" + encodeURIComponent(type);
         });
     }
-        document.getElementById('stripeGateway')
-            .addEventListener('click', function () {
 
 
-                const total = {{ $total }};
-                const type = "{{ $type }}";
-
-                window.location.href =
-                    "{{ route('stripe.checkout') }}" +
-                    "?total=" + total +
-                    "&type=" + encodeURIComponent(type);
-            });
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | PayHere
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | PayHere
+    |--------------------------------------------------------------------------
+    */
 
     const payhereBtn = document.getElementById('payhereGateway');
     if (payhereBtn) {
@@ -479,29 +463,21 @@
     }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | PayPal
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | PayPal
+    |--------------------------------------------------------------------------
+    */
 
     const paypalBtn = document.getElementById('paypalGateway');
     if (paypalBtn) {
         paypalBtn.addEventListener('click', function () {
-    document.getElementById('paypalGateway')
-    .addEventListener('click', function () {
 
-        const total = {{ $total }};
-        const type = "{{ $type }}";
+            alert('PayPal payment integration will be available soon.');
 
         });
     }
-        window.location.href =
-            "{{ route('paypal.checkout') }}" +
-            "?total=" + total +
-            "&type=" + encodeURIComponent(type);
-    });
 
-    </script>
+</script>
 
 @endsection

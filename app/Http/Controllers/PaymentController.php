@@ -9,8 +9,12 @@ use App\Models\Order;
 class PaymentController extends Controller
 {
 
+
+
 public function checkout(Request $request)
 {
+
+
     $merchantId = config('services.payhere.merchant_id');
     $merchantSecret = config('services.payhere.merchant_secret');
 
