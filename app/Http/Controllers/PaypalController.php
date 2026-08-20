@@ -15,16 +15,13 @@ use Srmklive\PayPal\Services\PayPal as PayPalClient;
 class PaypalController extends Controller
 {
     /**
-     * Create PayPal Order
+     * PayPal Checkout
+     *
+     * Creates a PayPal order and redirects
+     * the customer to the PayPal approval page.
      */
     public function checkout(Request $request)
     {
-        /*
-        |--------------------------------------------------------------------------
-        | Get Order Type
-        |--------------------------------------------------------------------------
-        */
-
         $type = $request->type;
 
         /*
@@ -39,13 +36,11 @@ class PaypalController extends Controller
             'home_delivery',
             'table_reservation'
         ])) {
-
             return back()->with(
                 'error',
                 'Invalid order type.'
             );
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -56,13 +51,11 @@ class PaypalController extends Controller
         $cart = session()->get('cart', []);
 
         if (empty($cart)) {
-
             return back()->with(
                 'error',
                 'Your cart is empty.'
             );
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -76,7 +69,6 @@ class PaypalController extends Controller
                 $type
             );
 
-
         /*
         |--------------------------------------------------------------------------
         | PayPal Client
@@ -91,32 +83,39 @@ class PaypalController extends Controller
 
         $provider->getAccessToken();
 
+        /*
+        |--------------------------------------------------------------------------
+        | PayPal Amount
+        |--------------------------------------------------------------------------
+        |
+        | PayPal is using USD.
+        | Make sure your total is already converted to USD.
+        |
+        */
+
+        $paypalAmount = number_format(
+            $summary['total'],
+            2,
+            '.',
+            ''
+        );
 
         /*
         |--------------------------------------------------------------------------
-        | Create Purchase Unit
+        | Purchase Unit
         |--------------------------------------------------------------------------
         */
 
         $purchaseUnit = [
-
             'reference_id' => 'ORDER-' . time(),
 
             'description' => 'Food Palace Order',
 
             'amount' => [
-
                 'currency_code' => 'USD',
-
-                'value' => number_format(
-                    $summary['total'],
-                    2,
-                    '.',
-                    ''
-                ),
+                'value' => $paypalAmount,
             ],
         ];
-
 
         /*
         |--------------------------------------------------------------------------
@@ -125,7 +124,6 @@ class PaypalController extends Controller
         */
 
         $paypalOrder = [
-
             'intent' => 'CAPTURE',
 
             'purchase_units' => [
@@ -133,10 +131,9 @@ class PaypalController extends Controller
             ],
 
             'application_context' => [
-
                 'brand_name' => 'Food Palace',
 
-                'locale' => 'en-US',
+                'landing_page' => 'LOGIN',
 
                 'user_action' => 'PAY_NOW',
 
@@ -150,7 +147,6 @@ class PaypalController extends Controller
             ],
         ];
 
-
         /*
         |--------------------------------------------------------------------------
         | Send Order To PayPal
@@ -161,7 +157,6 @@ class PaypalController extends Controller
             $paypalOrder
         );
 
-
         /*
         |--------------------------------------------------------------------------
         | Check PayPal Response
@@ -169,72 +164,94 @@ class PaypalController extends Controller
         */
 
         if (
-            isset($response['id']) &&
-            isset($response['status']) &&
-            $response['status'] === 'CREATED'
+            !isset($response['id']) ||
+            !isset($response['status']) ||
+            $response['status'] !== 'CREATED'
         ) {
+            return back()->with(
+                'error',
+                'Unable to create PayPal payment.'
+            );
+        }
 
-            /*
-            |--------------------------------------------------------------------------
-            | Find Approval URL
-            |--------------------------------------------------------------------------
-            */
+        /*
+        |--------------------------------------------------------------------------
+        | Save PayPal Information In Session
+        |--------------------------------------------------------------------------
+        */
+
+        session([
+            'paypal_order_id' => $response['id'],
+
+            'paypal_order_type' => $type,
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Find PayPal Approval URL
+        |--------------------------------------------------------------------------
+        */
+
+        $approvalUrl = null;
+
+        if (isset($response['links'])) {
 
             foreach ($response['links'] as $link) {
 
-                if ($link['rel'] === 'approve') {
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | Save PayPal Information In Session
-                    |--------------------------------------------------------------------------
-                    */
-
-                    session([
-                        'paypal_order_type' => $type,
-                        'paypal_order_id' => $response['id'],
-                    ]);
-
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | Redirect Customer To PayPal
-                    |--------------------------------------------------------------------------
-                    */
-
-                    return redirect()->away(
-                        $link['href']
-                    );
+                if (
+                    isset($link['rel']) &&
+                    $link['rel'] === 'approve'
+                ) {
+                    $approvalUrl = $link['href'];
+                    break;
                 }
             }
         }
 
-
         /*
         |--------------------------------------------------------------------------
-        | PayPal Order Creation Failed
+        | Approval URL Not Found
         |--------------------------------------------------------------------------
         */
 
-        return back()->with(
-            'error',
-            'Unable to create PayPal payment.'
+        if (!$approvalUrl) {
+            return back()->with(
+                'error',
+                'PayPal approval URL was not found.'
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Redirect Customer To PayPal
+        |--------------------------------------------------------------------------
+        */
+
+        return redirect()->away(
+            $approvalUrl
         );
     }
 
 
     /**
-     * PayPal Success / Return URL
+     * PayPal Success
+     *
+     * PayPal redirects the customer here
+     * after the customer approves the payment.
      */
     public function success(Request $request)
     {
         /*
         |--------------------------------------------------------------------------
-        | Get PayPal Order ID
+        | PayPal Order ID
         |--------------------------------------------------------------------------
+        |
+        | PayPal sends the order ID as "token"
+        | when returning from the approval page.
+        |
         */
 
-        $paypalOrderId = $request->token;
+        $paypalOrderId = $request->query('token');
 
         if (!$paypalOrderId) {
 
@@ -246,52 +263,27 @@ class PaypalController extends Controller
                 );
         }
 
-
         /*
         |--------------------------------------------------------------------------
-        | PayPal Client
+        | Security Check
         |--------------------------------------------------------------------------
         */
 
-        $provider = new PayPalClient();
-
-        $provider->setApiCredentials(
-            config('paypal')
+        $sessionPaypalOrderId = session()->get(
+            'paypal_order_id'
         );
-
-        $provider->getAccessToken();
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Capture PayPal Payment
-        |--------------------------------------------------------------------------
-        */
-
-        $response = $provider->capturePaymentOrder(
-            $paypalOrderId
-        );
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Check Payment Status
-        |--------------------------------------------------------------------------
-        */
 
         if (
-            !isset($response['status']) ||
-            $response['status'] !== 'COMPLETED'
+            !$sessionPaypalOrderId ||
+            $sessionPaypalOrderId !== $paypalOrderId
         ) {
-
             return redirect()
                 ->route('checkout')
                 ->with(
                     'error',
-                    'PayPal payment was not completed.'
+                    'Invalid PayPal order.'
                 );
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -307,13 +299,12 @@ class PaypalController extends Controller
         if (empty($cart)) {
 
             return redirect()
-                ->route('home')
+                ->route('checkout')
                 ->with(
                     'error',
-                    'Cart is empty.'
+                    'Your cart is empty.'
                 );
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -335,6 +326,48 @@ class PaypalController extends Controller
                 );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | PayPal Client
+        |--------------------------------------------------------------------------
+        */
+
+        $provider = new PayPalClient();
+
+        $provider->setApiCredentials(
+            config('paypal')
+        );
+
+        $provider->getAccessToken();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Capture PayPal Payment
+        |--------------------------------------------------------------------------
+        */
+
+        $response = $provider->capturePaymentOrder(
+            $paypalOrderId
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Check Capture Status
+        |--------------------------------------------------------------------------
+        */
+
+        if (
+            !isset($response['status']) ||
+            $response['status'] !== 'COMPLETED'
+        ) {
+
+            return redirect()
+                ->route('checkout')
+                ->with(
+                    'error',
+                    'PayPal payment was not completed.'
+                );
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -349,10 +382,9 @@ class PaypalController extends Controller
             $type
         );
 
-
         /*
         |--------------------------------------------------------------------------
-        | Create Order + Payment + Order Items
+        | Create Order + Payment + Items
         |--------------------------------------------------------------------------
         */
 
@@ -372,15 +404,20 @@ class PaypalController extends Controller
 
                 $order = Order::create([
 
-                    'user_id' => Auth::id(),
+                    'user_id' =>
+                        Auth::id(),
 
-                    'order_type' => $type,
+                    'order_type' =>
+                        $type,
 
-                    'payment_method' => 'paypal',
+                    'payment_method' =>
+                        'paypal',
 
-                    'payment_status' => 'paid',
+                    'payment_status' =>
+                        'paid',
 
-                    'status' => 'confirmed',
+                    'status' =>
+                        'confirmed',
 
                     'subtotal' =>
                         $summary['subtotal'],
@@ -400,7 +437,6 @@ class PaypalController extends Controller
                     'total' =>
                         $summary['total'],
                 ]);
-
 
                 /*
                 |--------------------------------------------------------------------------
@@ -432,7 +468,6 @@ class PaypalController extends Controller
                         now(),
                 ]);
 
-
                 /*
                 |--------------------------------------------------------------------------
                 | Create Order Items
@@ -461,17 +496,9 @@ class PaypalController extends Controller
                     ]);
                 }
 
-
-                /*
-                |--------------------------------------------------------------------------
-                | Return Order
-                |--------------------------------------------------------------------------
-                */
-
                 return $order;
             }
         );
-
 
         /*
         |--------------------------------------------------------------------------
@@ -479,24 +506,16 @@ class PaypalController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        session()->forget('cart');
-
-        session()->forget(
-            'order_type'
-        );
-
-        session()->forget(
-            'paypal_order_type'
-        );
-
-        session()->forget(
-            'paypal_order_id'
-        );
-
+        session()->forget([
+            'cart',
+            'order_type',
+            'paypal_order_type',
+            'paypal_order_id',
+        ]);
 
         /*
         |--------------------------------------------------------------------------
-        | Success Page
+        | Show Success Page
         |--------------------------------------------------------------------------
         */
 
@@ -504,9 +523,6 @@ class PaypalController extends Controller
             'paypal.success',
             [
                 'order' => $order,
-
-                'paypalOrderId' =>
-                    $paypalOrderId,
             ]
         );
     }
@@ -517,8 +533,41 @@ class PaypalController extends Controller
      */
     public function cancel()
     {
+        /*
+        |--------------------------------------------------------------------------
+        | Remove PayPal Session Data
+        |--------------------------------------------------------------------------
+        */
+
+        session()->forget([
+            'paypal_order_id',
+            'paypal_order_type',
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Show Cancel Page
+        |--------------------------------------------------------------------------
+        */
+
         return view(
             'paypal.cancel'
         );
+    }
+
+
+    /**
+     * Optional Manual Capture Endpoint
+     *
+     * This is not required for the redirect flow because
+     * success() performs the capture.
+     */
+    public function capture(Request $request)
+    {
+        return response()->json([
+            'success' => false,
+            'message' =>
+                'Capture is handled automatically after PayPal approval.'
+        ], 400);
     }
 }
