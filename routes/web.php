@@ -11,6 +11,7 @@ use App\Http\Controllers\order\CheckoutController;
 use App\Http\Controllers\order\OrderController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\Admin\PaymentGatewayController;
 
 
 
@@ -92,6 +93,11 @@ Route::get('/payment/success', [PaymentController::class, 'success'])->name('pay
 Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
 
 
+
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/payment-gateways', [PaymentGatewayController::class, 'index'])->name('payment-gateways.index');
+    Route::post('/payment-gateways/{paymentGateway}/toggle', [PaymentGatewayController::class, 'toggle'])->name('payment-gateways.toggle');
+});
 
 
     //order types

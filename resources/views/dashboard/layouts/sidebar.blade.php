@@ -586,6 +586,18 @@
                         </a>
                     </li>
 
+
+                    <li class="nav-item">
+    <a class="nav-link" href="{{ route('admin.payment-gateways.index') }}">
+        <i class="icon">
+        <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 6C2 4.34315 3.34315 3 5 3H19C20.6569 3 22 4.34315 22 6V7H2V6ZM2 9V18C2 19.6569 3.34315 21 5 21H19C20.6569 21 22 19.6569 22 18V9H2ZM6 15C6 14.4477 6.44772 14 7 14H10C10.5523 14 11 14.4477 11 15C11 15.5523 10.5523 16 10 16H7C6.44772 16 6 15.5523 6 15Z" fill="currentColor"></path>
+        </svg>
+        </i>
+        <span class="item-name">Payment Gateways</span>
+    </a>
+</li>
+
                     <li class="nav-item">
                         <a class="nav-link "  href="{{ url('/contact/list') }}">
                             <i class="icon">

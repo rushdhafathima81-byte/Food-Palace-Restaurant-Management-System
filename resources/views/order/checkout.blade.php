@@ -190,6 +190,86 @@
         </div>
   </form>  
   <!-- Payment Gateway Popup -->
+<!-- <div
+    id="paymentGatewayModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+>
+    <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-xl">
+
+        <div class="flex justify-between items-center mb-5">
+            <h2 class="text-xl font-bold">
+                Select Payment Gateway
+            </h2>
+
+            <button
+                type="button"
+                id="closePaymentModal"
+                class="text-gray-500 hover:text-red-500 text-xl"
+            >
+                ✕
+            </button>
+        </div>
+
+        <p class="text-sm text-gray-500 mb-5">
+            Choose your preferred payment gateway
+        </p> -->
+
+
+        <!-- Stripe -->
+        <!-- <button
+            type="button"
+            id="stripeGateway"
+            class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+        >
+            <span class="text-2xl">💳</span>
+
+            <div class="text-left">
+                <p class="font-bold">Stripe</p>
+                <p class="text-sm text-gray-500">
+                    Pay securely using Stripe
+                </p>
+            </div>
+        </button> -->
+
+
+        <!-- PayHere -->
+        <!-- <button
+            type="button"
+            id="payhereGateway"
+            class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+        >
+            <span class="text-2xl">💳</span>
+
+            <div class="text-left">
+                <p class="font-bold">PayHere</p>
+                <p class="text-sm text-gray-500">
+                    Pay using PayHere
+                </p>
+            </div>
+        </button> -->
+
+
+        <!-- PayPal -->
+        <!-- <button
+            type="button"
+            id="paypalGateway"
+            class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+        >
+            <span class="text-2xl">💰</span>
+
+            <div class="text-left">
+                <p class="font-bold">PayPal</p>
+                <p class="text-sm text-gray-500">
+                    Pay using PayPal
+                </p>
+            </div>
+        </button>
+
+    </div>
+</div> -->
+
+
+<!-- Payment Gateway Popup -->
 <div
     id="paymentGatewayModal"
     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
@@ -214,59 +294,63 @@
             Choose your preferred payment gateway
         </p>
 
-
-        <!-- Stripe -->
+        {{-- Stripe --}}
+        @if(isset($gateways['stripe']))
         <button
             type="button"
             id="stripeGateway"
             class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
         >
             <span class="text-2xl">💳</span>
-
             <div class="text-left">
                 <p class="font-bold">Stripe</p>
-                <p class="text-sm text-gray-500">
-                    Pay securely using Stripe
-                </p>
+                <p class="text-sm text-gray-500">Pay securely using Stripe</p>
             </div>
         </button>
+        @endif
 
-
-        <!-- PayHere -->
+        {{-- PayHere --}}
+        @if(isset($gateways['payhere']))
         <button
             type="button"
             id="payhereGateway"
             class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
         >
             <span class="text-2xl">💳</span>
-
             <div class="text-left">
                 <p class="font-bold">PayHere</p>
-                <p class="text-sm text-gray-500">
-                    Pay using PayHere
-                </p>
+                <p class="text-sm text-gray-500">Pay using PayHere</p>
             </div>
         </button>
+        @endif
 
-
-        <!-- PayPal -->
+        {{-- PayPal --}}
+        @if(isset($gateways['paypal']))
         <button
             type="button"
             id="paypalGateway"
             class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
         >
             <span class="text-2xl">💰</span>
-
             <div class="text-left">
                 <p class="font-bold">PayPal</p>
-                <p class="text-sm text-gray-500">
-                    Pay using PayPal
-                </p>
+                <p class="text-sm text-gray-500">Pay using PayPal</p>
             </div>
         </button>
+        @endif
+
+        @if($gateways->isEmpty())
+            <p class="text-center text-gray-400 text-sm py-6">
+                No payment gateways available right now. Please try again later.
+            </p>
+        @endif
 
     </div>
 </div>
+
+
+
+
 
 <script>
 
@@ -311,10 +395,10 @@
     |--------------------------------------------------------------------------
     */
 
-    document.getElementById('stripeGateway')
-        .addEventListener('click', function () {
+    const stripeBtn = document.getElementById('stripeGateway');
+    if (stripeBtn) {
+        stripeBtn.addEventListener('click', function () {
 
-            
             const total = {{ $total }};
             const type = "{{ $type }}";
 
@@ -323,6 +407,7 @@
                 "?total=" + total +
                 "&type=" + encodeURIComponent(type);
         });
+    }
 
 
     /*
@@ -331,19 +416,21 @@
     |--------------------------------------------------------------------------
     */
 
-    document.getElementById('payhereGateway')
-    .addEventListener('click', function () {
+    const payhereBtn = document.getElementById('payhereGateway');
+    if (payhereBtn) {
+        payhereBtn.addEventListener('click', function () {
 
-        const total = {{ $total }};
-        const type = "{{ $type }}";
+            const total = {{ $total }};
+            const type = "{{ $type }}";
 
-        window.location.href =
-            // "{{ route('payhere.checkout') }}" +
-             "http://localhost:8000/payment/checkout" +
-            "?total=" + total +
-            "&type=" + encodeURIComponent(type);
+            window.location.href =
+                "http://localhost:8000/payment/checkout" +
+                "?total=" + total +
+                "&type=" + encodeURIComponent(type);
 
-    });
+        });
+    }
+
 
     /*
     |--------------------------------------------------------------------------
@@ -351,12 +438,14 @@
     |--------------------------------------------------------------------------
     */
 
-    document.getElementById('paypalGateway')
-        .addEventListener('click', function () {
+    const paypalBtn = document.getElementById('paypalGateway');
+    if (paypalBtn) {
+        paypalBtn.addEventListener('click', function () {
 
             alert('PayPal payment integration will be available soon.');
 
         });
+    }
 
 </script>
 
