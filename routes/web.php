@@ -106,12 +106,12 @@ Route::get('/stripe/cancel', [StripeController::class, 'cancel'])
 // Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
 // Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
 
-Route::middleware(['auth'])->group(function () {
+
     Route::get('/checkout', [\App\Http\Controllers\order\CheckoutController::class, 'index'])->name('checkout');
     Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
     Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
     Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
-});
+
 Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payhere.notify');
 
 

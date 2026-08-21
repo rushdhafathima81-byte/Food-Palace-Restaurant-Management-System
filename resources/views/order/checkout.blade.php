@@ -24,7 +24,7 @@
                 <div class="flex flex-col sm:flex-row gap-6 mb-5">
                     <div class="flex-1 flex flex-col">
                         <label class="text-sm mb-2">Full Name</label>
-                        <input type="text" name="customer_name" value="{{ auth()->user()->full_name }}" readonly
+                        <input type="text" name="customer_name" value="{{ optional(auth()->user())->full_name }}" readonly
                             class="border border-gray-200 bg-gray-50 rounded-md px-3.5 py-3 w-full">
                     </div>
 
@@ -237,72 +237,7 @@
         >
             <span class="text-2xl">💰</span>
     </form>
-    <!-- Payment Gateway Popup -->
-    <div id="paymentGatewayModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-        <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-xl">
-
-            <div class="flex justify-between items-center mb-5">
-                <h2 class="text-xl font-bold">
-                    Select Payment Gateway
-                </h2>
-
-                <button type="button" id="closePaymentModal" class="text-gray-500 hover:text-red-500 text-xl">
-                    ✕
-                </button>
-            </div>
-
-            <p class="text-sm text-gray-500 mb-5">
-                Choose your preferred payment gateway
-            </p>
-
-
-            <!-- Stripe -->
-            <button type="button" id="stripeGateway"
-                class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition">
-                <span class="text-2xl">💳</span>
-
-                <div class="text-left">
-                    <p class="font-bold">Stripe</p>
-                    <p class="text-sm text-gray-500">
-                        Pay securely using Stripe
-                    </p>
-                </div>
-            </button>
-
-
-            <!-- PayHere -->
-            <button type="button" id="payhereGateway"
-                class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition">
-                <span class="text-2xl">💳</span>
-
-                <div class="text-left">
-                    <p class="font-bold">PayHere</p>
-                    <p class="text-sm text-gray-500">
-                        Pay securely using PayHear
-                    </p>
-                </div>
-            </button>
-
-
-            <!-- PayPal -->
-            <button type="button" id="paypalGateway"
-                class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition">
-                <span class="text-2xl">💰</span>
-
-                <div class="text-left">
-                    <p class="font-bold">PayPal</p>
-                    <p class="text-sm text-gray-500">
-                    Complete your payment securely with PayPal 
-                    </p>
-                </div>
-            </button>
-
-        </div>
-    </div>
-</div> -->
-
-
-<!-- Payment Gateway Popup -->
+   <!-- Payment Gateway Popup -->
 <div
     id="paymentGatewayModal"
     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
@@ -380,7 +315,6 @@
 
     </div>
 </div>
-
 
 
 <script>
