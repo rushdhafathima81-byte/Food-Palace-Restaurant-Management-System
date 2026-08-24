@@ -11,7 +11,8 @@ use App\Http\Controllers\order\CheckoutController;
 use App\Http\Controllers\order\OrderController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\Admin\PaymentGatewayController;
+use App\Http\Controllers\Admin\PaymentGatewaySettingController;
+
 
 
 
@@ -116,10 +117,18 @@ Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payh
 
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/payment-gateways', [PaymentGatewayController::class, 'index'])->name('payment-gateways.index');
-    Route::post('/payment-gateways/{paymentGateway}/toggle', [PaymentGatewayController::class, 'toggle'])->name('payment-gateways.toggle');
-});
+    Route::get('/payment-gateways', [PaymentGatewaySettingController::class, 'index'])
+        ->name('payment-gateways.index');
 
+    Route::get('/payment-gateways/{gateway}/edit', [PaymentGatewaySettingController::class, 'edit'])
+        ->name('payment-gateways.edit');
+
+    Route::put('/payment-gateways/{gateway}', [PaymentGatewaySettingController::class, 'update'])
+        ->name('payment-gateways.update');
+
+    Route::post('/payment-gateways/{gateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])
+        ->name('payment-gateways.toggle');
+});
 
     //order types
 Route::get('/dinein', function () {
@@ -178,7 +187,15 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 //login
 // Route::get('/login', function () {return redirect()->route('home');})->name('login');
 
-Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
+// Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
+
+// login
+Route::get('/login', function () {
+    return redirect()->route('home');
+})->name('login');
+
+Route::post('/login', [AuthController::class, 'authenticate'])
+    ->name('auth.login');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -305,4 +322,3 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
     
 });
-
