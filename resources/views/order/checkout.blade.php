@@ -238,6 +238,7 @@
             <span class="text-2xl">💰</span>
     </form>
    <!-- Payment Gateway Popup -->
+<!-- Payment Gateway Popup -->
 <div
     id="paymentGatewayModal"
     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
@@ -303,6 +304,21 @@
             <div class="text-left">
                 <p class="font-bold">PayPal</p>
                 <p class="text-sm text-gray-500">Pay using PayPal</p>
+            </div>
+        </button>
+        @endif
+
+        {{-- CyberSource --}}
+        @if(isset($gateways['cybersource']))
+        <button
+            type="button"
+            id="cybersourceGateway"
+            class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+        >
+            <span class="text-2xl">🔒</span>
+            <div class="text-left">
+                <p class="font-bold">CyberSource</p>
+                <p class="text-sm text-gray-500">Pay using CyberSource</p>
             </div>
         </button>
         @endif
@@ -402,15 +418,18 @@
     | PayPal
     |--------------------------------------------------------------------------
     */
+document.getElementById('paypalGateway')
+    .addEventListener('click', function () {
 
-    const paypalBtn = document.getElementById('paypalGateway');
-    if (paypalBtn) {
-        paypalBtn.addEventListener('click', function () {
+        const total = {{ $total }};
+        const type = "{{ $type }}";
 
-            alert('PayPal payment integration will be available soon.');
+        window.location.href =
+            "{{ route('paypal.checkout') }}" +
+            "?total=" + total +
+            "&type=" + encodeURIComponent(type);
+    });
 
-        });
-    }
 
 </script>
 

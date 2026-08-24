@@ -5,18 +5,25 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Order;
+use App\Models\PayhereSetting;
 
 class PaymentController extends Controller
 {
 
 
 
+
 public function checkout(Request $request)
 {
+    $setting = PayhereSetting::firstOrCreate([]);
 
+    if (! $setting->is_enabled) {
+        abort(403, 'PayHere payment is currently unavailable.');
+    }
 
-    $merchantId = config('services.payhere.merchant_id');
-    $merchantSecret = config('services.payhere.merchant_secret');
+    $merchantId = $setting->merchant_id;
+    $merchantSecret = $setting->merchant_secret;   // accessor automatic decrypt பண்ணும்
+    $sandbox = $setting->sandbox_mode;
 
     $total = $request->query('total', 0);
     $type = $request->query('type', 'online');
@@ -53,7 +60,7 @@ public function checkout(Request $request)
         'amount' => $amount,
         'currency' => $currency,
         'hash' => $hash,
-        'sandbox' => config('services.payhere.sandbox'),
+        'sandbox' => $sandbox,
     ]);
 }
 
@@ -108,3 +115,5 @@ public function checkout(Request $request)
         ]);
     }
 }
+
+

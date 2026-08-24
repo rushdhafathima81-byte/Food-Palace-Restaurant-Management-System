@@ -52,7 +52,7 @@
      
       
       
-       @include('dashboard.layouts.footer')
+      
 
     </main>
     <a class="btn btn-fixed-end btn-warning btn-icon btn-setting" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" role="button" aria-controls="offcanvasExample">
