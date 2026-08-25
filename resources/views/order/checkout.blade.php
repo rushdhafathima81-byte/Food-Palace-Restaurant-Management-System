@@ -100,6 +100,21 @@
                         </label>
 
 
+                        {{-- Bank Transfer --}}
+                        <label
+                            class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
+
+                            <input type="radio" name="payment_method" value="bank_transfer"
+                                class="w-4 h-4 accent-orange-500 flex-shrink-0">
+
+                            <span class="text-xl">🏦</span>
+
+                            <span class="font-semibold text-sm">
+                                Bank Transfer
+                            </span>
+
+                        </label>
+
                         {{-- Card Payment --}}
                         <label
                             class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
@@ -110,13 +125,13 @@
                             <span class="text-xl">💳</span>
 
                             <span class="font-semibold text-sm">
-                                Card Payment
+                                Online Payment
                             </span>
 
                         </label>
 
 
-                        {{-- Online Payment --}}
+                        <!-- {{-- Online Payment --}}
                         <label
                             class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
 
@@ -129,7 +144,7 @@
                                 Online Payment
                             </span>
 
-                        </label>
+                        </label> -->
 
                     </div>
 
@@ -238,7 +253,6 @@
             <span class="text-2xl">💰</span>
     </form>
    <!-- Payment Gateway Popup -->
-<!-- Payment Gateway Popup -->
 <div
     id="paymentGatewayModal"
     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
@@ -308,17 +322,22 @@
         </button>
         @endif
 
+        
+        
         {{-- CyberSource --}}
         @if(isset($gateways['cybersource']))
         <button
             type="button"
             id="cybersourceGateway"
-            class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+            class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
         >
-            <span class="text-2xl">🔒</span>
+            <span class="text-2xl">💳</span>
+
             <div class="text-left">
                 <p class="font-bold">CyberSource</p>
-                <p class="text-sm text-gray-500">Pay using CyberSource</p>
+                <p class="text-sm text-gray-500">
+                    Pay using CyberSource
+                </p>
             </div>
         </button>
         @endif
@@ -335,102 +354,63 @@
 
 <script>
 
+    const checkoutForm = document.querySelector('form[action="{{ route('order.store') }}"]');
     const cardPayment = document.getElementById('cardPayment');
     const paymentGatewayModal = document.getElementById('paymentGatewayModal');
     const closePaymentModal = document.getElementById('closePaymentModal');
 
-    /*
-    |--------------------------------------------------------------------------
-    | Open Payment Gateway Popup
-    |--------------------------------------------------------------------------
-    */
+    function submitGateway(gateway) {
+        if (!checkoutForm || !cardPayment) return;
 
-    cardPayment.addEventListener('change', function () {
+        // The selected gateway is sent through the same order.store endpoint,
+        // together with ALL checkout fields. OrderController stores them in session
+        // before redirecting to the external gateway.
+        cardPayment.value = gateway;
+        cardPayment.checked = true;
+        checkoutForm.submit();
+    }
 
+    cardPayment?.addEventListener('change', function () {
         if (this.checked) {
-            paymentGatewayModal.classList.remove('hidden');
+            paymentGatewayModal?.classList.remove('hidden');
         }
-
     });
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | Close Popup
-    |--------------------------------------------------------------------------
-    */
-
-    closePaymentModal.addEventListener('click', function () {
-
-        paymentGatewayModal.classList.add('hidden');
-
-        // Unselect card payment
+    closePaymentModal?.addEventListener('click', function () {
+        paymentGatewayModal?.classList.add('hidden');
         cardPayment.checked = false;
-
+        cardPayment.value = 'card';
     });
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | Stripe
-    |--------------------------------------------------------------------------
-    */
-
-    const stripeBtn = document.getElementById('stripeGateway');
-    if (stripeBtn) {
-        stripeBtn.addEventListener('click', function () {
-
-            const total = {{ $total }};
-            const type = "{{ $type }}";
-
-            window.location.href =
-                "{{ route('stripe.checkout') }}" +
-                "?total=" + total +
-                "&type=" + encodeURIComponent(type);
-        });
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | PayHere
-    |--------------------------------------------------------------------------
-    */
-
-    const payhereBtn = document.getElementById('payhereGateway');
-    if (payhereBtn) {
-        payhereBtn.addEventListener('click', function () {
-
-            const total = {{ $total }};
-            const type = "{{ $type }}";
-
-            window.location.href =
-                "http://localhost:8000/payment/checkout" +
-                "?total=" + total +
-                "&type=" + encodeURIComponent(type);
-
-        });
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | PayPal
-    |--------------------------------------------------------------------------
-    */
-document.getElementById('paypalGateway')
-    .addEventListener('click', function () {
-
-        const total = {{ $total }};
-        const type = "{{ $type }}";
-
-        window.location.href =
-            "{{ route('paypal.checkout') }}" +
-            "?total=" + total +
-            "&type=" + encodeURIComponent(type);
+    document.getElementById('stripeGateway')?.addEventListener('click', function () {
+        submitGateway('stripe');
     });
 
+    document.getElementById('payhereGateway')?.addEventListener('click', function () {
+        submitGateway('payhere');
+    });
+    // const payhereBtn = document.getElementById('payhereGateway');
+    //     if (payhereBtn) {
+    //         payhereBtn.addEventListener('click', function () {
 
+    //             const total = {{ $total }};
+    //             const type = "{{ $type }}";
+
+    //             window.location.href =
+    //                 "http://localhost:8000/payment/checkout" +
+    //                 "?total=" + total +
+    //                 "&type=" + encodeURIComponent(type);
+
+    //         });
+    // }
+
+    document.getElementById('paypalGateway')?.addEventListener('click', function () {
+        submitGateway('paypal');
+    });
+
+    document.getElementById('cybersourceGateway')?.addEventListener('click', function () {
+        submitGateway('cybersource');
+    });
 </script>
 
 @endsection

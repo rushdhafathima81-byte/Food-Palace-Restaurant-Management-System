@@ -11,7 +11,9 @@ class Payment extends Model
     protected $fillable = [
         'order_id',
         'payment_method',
+        'payment_gateway',
         'transaction_id',
+        'receipt',
         'amount',
         'currency',
         'status',
