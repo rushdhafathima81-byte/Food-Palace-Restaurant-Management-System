@@ -15,11 +15,17 @@ return [
     */
 
 
-     'payhere' => [
-    'merchant_id' => trim(env('PAYHERE_MERCHANT_ID')),
-    'merchant_secret' => trim(env('PAYHERE_MERCHANT_SECRET')),
-    'sandbox' => env('PAYHERE_SANDBOX', true),
-],
+    //  'payhere' => [
+    //     'merchant_id' => trim(env('PAYHERE_MERCHANT_ID')),
+    //     'merchant_secret' => trim(env('PAYHERE_MERCHANT_SECRET')),
+    //     'sandbox' => env('PAYHERE_SANDBOX', true),
+    // ],
+    'payhere' => [
+        'merchant_id' => env('PAYHERE_MERCHANT_ID'),
+        'merchant_secret' => env('PAYHERE_MERCHANT_SECRET'),
+        'sandbox' => env('PAYHERE_SANDBOX', true),
+        'notify_url' => env('PAYHERE_NOTIFY_URL'),
+    ],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
