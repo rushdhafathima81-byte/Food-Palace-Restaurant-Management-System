@@ -133,32 +133,37 @@
                                         @php
                                             $status = strtolower($order->status);
                                         @endphp
-
                                         @if($status === 'pending')
 
                                             <span class="badge bg-warning">
                                                 Pending
                                             </span>
 
-                                        @elseif($status === 'processing')
+                                            @elseif($status === 'confirmed')
 
-                                            <span class="badge bg-info">
-                                                Processing
-                                            </span>
+                                                <span class="badge bg-primary">
+                                                    Confirmed
+                                                </span>
 
-                                        @elseif($status === 'completed')
+                                            @elseif($status === 'preparing')
 
-                                            <span class="badge bg-success">
-                                                Completed
-                                            </span>
+                                                <span class="badge bg-info">
+                                                    Preparing
+                                                </span>
 
-                                        @elseif($status === 'cancelled')
+                                            @elseif($status === 'completed')
 
-                                            <span class="badge bg-danger">
-                                                Cancelled
-                                            </span>
+                                                <span class="badge bg-success">
+                                                    Completed
+                                                </span>
 
-                                        @else
+                                            @elseif($status === 'cancelled')
+
+                                                <span class="badge bg-danger">
+                                                    Cancelled
+                                                </span>
+
+                                            @else
 
                                             <span class="badge bg-secondary">
                                                 {{ ucfirst($order->status) }}
@@ -166,6 +171,8 @@
 
                                         @endif
 
+                                        
+                                            
                                     </td>
 
                                     {{-- Total --}}

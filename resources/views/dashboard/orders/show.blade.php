@@ -526,7 +526,7 @@
         @endif
 
 
-        {{-- Current Order Status --}}
+        <!-- {{-- Current Order Status --}}
         <div class="card mb-4">
 
             <div class="card-header">
@@ -570,6 +570,101 @@
                     </span>
 
                 @endif
+
+            </div>
+
+        </div> -->
+        {{-- Order Status --}}
+        <div class="card mb-4">
+
+            <div class="card-header">
+
+                <h5 class="card-title mb-0">
+                    Update Order Status
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                {{-- Success Message --}}
+                @if(session('success'))
+
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+
+                @endif
+
+
+                {{-- Validation Error --}}
+                @error('status')
+
+                    <div class="alert alert-danger">
+                        {{ $message }}
+                    </div>
+
+                @enderror
+
+                <form action="{{ route('admin.orders.status', $order->id) }}"
+                    method="POST">
+
+                    @csrf
+                    @method('PATCH')
+
+                    <div class="row align-items-end">
+
+                        <div class="col-md-8">
+
+                            <label class="form-label">
+                                Order Status
+                            </label>
+
+                            <select name="status" class="form-control">
+
+                                <option value="pending"
+                                    {{ $order->status === 'pending' ? 'selected' : '' }}>
+                                    Pending
+                                </option>
+
+                                <option value="confirmed"
+                                    {{ $order->status === 'confirmed' ? 'selected' : '' }}>
+                                    Confirmed
+                                </option>
+
+                                <option value="preparing"
+                                    {{ $order->status === 'preparing' ? 'selected' : '' }}>
+                                    Preparing
+                                </option>
+
+                                <option value="completed"
+                                    {{ $order->status === 'completed' ? 'selected' : '' }}>
+                                    Completed
+                                </option>
+
+                                <option value="cancelled"
+                                    {{ $order->status === 'cancelled' ? 'selected' : '' }}>
+                                    Cancelled
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-4 mt-3 mt-md-0">
+
+                            <button type="submit" class="btn btn-primary">
+                                Update Status
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+                
 
             </div>
 
