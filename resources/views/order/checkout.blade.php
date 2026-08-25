@@ -389,6 +389,8 @@
     document.getElementById('payhereGateway')?.addEventListener('click', function () {
         submitGateway('payhere');
     });
+
+    
     // const payhereBtn = document.getElementById('payhereGateway');
     //     if (payhereBtn) {
     //         payhereBtn.addEventListener('click', function () {

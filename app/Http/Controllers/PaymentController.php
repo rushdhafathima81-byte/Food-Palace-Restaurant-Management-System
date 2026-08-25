@@ -52,6 +52,17 @@ class PaymentController extends Controller
                 strtoupper(md5($merchantSecret))
             )
         );
+        // dd([
+        //     'merchant_id' => $merchantId,
+        //     'merchant_id_length' => strlen($merchantId),
+        //     'order_id' => $orderId,
+        //     'amount' => $amount,
+        //     'currency' => $currency,
+        //     'hash' => $hash,
+        //     'secret_exists' => !empty($merchantSecret),
+        //     'secret_length' => strlen($merchantSecret ?? ''),
+        //     'sandbox' => config('services.payhere.sandbox'),
+        // ]);
 
         // Keep the PayHere reference linked to our actual order.
         session([
@@ -59,6 +70,14 @@ class PaymentController extends Controller
             'payhere_local_order_id' => $order->id,
         ]);
 
+        // return view('payment.checkout', [
+        //     'merchant_id' => $merchantId,
+        //     'order_id' => $orderId,
+        //     'amount' => $amount,
+        //     'currency' => $currency,
+        //     'hash' => $hash,
+        //     'sandbox' => config('services.payhere.sandbox'),
+        // ]);
         return view('payment.checkout', [
             'merchant_id' => $merchantId,
             'order_id' => $orderId,
@@ -66,6 +85,9 @@ class PaymentController extends Controller
             'currency' => $currency,
             'hash' => $hash,
             'sandbox' => config('services.payhere.sandbox'),
+            'notify_url' => config('services.payhere.notify_url'),
+            'user' => auth()->user(),
+
         ]);
     }
 

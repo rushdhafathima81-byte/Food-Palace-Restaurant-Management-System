@@ -155,7 +155,7 @@
                                         @method('DELETE')
 
                                         <button type="submit"
-                                            class="btn btn-sm btn-icon text-danger"
+                                            class="btn btn-sm btn-icon text-danger">
 
                                             <span class="btn-inner">
 
