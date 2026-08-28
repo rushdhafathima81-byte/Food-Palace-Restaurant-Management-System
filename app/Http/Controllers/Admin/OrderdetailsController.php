@@ -10,14 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class OrderdetailsController extends Controller
 {
-    // public function list()
-    // {
-    //     $orders = Order::with(['payment', 'items'])
-    //         ->latest()
-    //         ->get();
-
-    //     return view('dashboard.orders.list', compact('orders'));
-    // }
+    
     public function list(Request $request)
     {
         $query = Order::with(['user', 'payment']);

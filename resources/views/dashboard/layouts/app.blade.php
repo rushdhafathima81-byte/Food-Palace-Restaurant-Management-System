@@ -234,9 +234,8 @@
 
     <!-- SweetAlert-->
      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-     <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
 
-    <!-- @if(session('success'))
+    @if(session('success'))
         <script>
             Swal.fire({
                 icon: 'success',
@@ -257,29 +256,29 @@
                 confirmButtonText: 'OK'
             });
         </script>
-    @endif -->
+    @endif
 
-      @if(session('success'))
+      <!-- @if(session('success'))
 
-      <script>
+        <script>
 
-      Swal.fire({
+          Swal.fire({
 
-          icon: 'success',
+              icon: 'success',
 
-          title: 'Success',
+              title: 'Success',
 
-          text: "{{ session('success') }}",
+              text: "{{ session('success') }}",
 
-          timer: 2000,
+              timer: 2000,
 
-          showConfirmButton: false
+              showConfirmButton: false
 
-      });
+          });
 
-      </script>
+        </script>
 
-      @endif
+      @endif -->
 
       <script>
 
