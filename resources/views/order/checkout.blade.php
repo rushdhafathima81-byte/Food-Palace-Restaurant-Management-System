@@ -98,13 +98,14 @@
                             </span>
 
                         </label>
+                        
 
 
                         {{-- Bank Transfer --}}
                         <label
                             class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
 
-                            <input type="radio" name="payment_method" value="bank_transfer"
+                            <input type="radio" name="payment_method" value="bank_transfer" id="bankTransfer"
                                 class="w-4 h-4 accent-orange-500 flex-shrink-0">
 
                             <span class="text-xl">🏦</span>
@@ -149,17 +150,50 @@
                     </div>
 
 
-                    <!-- {{-- Place Order --}}
-                <div class="flex justify-center mt-6">
+                    {{-- Place Order --}}
+                    <div class="flex justify-center mt-6">
 
-                    <button
-                        type="submit"
-                        class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-12 py-3 rounded-md transition"
-                    >
-                        Place Order
-                    </button>
+                        <button
+                            type="submit"
+                            class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-12 py-3 rounded-md transition"
+                        >
+                            Place Order
+                        </button>
 
-                </div> -->
+                    </div>
+
+                </div>
+
+                {{-- Bank Transfer Details --}}
+                <div id="bankTransferDetails"
+                    class="hidden mt-5 p-5 border border-orange-200 rounded-lg bg-orange-50">
+
+                    <h4 class="font-bold text-lg mb-4">
+                        Bank Transfer Details
+                    </h4>
+
+                    <div class="space-y-2 text-sm">
+                        <p>
+                            <strong>Bank Name:</strong> ABC Bank
+                        </p>
+
+                        <p>
+                            <strong>Account Name:</strong> Food Palace
+                        </p>
+
+                        <p>
+                            <strong>Account Number:</strong> 1234567890
+                        </p>
+
+                        <p>
+                            <strong>Branch:</strong> Colombo
+                        </p>
+                    </div>
+
+                    <p class="mt-4 text-sm text-gray-600">
+                        Please complete the bank transfer using the above details.
+                        Keep your payment receipt for verification.
+                    </p>
 
                 </div>
 
@@ -413,6 +447,36 @@
     document.getElementById('cybersourceGateway')?.addEventListener('click', function () {
         submitGateway('cybersource');
     });
+
+    const bankTransfer = document.querySelector(
+        'input[name="payment_method"][value="bank_transfer"]'
+    );
+
+    const bankTransferDetails = document.getElementById(
+        'bankTransferDetails'
+    );
+
+    function toggleBankTransferDetails() {
+
+        if (bankTransfer?.checked) {
+            bankTransferDetails?.classList.remove('hidden');
+        } else {
+            bankTransferDetails?.classList.add('hidden');
+        }
+
+    }
+
+    bankTransfer?.addEventListener('change', toggleBankTransferDetails);
+
+    document.querySelectorAll('input[name="payment_method"]').forEach(input => {
+
+        input.addEventListener('change', function () {
+            toggleBankTransferDetails();
+        });
+
+    });
+
+    toggleBankTransferDetails();
 </script>
 
 @endsection

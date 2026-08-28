@@ -11,6 +11,8 @@ use App\Http\Controllers\order\CheckoutController;
 use App\Http\Controllers\order\OrderController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\order\CyberSourceController;
+use App\Http\Controllers\order\BankTransferController;
+
 
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\Admin\PaymentGatewaySettingController;
@@ -100,6 +102,10 @@ Route::get('/stripe/cancel', [StripeController::class, 'cancel'])
     
 //cybersource
 Route::get('/cybersource/checkout', [CyberSourceController::class, 'checkout'])->name('cybersource.checkout');
+
+//Bank Transfer Receipt Upload Route
+    Route::post('/orders/{order}/bank-transfer/receipt',[BankTransferController::class, 'uploadReceipt'])->name('bank-transfer.receipt');
+
 
 //payhere
 
