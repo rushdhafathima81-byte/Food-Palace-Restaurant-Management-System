@@ -6,10 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class OrderdetailsController extends Controller
 {
-    public function list()
+    // public function list()
+    // {
+    //     $orders = Order::with(['payment', 'items'])
+    //         ->latest()
+    //         ->get();
+
+    //     return view('dashboard.orders.list', compact('orders'));
+    // }
+    public function list(Request $request)
     {
         $query = Order::with(['user', 'payment']);
 
@@ -102,5 +111,90 @@ class OrderdetailsController extends Controller
         return redirect()
             ->route('admin.orders.show', $order->id)
             ->with('success', 'Order status updated successfully.');
+    }
+
+    public function verifyPayment(Order $order)
+    {
+        // Make sure this order is a bank transfer order
+        if ($order->payment_method !== 'bank_transfer') {
+            return back()->with(
+                'error',
+                'Only bank transfer payments can be verified here.'
+            );
+        }
+
+        // Make sure payment information exists
+        if (!$order->payment) {
+            return back()->with(
+                'error',
+                'Payment information not found.'
+            );
+        }
+
+        // Make sure receipt has been uploaded
+        if (!$order->payment->receipt) {
+            return back()->with(
+                'error',
+                'Bank transfer receipt has not been uploaded yet.'
+            );
+        }
+
+        DB::transaction(function () use ($order) {
+
+            // Update payment record
+            $order->payment->update([
+                'status' => 'paid',
+                'paid_at' => now(),
+            ]);
+
+            // Update order payment status
+            $order->update([
+                'payment_status' => 'paid',
+            ]);
+        });
+
+        return redirect()
+            ->route('admin.orders.show', $order->id)
+            ->with(
+                'success',
+                'Bank transfer payment verified successfully.'
+            );
+    }
+
+    public function updatePaymentStatus(Request $request, Order $order)
+    {
+        $validated = $request->validate([
+            'payment_status' => [
+                'required',
+                'in:pending,paid,failed',
+            ],
+        ]);
+
+        if (!$order->payment) {
+            return back()->with(
+                'error',
+                'Payment information not found.'
+            );
+        }
+
+        DB::transaction(function () use ($order, $validated) {
+
+            $paymentStatus = $validated['payment_status'];
+
+            $order->payment->update([
+                'status' => $paymentStatus,
+                'paid_at' => $paymentStatus === 'paid'
+                    ? now()
+                    : null,
+            ]);
+
+            $order->update([
+                'payment_status' => $paymentStatus,
+            ]);
+        });
+
+        return redirect()
+            ->route('admin.orders.show', $order->id)
+            ->with('success','Payment status updated successfully.');
     }
 }

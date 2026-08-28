@@ -324,6 +324,16 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/admin/orders', [OrderdetailsController::class, 'list'])->name('admin.orders');
     Route::get('/admin/orders/{order}', [OrderdetailsController::class, 'show'])->name('admin.orders.show');
     Route::patch('/admin/orders/{order}/status', [OrderdetailsController::class, 'updateStatus'])->name('admin.orders.status');
+    Route::patch('/admin/orders/{order}/payment/verify',[OrderdetailsController::class, 'verifyPayment'])->name('admin.orders.payment.verify');
+    Route::patch('/admin/orders/{order}/payment/status',[OrderdetailsController::class, 'updatePaymentStatus'])->name('admin.orders.payment.status');
+
+//order items details
+    // Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+    // Route::get('/admin/order-items/{orderItem}', [OrderitemsdetailsController::class, 'show'])->name('admin.order-items.show');
+    // Route::patch('/admin/order-items/{orderItem}/status', [OrderitemsdetailsController::class, 'updateStatus'])->name('admin.order-items.status');
+    Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+
+
  
 
     // Handle Paypal Payment Route 
