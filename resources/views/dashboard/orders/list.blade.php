@@ -6,6 +6,159 @@
     <div class="col-sm-12">
 
         <div class="card">
+            <form method="GET" action="{{ route('admin.orders') }}" class="mb-3">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search by Order ID, customer name or phone..."
+                        value="{{ request('search') }}">
+
+                    <button type="submit" class="btn btn-primary">
+                        Search
+                    </button>
+
+                    @if(request()->filled('search'))
+                        <a href="{{ route('admin.orders') }}"
+                        class="btn btn-secondary">
+                            Clear
+                        </a>
+                    @endif
+
+                </div>
+
+            </form>
+            <form method="GET" action="{{ route('admin.orders') }}" class="mb-4">
+
+                <div class="row g-3">
+
+                    {{-- Order Status --}}
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Order Status
+                        </label>
+
+                        <select name="status" class="form-control">
+
+                            <option value="">All Statuses</option>
+
+                            <option value="pending"
+                                {{ request('status') === 'pending' ? 'selected' : '' }}>
+                                Pending
+                            </option>
+
+                            <option value="confirmed"
+                                {{ request('status') === 'confirmed' ? 'selected' : '' }}>
+                                Confirmed
+                            </option>
+
+                            <option value="preparing"
+                                {{ request('status') === 'preparing' ? 'selected' : '' }}>
+                                Preparing
+                            </option>
+
+                            <option value="completed"
+                                {{ request('status') === 'completed' ? 'selected' : '' }}>
+                                Completed
+                            </option>
+
+                            <option value="cancelled"
+                                {{ request('status') === 'cancelled' ? 'selected' : '' }}>
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    {{-- Order Type --}}
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Order Type
+                        </label>
+
+                        <select name="order_type" class="form-control">
+
+                            <option value="">All Order Types</option>
+
+                            <option value="dine_in"
+                                {{ request('order_type') === 'dine_in' ? 'selected' : '' }}>
+                                Dine In
+                            </option>
+
+                            <option value="take_away"
+                                {{ request('order_type') === 'take_away' ? 'selected' : '' }}>
+                                Take Away
+                            </option>
+
+                            <option value="home_delivery"
+                                {{ request('order_type') === 'home_delivery' ? 'selected' : '' }}>
+                                Home Delivery
+                            </option>
+
+                            <option value="table_reservation"
+                                {{ request('order_type') === 'table_reservation' ? 'selected' : '' }}>
+                                Table Reservation
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    {{-- Payment Status --}}
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Payment Status
+                        </label>
+
+                        <select name="payment_status" class="form-control">
+
+                            <option value="">All Payment Statuses</option>
+
+                            <option value="pending"
+                                {{ request('payment_status') === 'pending' ? 'selected' : '' }}>
+                                Pending
+                            </option>
+
+                            <option value="paid"
+                                {{ request('payment_status') === 'paid' ? 'selected' : '' }}>
+                                Paid
+                            </option>
+
+                            <option value="failed"
+                                {{ request('payment_status') === 'failed' ? 'selected' : '' }}>
+                                Failed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-3">
+
+                    <button type="submit" class="btn btn-primary">
+                        Filter
+                    </button>
+
+                    <a href="{{ route('admin.orders') }}"
+                    class="btn btn-secondary">
+                        Clear
+                    </a>
+
+                </div>
+
+            </form>
 
             <div class="card-header d-flex justify-content-between flex-wrap">
 
@@ -240,6 +393,12 @@
                         </tbody>
 
                     </table>
+
+                </div>
+
+                <div class="d-flex justify-content-center mt-4">
+
+                    {{ $orders->links() }}
 
                 </div>
 
