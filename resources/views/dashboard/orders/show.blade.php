@@ -5,6 +5,24 @@
 <div class="row">
 
     <div class="col-sm-12">
+        {{-- Success Message --}}
+                @if(session('success'))
+
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+
+                @endif
+
+
+                {{-- Validation Error --}}
+                @error('status')
+
+                    <div class="alert alert-danger">
+                        {{ $message }}
+                    </div>
+
+                @enderror
 
         {{-- Page Header --}}
         <div class="card mb-4">
@@ -398,6 +416,76 @@
                                 @endif
 
                             </div>
+                            @if($order->payment)
+
+                                <div class="mb-3"> 
+
+                                    <strong>Update Payment Status</strong>
+
+                                    <form
+                                        action="{{ route('admin.orders.payment.status', $order->id) }}"
+                                        method="POST"
+                                        class="mt-3"
+                                        id="paymentStatusForm"
+                                    >
+
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <div class="row align-items-end">
+
+                                            <div class="col-md-8">
+
+                                                <select
+                                                    name="payment_status"
+                                                    id="paymentStatus"
+                                                    class="form-control"
+                                                >
+
+                                                    <option
+                                                        value="pending"
+                                                        {{ $order->payment->status === 'pending' ? 'selected' : '' }}
+                                                    >
+                                                        Pending
+                                                    </option>
+
+                                                    <option
+                                                        value="paid"
+                                                        {{ $order->payment->status === 'paid' ? 'selected' : '' }}
+                                                    >
+                                                        Paid
+                                                    </option>
+
+                                                    <option
+                                                        value="failed"
+                                                        {{ $order->payment->status === 'failed' ? 'selected' : '' }}
+                                                    >
+                                                        Failed
+                                                    </option>
+
+                                                </select>
+
+                                            </div>
+
+                                            <div class="col-md-4 mt-3 mt-md-0">
+
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-primary"
+                                                    onclick="confirmPaymentStatus()"
+                                                >
+                                                    Update Payment
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+
+                            @endif
 
                             <div>
                                 <strong>Paid At:</strong>
@@ -409,6 +497,65 @@
                                 </span>
                             </div>
 
+                            @if($order->payment->receipt)
+
+                                <div class="mt-4">
+
+                                    <strong>Bank Transfer Receipt:</strong>
+
+                                    <div class="mt-2">
+
+                                        <a
+                                            href="{{ asset('storage/payment-receipts/' . $order->payment->receipt) }}"
+                                            target="_blank"
+                                            class="btn btn-sm btn-info"
+                                        >
+                                            View Receipt
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            @endif
+
+                            @if($order->payment->status === 'pending' && $order->payment->receipt)
+                                <form 
+                                    action="{{ route('admin.orders.payment.verify', $order->id) }}"
+                                    method="POST">
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-success"
+                                        onclick="confirmVerifyPayment(this)"
+                                    >
+                                        Verify Payment
+                                    </button>
+                                </form>
+
+
+                                <!-- <form
+                                    action="{{ route('admin.orders.payment.verify', $order->id) }}"
+                                    method="POST"
+                                    class="d-inline">
+
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-success"
+                                        onclick="return confirm('Are you sure you want to verify this payment?')"
+                                    >
+                                        Verify Payment
+                                    </button>
+
+                                </form> -->
+
+                            @endif
+                            
                         @else
 
                             <span class="text-muted">
@@ -498,8 +645,11 @@
                 </div>
 
             </div>
+             
+
 
         </div>
+        
 
 
         {{-- Notes --}}
@@ -526,55 +676,8 @@
         @endif
 
 
-        <!-- {{-- Current Order Status --}}
-        <div class="card mb-4">
-
-            <div class="card-header">
-
-                <h5 class="card-title mb-0">
-                    Order Status
-                </h5>
-
-            </div>
-
-            <div class="card-body">
-
-                @if($order->status === 'pending')
-
-                    <span class="badge bg-warning fs-6">
-                        Pending
-                    </span>
-
-                @elseif($order->status === 'processing')
-
-                    <span class="badge bg-info fs-6">
-                        Processing
-                    </span>
-
-                @elseif($order->status === 'completed')
-
-                    <span class="badge bg-success fs-6">
-                        Completed
-                    </span>
-
-                @elseif($order->status === 'cancelled')
-
-                    <span class="badge bg-danger fs-6">
-                        Cancelled
-                    </span>
-
-                @else
-
-                    <span class="badge bg-secondary fs-6">
-                        {{ ucfirst($order->status) }}
-                    </span>
-
-                @endif
-
-            </div>
-
-        </div> -->
-        {{-- Order Status --}}
+       
+        <!-- {{-- Order Status --}}
         <div class="card mb-4">
 
             <div class="card-header">
@@ -668,10 +771,192 @@
 
             </div>
 
+        </div> -->
+
+        {{-- Order Status --}}
+        <div class="card mb-4">
+
+            <div class="card-header">
+
+                <h5 class="card-title mb-0">
+                    Update Order Status
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                
+
+
+                <form
+                    action="{{ route('admin.orders.status', $order->id) }}"
+                    method="POST"
+                    id="orderStatusForm"
+                >
+
+                    @csrf
+                    @method('PATCH')
+
+                    <div class="row align-items-end">
+
+                        <div class="col-md-8">
+
+                            <label class="form-label">
+                                Order Status
+                            </label>
+
+                            <select
+                                name="status"
+                                id="orderStatus"
+                                class="form-control"
+                            >
+
+                                <option value="pending"
+                                    {{ $order->status === 'pending' ? 'selected' : '' }}>
+                                    Pending
+                                </option>
+
+                                <option value="confirmed"
+                                    {{ $order->status === 'confirmed' ? 'selected' : '' }}>
+                                    Confirmed
+                                </option>
+
+                                <option value="preparing"
+                                    {{ $order->status === 'preparing' ? 'selected' : '' }}>
+                                    Preparing
+                                </option>
+
+                                <option value="completed"
+                                    {{ $order->status === 'completed' ? 'selected' : '' }}>
+                                    Completed
+                                </option>
+
+                                <option value="cancelled"
+                                    {{ $order->status === 'cancelled' ? 'selected' : '' }}>
+                                    Cancelled
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="col-md-4 mt-3 mt-md-0">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                onclick="confirmOrderStatus()"
+                            >
+                                Update Order Status
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
         </div>
 
     </div>
 
 </div>
+<!-- sweetalert2 confirmVerifyPayment -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function confirmVerifyPayment(button) {
+
+    Swal.fire({
+        title: 'Verify Payment?',
+        text: 'Are you sure you want to verify this payment?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Verify',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#28a745',
+        cancelButtonColor: '#6c757d'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+            button.closest('form').submit();
+        }
+
+    });
+}
+</script>
+<!-- sweetalert2 confirmPaymentStatus -->
+<script>
+function confirmPaymentStatus() {
+
+    const status = document.getElementById('paymentStatus').value;
+
+    Swal.fire({
+        title: 'Update Payment Status?',
+        text: 'Change payment status to "' +
+              status.charAt(0).toUpperCase() + status.slice(1) +
+              '"?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Update',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#6c757d'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+            document.getElementById('paymentStatusForm').submit();
+        }
+
+    });
+}
+</script>
+<!-- sweetalert2 confirmOrderStatus -->
+<script>
+
+function confirmOrderStatus() {
+
+    const status = document.getElementById('orderStatus').value;
+
+    const formattedStatus =
+        status.charAt(0).toUpperCase() + status.slice(1);
+
+    Swal.fire({
+
+        title: 'Update Order Status?',
+
+        text: 'Change order status to "' +
+              formattedStatus +
+              '"?',
+
+        icon: 'question',
+
+        showCancelButton: true,
+
+        confirmButtonText: 'Yes, Update',
+
+        cancelButtonText: 'Cancel',
+
+        confirmButtonColor: '#3085d6',
+
+        cancelButtonColor: '#6c757d'
+
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            document.getElementById('orderStatusForm').submit();
+
+        }
+
+    });
+
+}
+
+</script>
 
 @endsection
