@@ -88,7 +88,7 @@
                         <label
                             class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
 
-                            <input type="radio" name="payment_method" value="cash_on_delivery" checked
+                            <input type="radio" name="payment_method" value="cash_on_delivery"  id="cashOnDelivery" checked
                                 class="w-4 h-4 accent-orange-500 flex-shrink-0">
 
                             <span class="text-xl">💵</span>

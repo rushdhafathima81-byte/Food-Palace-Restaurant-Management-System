@@ -38,12 +38,21 @@ class OrderController extends Controller
 
         // COD and bank transfer do not need an external gateway redirect.
         if (in_array($paymentMethod, ['cash_on_delivery', 'bank_transfer'], true)) {
+            // $order = $orderService->createFromSession(
+            //     app(\App\Services\OrderSummaryService::class),
+            //     $paymentMethod,
+            //     'pending',
+            //     'pending',
+            //     ['payment_gateway' => $paymentMethod]
+            // );
             $order = $orderService->createFromSession(
                 app(\App\Services\OrderSummaryService::class),
                 $paymentMethod,
                 'pending',
                 'pending',
-                ['payment_gateway' => $paymentMethod]
+                [
+                    'payment_gateway' => null,
+                ]
             );
 
             session(['last_order_id' => $order->id]);
