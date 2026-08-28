@@ -285,7 +285,7 @@
             class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
         >
             <span class="text-2xl">💰</span>
-    </form>
+    </form>-->
    <!-- Payment Gateway Popup -->
 <div
     id="paymentGatewayModal"

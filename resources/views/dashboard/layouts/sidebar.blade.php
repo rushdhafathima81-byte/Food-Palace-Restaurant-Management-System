@@ -743,7 +743,26 @@
                                 </i>
                                 <span class="item-name">All Orders</span>
                             </a>
-                        </li>
+                    </li>
+                    <li class="nav-item">
+                            <a class="nav-link" href="{{ url('/admin/orders') }}">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M6 3H14L18 7V20C18 21.1046 17.1046 22 16 22H6C4.89543 22 4 21.1046 4 20V5C4 3.89543 4.89543 3 6 3Z"
+                                            fill="currentColor"/>
+                                            <path
+                                                d="M14 3V8H18"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">Orders Items</span>
+                            </a>
+                    </li>
 
                         
                     

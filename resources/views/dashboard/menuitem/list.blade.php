@@ -192,7 +192,7 @@
                             @empty
 
                             <tr>
-                                <td colspan="9" class="text-center">
+                                <td colspan="10" class="text-center">
                                     No Menu Items Found
                                 </td>
                             </tr>
