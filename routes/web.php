@@ -19,12 +19,21 @@ use App\Http\Controllers\order\CartitemsController;
 
 // Payment Controllers
 use App\Http\Controllers\StripeController;
+use App\Http\Controllers\order\CyberSourceController;
+use App\Http\Controllers\order\BankTransferController;
+
+
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PaypalController;
 
 // Admin Controllers
 use App\Http\Controllers\Admin\PaymentGatewaySettingController;
 use App\Http\Controllers\Admin\TableController;
+use App\Http\Controllers\Admin\PaymentGatewaySettingController;
+
+
+
+use App\Http\Controllers\order\CartitemsController;
 
 // Auth Controllers
 use App\Http\Controllers\Auth\AuthController;
@@ -57,6 +66,11 @@ use App\Http\Controllers\QrDineInController;
 | HOME / FRONTEND ROUTES
 |--------------------------------------------------------------------------
 */
+use App\Http\Controllers\Admin\OrderdetailsController;
+use App\Http\Controllers\Admin\OrderitemsdetailsController;
+
+
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -174,6 +188,14 @@ Route::post('/register', [AuthController::class, 'store'])->name('register.store
 Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])->name('password.request');
 
 Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->name('password.email');
+Route::get('/stripe/cancel', [StripeController::class, 'cancel'])
+    ->name('stripe.cancel');
+    
+//cybersource
+Route::get('/cybersource/checkout', [CyberSourceController::class, 'checkout'])->name('cybersource.checkout');
+
+//Bank Transfer Receipt Upload Route
+    Route::post('/orders/{order}/bank-transfer/receipt',[BankTransferController::class, 'uploadReceipt'])->name('bank-transfer.receipt');
 
 // Reset Password
 Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
@@ -210,6 +232,25 @@ Route::post('/paypal/capture', [PaypalController::class, 'capture'])->name('payp
 | STRIPE ROUTES
 |--------------------------------------------------------------------------
 */
+// Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+//     Route::get('/payment-gateways', [PaymentGatewaySettingController::class, 'index'])->name('payment-gateways.index');
+//     Route::post('/payment-gateways/{paymentGateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])->name('payment-gateways.toggle');
+// });
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/payment-gateways', [PaymentGatewaySettingController::class, 'index'])->name('payment-gateways.index');
+
+    Route::get('/payment-gateways/{gateway}/edit', [PaymentGatewaySettingController::class, 'edit'])->name('payment-gateways.edit');
+
+    Route::put('/payment-gateways/{gateway}', [PaymentGatewaySettingController::class, 'update'])->name('payment-gateways.update');
+
+    Route::post('/payment-gateways/{gateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])->name('payment-gateways.toggle');
+});
+
+
+    //order types
+Route::get('/dinein', function () {
+    return view('order.dinein');
+})->name('dinein');
 
 Route::get('/stripe/checkout', [StripeController::class, 'checkout'])->name('stripe.checkout');
 
@@ -249,6 +290,11 @@ Route::middleware(['auth'])
         Route::get('/payment-gateways/{gateway}/edit', [PaymentGatewaySettingController::class, 'edit'])->name('payment-gateways.edit');
 
         Route::put('/payment-gateways/{gateway}', [PaymentGatewaySettingController::class, 'update'])->name('payment-gateways.update');
+Route::get('/order/success', function () {
+    $order = \App\Models\Order::find(session('last_order_id'));
+    return view('order.success', compact('order'));
+})->name('order.success');
+
 
         Route::post('/payment-gateways/{gateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])->name('payment-gateways.toggle');
     });
@@ -267,6 +313,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     | ADMIN DASHBOARD
     |--------------------------------------------------------------------------
     */
+Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
@@ -461,6 +508,22 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
 
     Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
+
+    //order routes
+    Route::get('/admin/orders', [OrderdetailsController::class, 'list'])->name('admin.orders');
+    Route::get('/admin/orders/{order}', [OrderdetailsController::class, 'show'])->name('admin.orders.show');
+    Route::patch('/admin/orders/{order}/status', [OrderdetailsController::class, 'updateStatus'])->name('admin.orders.status');
+    Route::patch('/admin/orders/{order}/payment/verify',[OrderdetailsController::class, 'verifyPayment'])->name('admin.orders.payment.verify');
+    Route::patch('/admin/orders/{order}/payment/status',[OrderdetailsController::class, 'updatePaymentStatus'])->name('admin.orders.payment.status');
+
+//order items details
+    // Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+    // Route::get('/admin/order-items/{orderItem}', [OrderitemsdetailsController::class, 'show'])->name('admin.order-items.show');
+    // Route::patch('/admin/order-items/{orderItem}/status', [OrderitemsdetailsController::class, 'updateStatus'])->name('admin.order-items.status');
+    Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+
+
+ 
 
 
     /*

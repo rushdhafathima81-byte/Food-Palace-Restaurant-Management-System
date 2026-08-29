@@ -6,18 +6,28 @@ use App\Http\Controllers\Controller;
 use App\Models\PaymentGateway;
 use App\Models\Order;
 use App\Models\QrTable;
+use App\Services\OrderService;
 use Illuminate\Http\Request;
-use App\Services\OrderSummaryService;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
-    public function store(
-        Request $request,
-        OrderSummaryService $orderSummaryService
-    ) {
+    public function store(Request $request, OrderService $orderService)
+    {
         $request->validate([
-            'payment_method' => 'required|in:cash_on_delivery,card,online,paypal,payhere',
+            'payment_method' => 'required|in:cash_on_delivery,bank_transfer,card,stripe,paypal,payhere,cybersource',
             'type' => 'required|in:dine_in,take_away,home_delivery,table_reservation',
+            'customer_name' => 'nullable|string|max:255',
+            'phone_number' => 'nullable|string|max:20',
+            'email' => 'nullable|email|max:255',
+            'number_of_guests' => 'nullable|integer|min:1|max:10',
+            'table_number' => 'nullable|string|max:255',
+            'pickup_time' => 'nullable|date_format:H:i',
+            'delivery_address' => 'nullable|string',
+            'delivery_instructions' => 'nullable|string',
+            'reservation_date' => 'nullable|date',
+            'reservation_time' => 'nullable|date_format:H:i',
+            'special_request' => 'nullable|string',
         ]);
 
         $paymentMethod = $request->payment_method;
@@ -93,93 +103,44 @@ class OrderController extends Controller
         */
 
         if ($paymentMethod === 'card') {
+            return back()->with('error', 'Please select a payment gateway.');
+        }
 
-            $cart = session()->get('cart', []);
+        $orderService->storeCheckoutData($request, $type);
 
-            if (empty($cart)) {
-                return back()->with(
-                    'error',
-                    'Your cart is empty.'
-                );
-            }
-
-            $summary = $orderSummaryService->calculate(
-                $cart,
-                $type
+        // COD and bank transfer do not need an external gateway redirect.
+        if (in_array($paymentMethod, ['cash_on_delivery', 'bank_transfer'], true)) {
+            // $order = $orderService->createFromSession(
+            //     app(\App\Services\OrderSummaryService::class),
+            //     $paymentMethod,
+            //     'pending',
+            //     'pending',
+            //     ['payment_gateway' => $paymentMethod]
+            // );
+            $order = $orderService->createFromSession(
+                app(\App\Services\OrderSummaryService::class),
+                $paymentMethod,
+                'pending',
+                'pending',
+                [
+                    'payment_gateway' => null,
+                ]
             );
 
-            return redirect()->route('stripe.checkout', [
-                'total' => $summary['total'],
-                'type' => $type,
-            ]);
+            session(['last_order_id' => $order->id]);
+
+            $orderService->clearCheckoutSession();
+            session(['last_order_id' => $order->id]);
+
+            return redirect()->route('order.success');
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Online Payment
-        |--------------------------------------------------------------------------
-        */
-
-        if ($paymentMethod === 'online') {
-
-            return back()->with(
-                'error',
-                'Online payment is not available yet.'
-            );
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | PayPal Payment
-        |--------------------------------------------------------------------------
-        */
-        // paypal Payment 
-
-        if ($paymentMethod === 'paypal') {
-
-            $cart = session()->get('cart', []);
-
-            if (empty($cart)) {
-                return back()->with(
-                    'error',
-                    'Your cart is empty.'
-                );
-            }
-
-            return redirect()->route('paypal.checkout', [
-                'type' => $type,
-            ]);
-        }
- 
-        // Payhear Payment 
-    if ($paymentMethod === 'payhere') {
-
-    $cart = session()->get('cart', []);
-
-    if (empty($cart)) {
-        return back()->with(
-            'error',
-            'Your cart is empty.'
-        );
-    }
-
-    return redirect()->route('payhere.checkout', [
-        'type' => $type,
-    ]);
-}
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Invalid Payment Method
-        |--------------------------------------------------------------------------
-        */
-
-        return back()->with(
-            'error',
-            'Invalid payment method.'
-        );
+        return match ($paymentMethod) {
+            'stripe' => redirect()->route('stripe.checkout'),
+            'paypal' => redirect()->route('paypal.checkout'),
+            'payhere' => redirect()->route('payhere.checkout'),
+            'cybersource' => redirect()->route('cybersource.checkout'),
+            default => back()->with('error', 'Invalid payment method.'),
+        };
     }
 }
