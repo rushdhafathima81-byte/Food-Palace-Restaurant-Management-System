@@ -528,6 +528,45 @@
 
     bankTransfer?.addEventListener('change', toggleBankTransferDetails);
 
+    /*
+    |--------------------------------------------------------------------------
+    | PayHere
+    |--------------------------------------------------------------------------
+    */
+
+    // const payhereBtn = document.getElementById('payhereGateway');
+    // if (payhereBtn) {
+    //     payhereBtn.addEventListener('click', function () {
+
+    //         const total = {{ $total }};
+    //         const type = "{{ $type }}";
+
+    //         window.location.href =
+    //             "http://localhost:8000/payment/checkout" +
+    //             "?total=" + total +
+    //             "&type=" + encodeURIComponent(type);
+
+    //     });
+    // }
+
+
+    const payhereBtn = document.getElementById('payhereGateway');
+
+        if (payhereBtn) {
+            payhereBtn.addEventListener('click', function () {
+
+                const total = {{ $total }};
+                const type = "{{ $type }}";
+
+                const checkoutUrl = "{{ url('/payment/checkout') }}";
+
+                window.location.href =
+                    checkoutUrl +
+                    "?total=" + total +
+                    "&type=" + encodeURIComponent(type);
+
+            });
+        }
     document.querySelectorAll('input[name="payment_method"]').forEach(input => {
 
         input.addEventListener('change', function () {

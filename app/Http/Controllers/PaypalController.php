@@ -1,5 +1,3 @@
-
-Paypalccontroller
 <?php
 
 namespace App\Http\Controllers;
@@ -11,8 +9,11 @@ use Srmklive\PayPal\Services\PayPal as PayPalClient;
 
 class PaypalController extends Controller
 {
-    public function checkout(Request $request, OrderService $orderService, OrderSummaryService $summaryService)
-    {
+    public function checkout(
+        Request $request,
+        OrderService $orderService,
+        OrderSummaryService $summaryService
+    ) {
         $pending = $orderService->pendingData();
         $type = $pending['order_type'] ?? $request->type;
         $cart = session()->get('cart', []);
@@ -72,8 +73,11 @@ class PaypalController extends Controller
      * PayPal redirects the customer here
      * after the customer approves the payment.
      */
-    public function success(Request $request)
-    {
+    public function success(
+        Request $request,
+        OrderService $orderService,
+        OrderSummaryService $summaryService
+    ) {
         /*
         |--------------------------------------------------------------------------
         | PayPal Order ID
@@ -84,16 +88,13 @@ class PaypalController extends Controller
         |
         */
 
-    public function success(
-        Request $request,
-        OrderService $orderService,
-        OrderSummaryService $summaryService
-    ) {
         $paypalOrderId = $request->query('token');
         $sessionPaypalOrderId = session()->get('paypal_order_id');
 
         if (!$paypalOrderId || $paypalOrderId !== $sessionPaypalOrderId) {
-            return redirect()->route('checkout')->with('error', 'PayPal order ID is missing.');
+            return redirect()
+                ->route('checkout')
+                ->with('error', 'PayPal order ID is missing.');
         }
 
         $provider = new PayPalClient();
@@ -103,7 +104,9 @@ class PaypalController extends Controller
         $response = $provider->capturePaymentOrder($paypalOrderId);
 
         if (($response['status'] ?? null) !== 'COMPLETED') {
-            return redirect()->route('checkout')->with('error', 'PayPal payment was not completed.');
+            return redirect()
+                ->route('checkout')
+                ->with('error', 'PayPal payment was not completed.');
         }
 
         $order = $orderService->createFromSession(
@@ -117,6 +120,15 @@ class PaypalController extends Controller
                 'currency' => 'USD',
             ]
         );
+
+        session(['last_order_id' => $order->id]);
+
+        $orderService->clearCheckoutSession();
+
+        return view('paypal.success', [
+            'order' => $order,
+        ]);
+    }
 
     /**
      * PayPal Cancel
@@ -140,9 +152,7 @@ class PaypalController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        return view(
-            'paypal.cancel'
-        );
+        return view('paypal.cancel');
     }
 
     /**
@@ -151,19 +161,6 @@ class PaypalController extends Controller
      * This is not required for the redirect flow because
      * success() performs the capture.
      */
-        session(['last_order_id' => $order->id]);
-        $orderService->clearCheckoutSession();
-        session(['last_order_id' => $order->id]);
-
-        return view('paypal.success', ['order' => $order]);
-    }
-
-    public function cancel(OrderService $orderService)
-    {
-        session()->forget(['paypal_order_id', 'paypal_order_type']);
-        return view('paypal.cancel');
-    }
-
     public function capture(Request $request)
     {
         return response()->json([
@@ -172,28 +169,3 @@ class PaypalController extends Controller
         ], 400);
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

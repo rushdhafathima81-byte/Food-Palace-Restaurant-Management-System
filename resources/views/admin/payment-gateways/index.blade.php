@@ -9,47 +9,6 @@
     </h2>
 
 
-    {{-- Table Numbers --}}
-    <div class="bg-white border border-gray-200 rounded-lg p-5 mb-6">
-
-        <h3 class="text-lg font-bold mb-4">
-            Restaurant Tables
-        </h3>
-
-        <div class="flex flex-wrap gap-3">
-
-            @forelse($tables as $table)
-
-                <div class="px-4 py-2 rounded-lg bg-blue-100 text-blue-700 font-semibold">
-                    Table {{ $table->table_number }}
-                </div>
-
-            @empty
-
-                <p class="text-gray-500">
-                    No tables available.
-                </p>
-
-            @endforelse
-
-        </div>
-
-    </div>
-
-
-    @if(session('success'))
-        <div class="bg-green-100 text-green-700 px-4 py-2 rounded-md mb-4">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="bg-red-100 text-red-700 px-4 py-2 rounded-md mb-4">
-            {{ session('error') }}
-        </div>
-    @endif
-
-
     {{-- Payment Gateways --}}
     <div class="space-y-4">
 

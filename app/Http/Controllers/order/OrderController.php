@@ -3,17 +3,19 @@
 namespace App\Http\Controllers\order;
 
 use App\Http\Controllers\Controller;
-use App\Models\PaymentGateway;
 use App\Models\Order;
 use App\Models\QrTable;
 use App\Services\OrderService;
+use App\Services\OrderSummaryService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
-    public function store(Request $request, OrderService $orderService)
-    {
+    public function store(
+        Request $request,
+        OrderService $orderService,
+        OrderSummaryService $orderSummaryService
+    ) {
         $request->validate([
             'payment_method' => 'required|in:cash_on_delivery,bank_transfer,card,stripe,paypal,payhere,cybersource',
             'type' => 'required|in:dine_in,take_away,home_delivery,table_reservation',
@@ -35,11 +37,35 @@ class OrderController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | Cash on Delivery
+        | Card Payment
         |--------------------------------------------------------------------------
         */
 
-        if ($paymentMethod === 'cash_on_delivery') {
+        if ($paymentMethod === 'card') {
+            return back()->with(
+                'error',
+                'Please select a payment gateway.'
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Store Checkout Data
+        |--------------------------------------------------------------------------
+        */
+
+        $orderService->storeCheckoutData($request, $type);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Cash on Delivery / Bank Transfer
+        |--------------------------------------------------------------------------
+        */
+
+        if (in_array($paymentMethod, [
+            'cash_on_delivery',
+            'bank_transfer'
+        ], true)) {
 
             $cart = session()->get('cart', []);
 
@@ -50,75 +76,19 @@ class OrderController extends Controller
                 );
             }
 
-            $summary = $orderSummaryService->calculate($cart, $type);
+            $summary = $orderSummaryService->calculate(
+                $cart,
+                $type
+            );
 
-            $tableNumber = session('active_dining_session');
+            /*
+            |--------------------------------------------------------------------------
+            | Create Order
+            |--------------------------------------------------------------------------
+            */
 
-            $order = Order::create([
-                'user_id' => auth()->id(), // guest ah irundha null
-                'order_type' => $type,
-                'payment_method' => $paymentMethod,
-                'payment_status' => 'pending',
-                'status' => 'pending',
-                'subtotal' => $summary['subtotal'],
-                'total' => $summary['total'],
-                'notes' => $tableNumber
-                    ? 'QR Table Session: ' . $tableNumber
-                    : null,
-            ]);
-
-            foreach ($cart as $item) {
-                $order->items()->create([
-                    'menu_item_id' => $item['menu_item_id'],
-                    'name' => $item['name'],
-                    'price' => $item['price'],
-                    'quantity' => $item['qty'],
-                    'total' => $item['price'] * $item['qty'],
-                ]);
-            }
-
-            // Dine-in QR order na, table-a thirumba "available" ku maathunga
-            if ($type === 'dine_in' && $tableNumber) {
-                QrTable::where('table_number', $tableNumber)
-                    ->update(['status' => 'available']);
-
-                session()->forget(['active_dining_session', 'order_type']);
-            }
-
-            session()->forget('cart');
-
-            return redirect()
-                ->route('order.success')
-                ->with(
-                    'success',
-                    'Order placed successfully.'
-                );
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Card Payment - Stripe
-        |--------------------------------------------------------------------------
-        */
-
-        if ($paymentMethod === 'card') {
-            return back()->with('error', 'Please select a payment gateway.');
-        }
-
-        $orderService->storeCheckoutData($request, $type);
-
-        // COD and bank transfer do not need an external gateway redirect.
-        if (in_array($paymentMethod, ['cash_on_delivery', 'bank_transfer'], true)) {
-            // $order = $orderService->createFromSession(
-            //     app(\App\Services\OrderSummaryService::class),
-            //     $paymentMethod,
-            //     'pending',
-            //     'pending',
-            //     ['payment_gateway' => $paymentMethod]
-            // );
             $order = $orderService->createFromSession(
-                app(\App\Services\OrderSummaryService::class),
+                $orderSummaryService,
                 $paymentMethod,
                 'pending',
                 'pending',
@@ -127,20 +97,83 @@ class OrderController extends Controller
                 ]
             );
 
-            session(['last_order_id' => $order->id]);
+            /*
+            |--------------------------------------------------------------------------
+            | QR Dine-in Table
+            |--------------------------------------------------------------------------
+            */
+
+            $tableNumber = session('active_dining_session');
+
+            if ($type === 'dine_in' && $tableNumber) {
+
+                QrTable::where(
+                    'table_number',
+                    $tableNumber
+                )->update([
+                    'status' => 'available'
+                ]);
+
+                session()->forget([
+                    'active_dining_session',
+                    'order_type'
+                ]);
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Save Last Order
+            |--------------------------------------------------------------------------
+            */
+
+            session([
+                'last_order_id' => $order->id
+            ]);
+
+            /*
+            |--------------------------------------------------------------------------
+            | Clear Checkout Session
+            |--------------------------------------------------------------------------
+            */
 
             $orderService->clearCheckoutSession();
-            session(['last_order_id' => $order->id]);
+
+            /*
+            |--------------------------------------------------------------------------
+            | Clear Cart
+            |--------------------------------------------------------------------------
+            */
+
+            session()->forget('cart');
 
             return redirect()->route('order.success');
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | External Payment Gateways
+        |--------------------------------------------------------------------------
+        */
+
         return match ($paymentMethod) {
-            'stripe' => redirect()->route('stripe.checkout'),
-            'paypal' => redirect()->route('paypal.checkout'),
-            'payhere' => redirect()->route('payhere.checkout'),
-            'cybersource' => redirect()->route('cybersource.checkout'),
-            default => back()->with('error', 'Invalid payment method.'),
+
+            'stripe' =>
+                redirect()->route('stripe.checkout'),
+
+            'paypal' =>
+                redirect()->route('paypal.checkout'),
+
+            'payhere' =>
+                redirect()->route('payhere.checkout'),
+
+            'cybersource' =>
+                redirect()->route('cybersource.checkout'),
+
+            default =>
+                back()->with(
+                    'error',
+                    'Invalid payment method.'
+                ),
         };
     }
 }
