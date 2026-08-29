@@ -69,12 +69,25 @@ class PaypalController extends Controller
 
     /**
      * PayPal Success
+     *
+     * PayPal redirects the customer here
+     * after the customer approves the payment.
      */
     public function success(
         Request $request,
         OrderService $orderService,
         OrderSummaryService $summaryService
     ) {
+        /*
+        |--------------------------------------------------------------------------
+        | PayPal Order ID
+        |--------------------------------------------------------------------------
+        |
+        | PayPal sends the order ID as "token"
+        | when returning from the approval page.
+        |
+        */
+
         $paypalOrderId = $request->query('token');
         $sessionPaypalOrderId = session()->get('paypal_order_id');
 
@@ -122,16 +135,31 @@ class PaypalController extends Controller
      */
     public function cancel()
     {
+        /*
+        |--------------------------------------------------------------------------
+        | Remove PayPal Session Data
+        |--------------------------------------------------------------------------
+        */
+
         session()->forget([
             'paypal_order_id',
             'paypal_order_type',
         ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Show Cancel Page
+        |--------------------------------------------------------------------------
+        */
 
         return view('paypal.cancel');
     }
 
     /**
      * Optional Manual Capture Endpoint
+     *
+     * This is not required for the redirect flow because
+     * success() performs the capture.
      */
     public function capture(Request $request)
     {
