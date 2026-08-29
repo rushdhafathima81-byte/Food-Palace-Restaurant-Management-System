@@ -1,3 +1,5 @@
+
+Paypalccontroller
 <?php
 
 namespace App\Http\Controllers;
@@ -231,7 +233,6 @@ class PaypalController extends Controller
             $approvalUrl
         );
     }
-
 
     /**
      * PayPal Success
@@ -527,7 +528,6 @@ class PaypalController extends Controller
         );
     }
 
-
     /**
      * PayPal Cancel
      */
@@ -555,7 +555,6 @@ class PaypalController extends Controller
         );
     }
 
-
     /**
      * Optional Manual Capture Endpoint
      *
@@ -571,3 +570,28 @@ class PaypalController extends Controller
         ], 400);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

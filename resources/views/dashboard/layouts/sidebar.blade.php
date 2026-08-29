@@ -587,16 +587,8 @@
                     </li>
 
 
-                    <li class="nav-item">
-    <a class="nav-link" href="{{ route('admin.payment-gateways.index') }}">
-        <i class="icon">
-        <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 6C2 4.34315 3.34315 3 5 3H19C20.6569 3 22 4.34315 22 6V7H2V6ZM2 9V18C2 19.6569 3.34315 21 5 21H19C20.6569 21 22 19.6569 22 18V9H2ZM6 15C6 14.4477 6.44772 14 7 14H10C10.5523 14 11 14.4477 11 15C11 15.5523 10.5523 16 10 16H7C6.44772 16 6 15.5523 6 15Z" fill="currentColor"></path>
-        </svg>
-        </i>
-        <span class="item-name">Payment Gateways</span>
-    </a>
-</li>
+
+
 
                     <li class="nav-item">
                         <a class="nav-link "  href="{{ url('/contact/list') }}">
@@ -921,6 +913,56 @@
                             </li>
                         </ul>
                     </li> -->
+
+
+                     <li><hr class="hr-horizontal"></li>
+                    <li class="nav-item static-item">
+                        <a class="nav-link static-item disabled" href="#" tabindex="-1">
+                            <span class="default-icon">Order Settings</span>
+                            <span class="mini-icon">-</span>
+                        </a>
+                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('admin.tables.index') }}">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M3 7C3 5.89543 3.89543 5 5 5H10C11.1046 5 12 5.89543 12 7V10C12 11.1046 11.1046 12 10 12H5C3.89543 12 3 11.1046 3 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M12 14C12 12.8954 11.1046 12 10 12H5C3.89543 12 3 12.8954 3 14V17C3 18.1046 3.89543 19 5 19H10C11.1046 19 12 18.1046 12 17V14Z"
+                                            fill="currentColor"/>
+                                        <path opacity="0.4"
+                                            d="M14 7C14 5.89543 14.8954 5 16 5H19C20.1046 5 21 5.89543 21 7V10C21 11.1046 20.1046 12 19 12H16C14.8954 12 14 11.1046 14 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M14 14C14 12.8954 14.8954 12 16 12H19C20.1046 12 21 12.8954 21 14V17C21 18.1046 20.1046 19 19 19H16C14.8954 19 14 18.1046 14 17V14Z"
+                                            fill="currentColor"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">Table QR</span>
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('admin.payment-gateways.index') }}">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M5 8C5 5.79086 6.79086 4 9 4H15C17.2091 4 19 5.79086 19 8V9H5V8Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M5 11H19V16C19 18.2091 17.2091 20 15 20H9C6.79086 20 5 18.2091 5 16V11Z"
+                                            fill="currentColor"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">Payement Settings</span>
+                            </a>
+                        </li>
+                        
+                        
                 </ul>
 
                 

@@ -172,7 +172,11 @@ class="bg-orange-700 text-white px-5 py-3 rounded-r-lg">
 
 </div>
 
-@auth
+@php
+    $isDineIn = session('active_dining_session') && session('order_type') === 'dine_in';
+@endphp
+
+@if(auth()->check() || $isDineIn)
 
 <form action="{{ route('cart.add',$product->id) }}" method="POST">
 @csrf
@@ -184,9 +188,7 @@ Add To Cart
 
 </form>
 
-@endauth
-
-@guest
+@else
 
 <button
 @click="loginModal=true;activeForm='login'"
@@ -194,7 +196,7 @@ class="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 r
 Add To Cart
 </button>
 
-@endguest
+@endif
 
 </div>
 

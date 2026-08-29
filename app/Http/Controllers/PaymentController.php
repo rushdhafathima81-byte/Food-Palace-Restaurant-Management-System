@@ -12,7 +12,6 @@ class PaymentController extends Controller
 
 
 
-
 public function checkout(Request $request)
 {
     $setting = PayhereSetting::firstOrCreate([]);
@@ -64,7 +63,6 @@ public function checkout(Request $request)
     ]);
 }
 
-
     public function notify(Request $request)
     {
         $merchantId = $request->input('merchant_id');
@@ -115,5 +113,11 @@ public function checkout(Request $request)
         ]);
     }
 }
+
+
+
+
+
+
 
 

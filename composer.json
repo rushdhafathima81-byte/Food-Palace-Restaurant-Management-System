@@ -14,8 +14,9 @@
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.3",
         "laravel/tinker": "^2.10.1",
-        "stripe/stripe-php": "^21.2",
+        "simplesoftwareio/simple-qrcode": "^4.2",
         "srmklive/paypal": "~3.0",
+        "stripe/stripe-php": "^21.2",
         "tymon/jwt-auth": "^2.3"
     },
     "require-dev": {
