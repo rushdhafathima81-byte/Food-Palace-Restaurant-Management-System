@@ -1,3 +1,5 @@
+
+Paypalccontroller
 <?php
 
 namespace App\Http\Controllers;
@@ -64,6 +66,24 @@ class PaypalController extends Controller
         return back()->with('error', 'PayPal approval URL was not found.');
     }
 
+    /**
+     * PayPal Success
+     *
+     * PayPal redirects the customer here
+     * after the customer approves the payment.
+     */
+    public function success(Request $request)
+    {
+        /*
+        |--------------------------------------------------------------------------
+        | PayPal Order ID
+        |--------------------------------------------------------------------------
+        |
+        | PayPal sends the order ID as "token"
+        | when returning from the approval page.
+        |
+        */
+
     public function success(
         Request $request,
         OrderService $orderService,
@@ -98,6 +118,39 @@ class PaypalController extends Controller
             ]
         );
 
+    /**
+     * PayPal Cancel
+     */
+    public function cancel()
+    {
+        /*
+        |--------------------------------------------------------------------------
+        | Remove PayPal Session Data
+        |--------------------------------------------------------------------------
+        */
+
+        session()->forget([
+            'paypal_order_id',
+            'paypal_order_type',
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Show Cancel Page
+        |--------------------------------------------------------------------------
+        */
+
+        return view(
+            'paypal.cancel'
+        );
+    }
+
+    /**
+     * Optional Manual Capture Endpoint
+     *
+     * This is not required for the redirect flow because
+     * success() performs the capture.
+     */
         session(['last_order_id' => $order->id]);
         $orderService->clearCheckoutSession();
         session(['last_order_id' => $order->id]);
@@ -119,3 +172,28 @@ class PaypalController extends Controller
         ], 400);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

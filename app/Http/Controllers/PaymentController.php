@@ -27,6 +27,13 @@ class PaymentController extends Controller
             return back()->with('error', 'Order information is missing.');
         }
 
+public function checkout(Request $request)
+{
+    $setting = PayhereSetting::firstOrCreate([]);
+
+    if (! $setting->is_enabled) {
+        abort(403, 'PayHere payment is currently unavailable.');
+    }
         $summary = $summaryService->calculate($cart, $type);
         $amount = number_format($summary['total'], 2, '.', '');
         $currency = 'LKR';
@@ -148,3 +155,11 @@ class PaymentController extends Controller
         ]);
     }
 }
+
+
+
+
+
+
+
+

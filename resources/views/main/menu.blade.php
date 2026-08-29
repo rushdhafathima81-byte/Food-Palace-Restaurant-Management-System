@@ -77,6 +77,9 @@
         }
     }"
 >
+
+
+
     <section class="py-5 bg-white">
         <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
             <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900">

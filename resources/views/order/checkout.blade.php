@@ -385,6 +385,33 @@
     </div>
 </div>
 
+@if(session('qr_session_id'))
+
+    <div class="mt-4">
+
+        <form
+            action="{{ route('qr.order.place') }}"
+            method="POST"
+        >
+            @csrf
+
+            <button type="submit">
+                Place Order
+            </button>
+        </form>
+
+
+        <a
+            href="{{ route('qr.finish') }}"
+            class="btn btn-primary"
+        >
+            Finish & Pay
+        </a>
+
+    </div>
+
+@endif
+
 
 <script>
 
@@ -452,6 +479,39 @@
         'input[name="payment_method"][value="bank_transfer"]'
     );
 
+    // const payhereBtn = document.getElementById('payhereGateway');
+    // if (payhereBtn) {
+    //     payhereBtn.addEventListener('click', function () {
+
+    //         const total = {{ $total }};
+    //         const type = "{{ $type }}";
+
+    //         window.location.href =
+    //             "http://localhost:8000/payment/checkout" +
+    //             "?total=" + total +
+    //             "&type=" + encodeURIComponent(type);
+
+    //     });
+    // }
+
+
+    const payhereBtn = document.getElementById('payhereGateway');
+
+        if (payhereBtn) {
+            payhereBtn.addEventListener('click', function () {
+
+                const total = {{ $total }};
+                const type = "{{ $type }}";
+
+                const checkoutUrl = "{{ url('/payment/checkout') }}";
+
+                window.location.href =
+                    checkoutUrl +
+                    "?total=" + total +
+                    "&type=" + encodeURIComponent(type);
+
+            });
+        }
     const bankTransferDetails = document.getElementById(
         'bankTransferDetails'
     );

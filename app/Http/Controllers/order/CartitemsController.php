@@ -58,6 +58,14 @@ class CartitemsController extends Controller
         
         public function add(Request $request, $id)
     {
+        // QR table vazhiya vandha customer aa nu check pandrom
+        $isDineIn = session('active_dining_session') && session('order_type') === 'dine_in';
+
+        // QR customer illana, login pannirukkanum
+        if (!$isDineIn && !auth()->check()) {
+            return redirect()->route('login')->with('error', 'Please login first.');
+        }
+
         $cart = session()->get('cart', []);
 
         $qty = (int) $request->input('qty', 1);

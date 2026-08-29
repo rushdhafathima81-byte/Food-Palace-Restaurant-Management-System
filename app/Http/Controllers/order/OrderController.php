@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\order;
 
 use App\Http\Controllers\Controller;
+use App\Models\PaymentGateway;
+use App\Models\Order;
+use App\Models\QrTable;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +32,75 @@ class OrderController extends Controller
 
         $paymentMethod = $request->payment_method;
         $type = $request->type;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Cash on Delivery
+        |--------------------------------------------------------------------------
+        */
+
+        if ($paymentMethod === 'cash_on_delivery') {
+
+            $cart = session()->get('cart', []);
+
+            if (empty($cart)) {
+                return back()->with(
+                    'error',
+                    'Your cart is empty.'
+                );
+            }
+
+            $summary = $orderSummaryService->calculate($cart, $type);
+
+            $tableNumber = session('active_dining_session');
+
+            $order = Order::create([
+                'user_id' => auth()->id(), // guest ah irundha null
+                'order_type' => $type,
+                'payment_method' => $paymentMethod,
+                'payment_status' => 'pending',
+                'status' => 'pending',
+                'subtotal' => $summary['subtotal'],
+                'total' => $summary['total'],
+                'notes' => $tableNumber
+                    ? 'QR Table Session: ' . $tableNumber
+                    : null,
+            ]);
+
+            foreach ($cart as $item) {
+                $order->items()->create([
+                    'menu_item_id' => $item['menu_item_id'],
+                    'name' => $item['name'],
+                    'price' => $item['price'],
+                    'quantity' => $item['qty'],
+                    'total' => $item['price'] * $item['qty'],
+                ]);
+            }
+
+            // Dine-in QR order na, table-a thirumba "available" ku maathunga
+            if ($type === 'dine_in' && $tableNumber) {
+                QrTable::where('table_number', $tableNumber)
+                    ->update(['status' => 'available']);
+
+                session()->forget(['active_dining_session', 'order_type']);
+            }
+
+            session()->forget('cart');
+
+            return redirect()
+                ->route('order.success')
+                ->with(
+                    'success',
+                    'Order placed successfully.'
+                );
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Card Payment - Stripe
+        |--------------------------------------------------------------------------
+        */
 
         if ($paymentMethod === 'card') {
             return back()->with('error', 'Please select a payment gateway.');
