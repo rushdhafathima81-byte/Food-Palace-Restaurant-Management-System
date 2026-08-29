@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\OrderItem;
 
-class OrderItemController extends Controller
+class OrderItemsdetailsController extends Controller
 {
     public function list()
     {

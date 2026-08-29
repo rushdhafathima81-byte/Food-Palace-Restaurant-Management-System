@@ -301,7 +301,7 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 // });
 
 //login
-// Route::get('/login', function () {return redirect()->route('home');})->name('login');
+Route::get('/login', function () {return redirect()->route('home');})->name('login');
 
 
 Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
