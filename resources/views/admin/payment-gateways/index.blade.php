@@ -9,8 +9,6 @@
     </h2>
 
 
-
-
     {{-- Payment Gateways --}}
     <div class="space-y-4">
 
