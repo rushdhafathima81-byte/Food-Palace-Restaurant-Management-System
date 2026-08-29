@@ -234,29 +234,51 @@
 
     <!-- SweetAlert-->
      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-      @if(session('success'))
+    @if(session('success'))
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: @json(session('success')),
+                timer: 2000,
+                showConfirmButton: false
+            });
+        </script>
+    @endif
 
-      <script>
+    @if(session('error'))
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error!',
+                text: @json(session('error')),
+                confirmButtonText: 'OK'
+            });
+        </script>
+    @endif
 
-      Swal.fire({
+      <!-- @if(session('success'))
 
-          icon: 'success',
+        <script>
 
-          title: 'Success',
+          Swal.fire({
 
-          text: "{{ session('success') }}",
+              icon: 'success',
 
-          timer: 2000,
+              title: 'Success',
 
-          showConfirmButton: false
+              text: "{{ session('success') }}",
 
-      });
+              timer: 2000,
 
-      </script>
+              showConfirmButton: false
 
-      @endif
+          });
+
+        </script>
+
+      @endif -->
 
       <script>
 

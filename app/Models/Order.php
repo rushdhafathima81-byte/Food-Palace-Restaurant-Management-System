@@ -10,6 +10,10 @@ class Order extends Model
 {
     protected $fillable = [
         'user_id',
+        'customer_name',
+        'phone_number',
+        'address',
+        'city',
         'order_type',
         'payment_method',
         'payment_status',
@@ -21,6 +25,13 @@ class Order extends Model
         'tax',
         'total',
         'notes',
+        'number_of_guests',
+        'table_number',
+        'pickup_time',
+        'delivery_address',
+        'delivery_instructions',
+        'reservation_date',
+        'reservation_time',
     ];
 
     public function user(): BelongsTo

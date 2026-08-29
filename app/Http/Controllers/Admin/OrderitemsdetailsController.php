@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\OrderItem;
+
+class OrderItemController extends Controller
+{
+    public function list()
+    {
+        $orderItems = OrderItem::with(['order', 'menuItem'])
+            ->latest()
+            ->paginate(10);
+
+        return view('dashboard.orderitem.list', compact('orderItems'));
+    }
+}

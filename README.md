@@ -93,3 +93,25 @@ Alpine.js is integrated into this Laravel application to handle frontend interac
     </div>
 
 </div>
+
+### FOOD PALACE - ORDER FLOW UPDATE
+
+This patch makes checkout details common for COD, Bank Transfer, Stripe, PayPal, PayHere and CyberSource.
+
+Files are arranged using the same Laravel paths, except routes/web.php is provided as routes_web.php to avoid overwriting by accident.
+
+IMPORTANT:
+1. Copy app/Services/OrderService.php into app/Services/
+2. Copy the updated model/controller/view files into their matching paths.
+3. Replace routes/web.php with routes_web.php after reviewing it.
+4. No new migration is required because the current orders table already has the required order-detail columns.
+5. Do not copy or commit your real .env file.
+
+Checkout flow after this patch:
+Checkout form -> POST /order/store -> save all checkout details in session -> gateway
+-> gateway success -> OrderService creates orders + order_items + payments.
+
+COD and Bank Transfer create a pending order immediately.
+PayHere/CyberSource create a pending order before redirect; their gateway callback should update payment status.
+Stripe/PayPal create the order after successful payment.
+

@@ -88,7 +88,7 @@
                         <label
                             class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
 
-                            <input type="radio" name="payment_method" value="cash_on_delivery" checked
+                            <input type="radio" name="payment_method" value="cash_on_delivery"  id="cashOnDelivery" checked
                                 class="w-4 h-4 accent-orange-500 flex-shrink-0">
 
                             <span class="text-xl">💵</span>
@@ -98,7 +98,23 @@
                             </span>
 
                         </label>
+                        
 
+
+                        {{-- Bank Transfer --}}
+                        <label
+                            class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
+
+                            <input type="radio" name="payment_method" value="bank_transfer" id="bankTransfer"
+                                class="w-4 h-4 accent-orange-500 flex-shrink-0">
+
+                            <span class="text-xl">🏦</span>
+
+                            <span class="font-semibold text-sm">
+                                Bank Transfer
+                            </span>
+
+                        </label>
 
                         {{-- Card Payment --}}
                         <label
@@ -110,13 +126,13 @@
                             <span class="text-xl">💳</span>
 
                             <span class="font-semibold text-sm">
-                                Card Payment
+                                Online Payment
                             </span>
 
                         </label>
 
 
-                        {{-- Online Payment --}}
+                        <!-- {{-- Online Payment --}}
                         <label
                             class="flex items-center gap-2 border border-gray-200 rounded-md px-4 py-4 cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition">
 
@@ -129,22 +145,55 @@
                                 Online Payment
                             </span>
 
-                        </label>
+                        </label> -->
 
                     </div>
 
 
-                    <!-- {{-- Place Order --}}
-                <div class="flex justify-center mt-6">
+                    {{-- Place Order --}}
+                    <div class="flex justify-center mt-6">
 
-                    <button
-                        type="submit"
-                        class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-12 py-3 rounded-md transition"
-                    >
-                        Place Order
-                    </button>
+                        <button
+                            type="submit"
+                            class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-12 py-3 rounded-md transition"
+                        >
+                            Place Order
+                        </button>
 
-                </div> -->
+                    </div>
+
+                </div>
+
+                {{-- Bank Transfer Details --}}
+                <div id="bankTransferDetails"
+                    class="hidden mt-5 p-5 border border-orange-200 rounded-lg bg-orange-50">
+
+                    <h4 class="font-bold text-lg mb-4">
+                        Bank Transfer Details
+                    </h4>
+
+                    <div class="space-y-2 text-sm">
+                        <p>
+                            <strong>Bank Name:</strong> ABC Bank
+                        </p>
+
+                        <p>
+                            <strong>Account Name:</strong> Food Palace
+                        </p>
+
+                        <p>
+                            <strong>Account Number:</strong> 1234567890
+                        </p>
+
+                        <p>
+                            <strong>Branch:</strong> Colombo
+                        </p>
+                    </div>
+
+                    <p class="mt-4 text-sm text-gray-600">
+                        Please complete the bank transfer using the above details.
+                        Keep your payment receipt for verification.
+                    </p>
 
                 </div>
 
@@ -236,9 +285,8 @@
             class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
         >
             <span class="text-2xl">💰</span>
-    </form>
+    </form>-->
    <!-- Payment Gateway Popup -->
-<!-- Payment Gateway Popup -->
 <div
     id="paymentGatewayModal"
     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
@@ -308,17 +356,22 @@
         </button>
         @endif
 
+        
+        
         {{-- CyberSource --}}
         @if(isset($gateways['cybersource']))
         <button
             type="button"
             id="cybersourceGateway"
-            class="w-full border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
+            class="w-full border border-gray-200 rounded-lg p-4 mb-3 flex items-center gap-4 hover:border-orange-500 hover:bg-orange-50 transition"
         >
-            <span class="text-2xl">🔒</span>
+            <span class="text-2xl">💳</span>
+
             <div class="text-left">
                 <p class="font-bold">CyberSource</p>
-                <p class="text-sm text-gray-500">Pay using CyberSource</p>
+                <p class="text-sm text-gray-500">
+                    Pay using CyberSource
+                </p>
             </div>
         </button>
         @endif
@@ -362,61 +415,85 @@
 
 <script>
 
+    const checkoutForm = document.querySelector('form[action="{{ route('order.store') }}"]');
     const cardPayment = document.getElementById('cardPayment');
     const paymentGatewayModal = document.getElementById('paymentGatewayModal');
     const closePaymentModal = document.getElementById('closePaymentModal');
 
-    /*
-    |--------------------------------------------------------------------------
-    | Open Payment Gateway Popup
-    |--------------------------------------------------------------------------
-    */
+    function submitGateway(gateway) {
+        if (!checkoutForm || !cardPayment) return;
 
-    cardPayment.addEventListener('change', function () {
-
-        if (this.checked) {
-            paymentGatewayModal.classList.remove('hidden');
-        }
-
-    });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Close Popup
-    |--------------------------------------------------------------------------
-    */
-
-    closePaymentModal.addEventListener('click', function () {
-
-        paymentGatewayModal.classList.add('hidden');
-
-        // Unselect card payment
-        cardPayment.checked = false;
-
-    });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Stripe
-    |--------------------------------------------------------------------------
-    */
-
-    const stripeBtn = document.getElementById('stripeGateway');
-    if (stripeBtn) {
-        stripeBtn.addEventListener('click', function () {
-
-            const total = {{ $total }};
-            const type = "{{ $type }}";
-
-            window.location.href =
-                "{{ route('stripe.checkout') }}" +
-                "?total=" + total +
-                "&type=" + encodeURIComponent(type);
-        });
+        // The selected gateway is sent through the same order.store endpoint,
+        // together with ALL checkout fields. OrderController stores them in session
+        // before redirecting to the external gateway.
+        cardPayment.value = gateway;
+        cardPayment.checked = true;
+        checkoutForm.submit();
     }
 
+    cardPayment?.addEventListener('change', function () {
+        if (this.checked) {
+            paymentGatewayModal?.classList.remove('hidden');
+        }
+    });
+
+    closePaymentModal?.addEventListener('click', function () {
+        paymentGatewayModal?.classList.add('hidden');
+        cardPayment.checked = false;
+        cardPayment.value = 'card';
+    });
+
+    document.getElementById('stripeGateway')?.addEventListener('click', function () {
+        submitGateway('stripe');
+    });
+
+    document.getElementById('payhereGateway')?.addEventListener('click', function () {
+        submitGateway('payhere');
+    });
+
+    
+    // const payhereBtn = document.getElementById('payhereGateway');
+    //     if (payhereBtn) {
+    //         payhereBtn.addEventListener('click', function () {
+
+    //             const total = {{ $total }};
+    //             const type = "{{ $type }}";
+
+    //             window.location.href =
+    //                 "http://localhost:8000/payment/checkout" +
+    //                 "?total=" + total +
+    //                 "&type=" + encodeURIComponent(type);
+
+    //         });
+    // }
+
+    document.getElementById('paypalGateway')?.addEventListener('click', function () {
+        submitGateway('paypal');
+    });
+
+    document.getElementById('cybersourceGateway')?.addEventListener('click', function () {
+        submitGateway('cybersource');
+    });
+
+    const bankTransfer = document.querySelector(
+        'input[name="payment_method"][value="bank_transfer"]'
+    );
+
+    const bankTransferDetails = document.getElementById(
+        'bankTransferDetails'
+    );
+
+    function toggleBankTransferDetails() {
+
+        if (bankTransfer?.checked) {
+            bankTransferDetails?.classList.remove('hidden');
+        } else {
+            bankTransferDetails?.classList.add('hidden');
+        }
+
+    }
+
+    bankTransfer?.addEventListener('change', toggleBankTransferDetails);
 
     /*
     |--------------------------------------------------------------------------
@@ -457,26 +534,15 @@
 
             });
         }
+    document.querySelectorAll('input[name="payment_method"]').forEach(input => {
 
+        input.addEventListener('change', function () {
+            toggleBankTransferDetails();
+        });
 
-    /*
-    |--------------------------------------------------------------------------
-    | PayPal
-    |--------------------------------------------------------------------------
-    */
-document.getElementById('paypalGateway')
-    .addEventListener('click', function () {
-
-        const total = {{ $total }};
-        const type = "{{ $type }}";
-
-        window.location.href =
-            "{{ route('paypal.checkout') }}" +
-            "?total=" + total +
-            "&type=" + encodeURIComponent(type);
     });
 
-
+    toggleBankTransferDetails();
 </script>
 
 @endsection
