@@ -333,32 +333,6 @@
                 notify_url:
                     "{{ route('payhere.notify') }}",
 
-            // var payment = {
-            //     sandbox: true,
-            //     merchant_id: "{{ $merchant_id }}",
-            //     return_url: "{{ route('payment.success', ['order_id' => $order_id]) }}",
-            //     cancel_url: "{{ route('payment.cancel', ['order_id' => $order_id]) }}",
-            //     notify_url: "{{ route('payhere.notify') }}",
-            //     order_id: "{{ $order_id }}",
-            //     items: "Restaurant Order",
-            //     amount: "{{ $amount }}",
-            //     currency: "{{ $currency }}",
-            //     hash: "{{ $hash }}",
-            //     first_name: "Saman",
-            //     last_name: "Perera",
-            //     email: "samanp@gmail.com",
-            //     phone: "0771234567",
-            //     address: "No.1, Galle Road",
-            //     city: "Colombo",
-            //     country: "Sri Lanka",
-            // };
-            var payment = {
-                sandbox: @json($sandbox),
-                merchant_id: "{{ $merchant_id }}",
-                return_url: "{{ route('payment.success', ['order_id' => $order_id]) }}",
-                cancel_url: "{{ route('payment.cancel', ['order_id' => $order_id]) }}",
-                // notify_url: "{{ route('payhere.notify') }}",
-                notify_url: "{{ $notify_url }}",
                 order_id: "{{ $order_id }}",
 
                 items: "Restaurant Order",

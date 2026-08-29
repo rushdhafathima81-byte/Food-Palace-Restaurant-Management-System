@@ -15,19 +15,17 @@ use App\Http\Controllers\MailController;
 // Order Controllers
 use App\Http\Controllers\order\CheckoutController;
 use App\Http\Controllers\order\OrderController;
-<<<<<<< HEAD
-=======
-use App\Http\Controllers\StripeController;
+
+
 use App\Http\Controllers\order\CyberSourceController;
 use App\Http\Controllers\order\BankTransferController;
 
 
-use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\Admin\PaymentGatewaySettingController;
 
 
 
->>>>>>> origin/develop
+
+
 use App\Http\Controllers\order\CartitemsController;
 
 // Payment Controllers
@@ -36,8 +34,15 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PaypalController;
 
 // Admin Controllers
-use App\Http\Controllers\Admin\PaymentGatewaySettingController;
+
 use App\Http\Controllers\Admin\TableController;
+
+use App\Http\Controllers\Admin\PaymentGatewaySettingController;
+
+
+
+
+
 
 // Auth Controllers
 use App\Http\Controllers\Auth\AuthController;
@@ -173,12 +178,9 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 
-<<<<<<< HEAD
-// Login
-Route::get('/login', function () {
-    return redirect()->route('home');
-})->name('login');
-=======
+
+
+
 Route::get('/paypal/success', [PaypalController::class, 'success'])
     ->name('paypal.success');
 
@@ -273,9 +275,7 @@ Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
 Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
 Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
 // Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');
-Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])
-->middleware('auth')
-->name('cart.add');
+
 Route::post('/cart/remove/{id}',[CartitemsController::class, 'remove'])
 ->name('cart.remove');
 Route::post('/cart/update/{id}', [CartitemsController::class, 'updateQty'])->name('cart.updateQty');
@@ -302,7 +302,7 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 
 //login
 // Route::get('/login', function () {return redirect()->route('home');})->name('login');
->>>>>>> origin/develop
+
 
 Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
 
@@ -605,8 +605,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
 
     Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
-<<<<<<< HEAD
-=======
+
 
     //order routes
     Route::get('/admin/orders', [OrderdetailsController::class, 'list'])->name('admin.orders');
@@ -628,7 +627,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     // Route::get('handle-payment', [PaypalController::class, 'handlePayment'])->name('make.payment');
     // Route::get('payment-success', [PaypalController::class, 'paymentSuccess'])->name('success.payment');
     // Route::get('payment-failed', [PaypalController::class, 'paymentFailed'])->name('failed.payment');
->>>>>>> origin/develop
+
 
 
     /*
@@ -667,7 +666,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
 });
 
-<<<<<<< HEAD
+
 
 /*
 |--------------------------------------------------------------------------
@@ -688,5 +687,4 @@ Route::get('/dine-in/table/{tableNumber}', [QrDineInController::class, 'handleSc
 // Route::get('/admin/tables/create', [QrTableController::class, 'create'])->name('admin.tables.create');
 
 // Route::post('/admin/tables', [QrTableController::class, 'store'])->name('admin.tables.store');
-=======
->>>>>>> origin/develop
+
