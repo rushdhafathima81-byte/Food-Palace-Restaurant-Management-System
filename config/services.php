@@ -53,4 +53,12 @@ return [
         'secret' => env('STRIPE_SECRET'),
     ],
 
+    'cybersource' => [
+        'secret_key' => env('CYBERSOURCE_SECRET_KEY'),
+        'access_key' => env('CYBERSOURCE_ACCESS_KEY'),
+        'profile_id' => env('CYBERSOURCE_PROFILE_ID'),
+        'environment' => env('CYBERSOURCE_ENVIRONMENT', 'sandbox'),
+
+        ],
+
 ];

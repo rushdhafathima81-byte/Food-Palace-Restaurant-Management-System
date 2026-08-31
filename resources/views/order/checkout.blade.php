@@ -308,8 +308,101 @@
 
 @endif
 
-
 <script>
+
+    const checkoutForm = document.querySelector('form[action="{{ route('order.store') }}"]');
+    const cardPayment = document.getElementById('cardPayment');
+    const paymentGatewayModal = document.getElementById('paymentGatewayModal');
+    const closePaymentModal = document.getElementById('closePaymentModal');
+
+    function submitGateway(gateway) {
+        if (!checkoutForm || !cardPayment) return;
+
+        // The selected gateway is sent through the same order.store endpoint,
+        // together with ALL checkout fields. OrderController stores them in session
+        // before redirecting to the external gateway.
+        cardPayment.value = gateway;
+        cardPayment.checked = true;
+        checkoutForm.submit();
+    }
+
+    cardPayment?.addEventListener('change', function () {
+        if (this.checked) {
+            paymentGatewayModal?.classList.remove('hidden');
+        }
+    });
+
+    closePaymentModal?.addEventListener('click', function () {
+        paymentGatewayModal?.classList.add('hidden');
+        cardPayment.checked = false;
+        cardPayment.value = 'card';
+    });
+
+    document.getElementById('stripeGateway')?.addEventListener('click', function () {
+        submitGateway('stripe');
+    });
+
+    document.getElementById('payhereGateway')?.addEventListener('click', function () {
+        submitGateway('payhere');
+    });
+
+    
+    // const payhereBtn = document.getElementById('payhereGateway');
+    //     if (payhereBtn) {
+    //         payhereBtn.addEventListener('click', function () {
+
+    //             const total = {{ $total }};
+    //             const type = "{{ $type }}";
+
+    //             window.location.href =
+    //                 "http://localhost:8000/payment/checkout" +
+    //                 "?total=" + total +
+    //                 "&type=" + encodeURIComponent(type);
+
+    //         });
+    // }
+
+    document.getElementById('paypalGateway')?.addEventListener('click', function () {
+        submitGateway('paypal');
+    });
+
+    document.getElementById('cybersourceGateway')?.addEventListener('click', function () {
+        submitGateway('cybersource');
+    });
+
+    const bankTransfer = document.querySelector(
+        'input[name="payment_method"][value="bank_transfer"]'
+    );
+
+    const bankTransferDetails = document.getElementById(
+        'bankTransferDetails'
+    );
+
+    function toggleBankTransferDetails() {
+
+        if (bankTransfer?.checked) {
+            bankTransferDetails?.classList.remove('hidden');
+        } else {
+            bankTransferDetails?.classList.add('hidden');
+        }
+
+    }
+
+    bankTransfer?.addEventListener('change', toggleBankTransferDetails);
+
+    document.querySelectorAll('input[name="payment_method"]').forEach(input => {
+
+        input.addEventListener('change', function () {
+            toggleBankTransferDetails();
+        });
+
+    });
+
+    toggleBankTransferDetails();
+</script>
+
+
+<!-- <script>
 
     const checkoutForm = document.querySelector('form[action="{{ route('order.store') }}"]');
     const cardPayment = document.getElementById('cardPayment');
@@ -445,6 +538,6 @@
     });
 
     toggleBankTransferDetails();
-</script>
+</script> -->
 
 @endsection

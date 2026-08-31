@@ -13,6 +13,7 @@ class PaymentGatewaySeeder extends Seeder
             ['name' => 'Stripe', 'slug' => 'stripe', 'is_enabled' => true],
             ['name' => 'PayHere', 'slug' => 'payhere', 'is_enabled' => true],
             ['name' => 'PayPal', 'slug' => 'paypal', 'is_enabled' => true],
+            ['name' => 'CyberSource', 'slug' => 'cybersource', 'is_enabled' => true],
         ];
 
         foreach ($gateways as $gateway) {
