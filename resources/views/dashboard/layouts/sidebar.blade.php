@@ -737,7 +737,7 @@
                             </a>
                     </li>
                     <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/admin/orders') }}">
+                            <a class="nav-link" href="{{ url('/admin/orderitems') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1007,6 +1007,55 @@
                                 <span class="item-name">Payement Settings</span>
                             </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('sms.test') }}">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M3 7C3 5.89543 3.89543 5 5 5H10C11.1046 5 12 5.89543 12 7V10C12 11.1046 11.1046 12 10 12H5C3.89543 12 3 11.1046 3 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M12 14C12 12.8954 11.1046 12 10 12H5C3.89543 12 3 12.8954 3 14V17C3 18.1046 3.89543 19 5 19H10C11.1046 19 12 18.1046 12 17V14Z"
+                                            fill="currentColor"/>
+                                        <path opacity="0.4"
+                                            d="M14 7C14 5.89543 14.8954 5 16 5H19C20.1046 5 21 5.89543 21 7V10C21 11.1046 20.1046 12 19 12H16C14.8954 12 14 11.1046 14 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M14 14C14 12.8954 14.8954 12 16 12H19C20.1046 12 21 12.8954 21 14V17C21 18.1046 20.1046 19 19 19H16C14.8954 19 14 18.1046 14 17V14Z"
+                                            fill="currentColor"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">SMS</span>
+                            </a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('admin.settings.sms') }}">
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M3 7C3 5.89543 3.89543 5 5 5H10C11.1046 5 12 5.89543 12 7V10C12 11.1046 11.1046 12 10 12H5C3.89543 12 3 11.1046 3 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M12 14C12 12.8954 11.1046 12 10 12H5C3.89543 12 3 12.8954 3 14V17C3 18.1046 3.89543 19 5 19H10C11.1046 19 12 18.1046 12 17V14Z"
+                                            fill="currentColor"/>
+                                        <path opacity="0.4"
+                                            d="M14 7C14 5.89543 14.8954 5 16 5H19C20.1046 5 21 5.89543 21 7V10C21 11.1046 20.1046 12 19 12H16C14.8954 12 14 11.1046 14 10V7Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M14 14C14 12.8954 14.8954 12 16 12H19C20.1046 12 21 12.8954 21 14V17C21 18.1046 20.1046 19 19 19H16C14.8954 19 14 18.1046 14 17V14Z"
+                                            fill="currentColor"/>
+                                    </svg>
+                                </i>
+                                <span class="item-name">SMS Setting</span>
+                            </a>
+                        </li>
+                        
+                        
                         
                         
                 </ul>

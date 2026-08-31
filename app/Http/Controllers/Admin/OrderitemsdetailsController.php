@@ -13,6 +13,6 @@ class OrderItemsdetailsController extends Controller
             ->latest()
             ->paginate(10);
 
-        return view('dashboard.orderitem.list', compact('orderItems'));
+        return view('dashboard.orderitems.list', compact('orderItems'));
     }
 }

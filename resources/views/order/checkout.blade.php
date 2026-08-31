@@ -417,24 +417,21 @@
 
     const payhereBtn = document.getElementById('payhereGateway');
 
-    if (payhereBtn) {
-        payhereBtn.addEventListener('click', function () {
+        if (payhereBtn) {
+            payhereBtn.addEventListener('click', function () {
 
-            const total = {{ $total }};
-            const type = "{{ $type }}";
+                const total = {{ $total }};
+                const type = "{{ $type }}";
 
-            // PayHere sandbox is whitelisted for "localhost" only, so this
-            // is hardcoded instead of using url() (which would generate
-            // 127.0.0.1 if the site was accessed via that host).
-            const checkoutUrl = "http://localhost:8000/payment/checkout";
+                const checkoutUrl = "{{ url('/payment/checkout') }}";
 
-            window.location.href =
-                checkoutUrl +
-                "?total=" + total +
-                "&type=" + encodeURIComponent(type);
+                window.location.href =
+                    checkoutUrl +
+                    "?total=" + total +
+                    "&type=" + encodeURIComponent(type);
 
-        });
-    }
+            });
+        }
 
     document.querySelectorAll('input[name="payment_method"]').forEach(input => {
 
