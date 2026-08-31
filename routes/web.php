@@ -604,16 +604,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     // Route::get('payment-failed', [PaypalController::class, 'paymentFailed'])->name('failed.payment');
 
 
-
-    //order items details
-    Route::get('/admin/ordersitems', [OrderitemsdetailsController::class, 'list'])->name('admin.ordersitems');
-
-    //payment details
-    Route::get('/admin/payments', [PaymentdetailsController::class, 'list'])->name('admin.payments');
-
-    //bill generation
-    Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
-    
+     
 
 
     /*
