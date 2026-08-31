@@ -74,7 +74,10 @@ class OrderitemsdetailsController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('dashboard.ordersitems.list',compact('orderItems')
+
+        return view('dashboard.orderitems.list', compact('orderItems'));
+
         );
+
     }
 }
