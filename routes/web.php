@@ -59,7 +59,6 @@ use App\Http\Controllers\Admin\PaymentdetailsController;
 
 
 
-
 /*
 |--------------------------------------------------------------------------
 | HOME / FRONTEND ROUTES
@@ -580,7 +579,28 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::patch('/admin/orders/{order}/payment/verify', [OrderdetailsController::class, 'verifyPayment'])->name('admin.orders.payment.verify');
     Route::patch('/admin/orders/{order}/payment/status', [OrderdetailsController::class, 'updatePaymentStatus'])->name('admin.orders.payment.status');
 
+
     // Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+
+    //order items details
+    Route::get('/admin/ordersitems', [OrderitemsdetailsController::class, 'list'])->name('admin.ordersitems');
+
+    //payment details
+    Route::get('/admin/payments', [PaymentdetailsController::class, 'list'])->name('admin.payments');
+
+    //bill generation
+    Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
+    
+
+
+ 
+
+    // Handle Paypal Payment Route 
+    // Route::get('handle-payment', [PaypalController::class, 'handlePayment'])->name('make.payment');
+    // Route::get('payment-success', [PaypalController::class, 'paymentSuccess'])->name('success.payment');
+    // Route::get('payment-failed', [PaypalController::class, 'paymentFailed'])->name('failed.payment');
+
+>>>>>>> Stashed changes
 
     //order items details
     Route::get('/admin/ordersitems', [OrderitemsdetailsController::class, 'list'])->name('admin.ordersitems');
