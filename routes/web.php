@@ -60,6 +60,8 @@ use App\Http\Controllers\backend\ContsController;
 
 use App\Http\Controllers\Admin\OrderdetailsController;
 use App\Http\Controllers\Admin\OrderitemsdetailsController;
+use App\Http\Controllers\Admin\PaymentdetailsController;
+
 
 use App\Http\Controllers\SmsController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -300,6 +302,42 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 
 //login
 Route::get('/login', function () {return redirect()->route('home');})->name('login');
+
+
+// Route::get('/login', function () {return redirect()->route('home');})->name('login');
+
+Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/register', [AuthController::class, 'register'])->name('register');
+
+Route::post('/register', [AuthController::class, 'store'])->name('register.store');
+
+Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])->name('password.request');
+
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->name('password.email');
+
+Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+
+Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword'])->name('password.update');
+
+
+/*
+|--------------------------------------------------------------------------
+| MAIL ROUTES
+|--------------------------------------------------------------------------
+*/
+
+Route::post('/send', [MailController::class, 'sendContactMail'])->name('send.contact_mail');
+
+
+/*
+|--------------------------------------------------------------------------
+| PAYPAL ROUTES
+|--------------------------------------------------------------------------
+*/
+
 
 Route::get('/paypal/checkout', [PaypalController::class, 'checkout'])->name('paypal.checkout');
 Route::get('/paypal/success', [PaypalController::class, 'success'])->name('paypal.success');
@@ -544,7 +582,38 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::patch('/admin/orders/{order}/payment/verify', [OrderdetailsController::class, 'verifyPayment'])->name('admin.orders.payment.verify');
     Route::patch('/admin/orders/{order}/payment/status', [OrderdetailsController::class, 'updatePaymentStatus'])->name('admin.orders.payment.status');
 
-    Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+
+    // Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+
+    //order items details
+    Route::get('/admin/ordersitems', [OrderitemsdetailsController::class, 'list'])->name('admin.ordersitems');
+
+    //payment details
+    Route::get('/admin/payments', [PaymentdetailsController::class, 'list'])->name('admin.payments');
+
+    //bill generation
+    Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
+    
+
+
+ 
+
+    // Handle Paypal Payment Route 
+    // Route::get('handle-payment', [PaypalController::class, 'handlePayment'])->name('make.payment');
+    // Route::get('payment-success', [PaypalController::class, 'paymentSuccess'])->name('success.payment');
+    // Route::get('payment-failed', [PaypalController::class, 'paymentFailed'])->name('failed.payment');
+
+
+
+    //order items details
+    Route::get('/admin/ordersitems', [OrderitemsdetailsController::class, 'list'])->name('admin.ordersitems');
+
+    //payment details
+    Route::get('/admin/payments', [PaymentdetailsController::class, 'list'])->name('admin.payments');
+
+    //bill generation
+    Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
+    
 
 
     /*

@@ -5,7 +5,7 @@
 <div class="row">
 
     <div class="col-sm-12">
-        {{-- Success Message --}}
+        <!-- {{-- Success Message --}}
                 @if(session('success'))
 
                     <div class="alert alert-success">
@@ -22,7 +22,7 @@
                         {{ $message }}
                     </div>
 
-                @enderror
+                @enderror -->
 
         {{-- Page Header --}}
         <div class="card mb-4">
@@ -36,6 +36,11 @@
                 </div>
 
                 <div>
+                    <a href="{{ route('admin.orders.invoice', $order->id) }}"
+                        target="_blank"
+                        class="btn btn-primary">
+                            Generate Bill
+                    </a>
                     <a href="{{ route('admin.orders') }}"
                        class="btn btn-secondary">
                         Back to Orders
@@ -866,96 +871,95 @@
 
 </div>
 <!-- sweetalert2 confirmVerifyPayment -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-function confirmVerifyPayment(button) {
+    function confirmVerifyPayment(button) {
 
-    Swal.fire({
-        title: 'Verify Payment?',
-        text: 'Are you sure you want to verify this payment?',
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Verify',
-        cancelButtonText: 'Cancel',
-        confirmButtonColor: '#28a745',
-        cancelButtonColor: '#6c757d'
-    }).then((result) => {
+        Swal.fire({
+            title: 'Verify Payment?',
+            text: 'Are you sure you want to verify this payment?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Verify',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#28a745',
+            cancelButtonColor: '#6c757d'
+        }).then((result) => {
 
-        if (result.isConfirmed) {
-            button.closest('form').submit();
-        }
+            if (result.isConfirmed) {
+                button.closest('form').submit();
+            }
 
-    });
-}
+        });
+    }
 </script>
 <!-- sweetalert2 confirmPaymentStatus -->
 <script>
-function confirmPaymentStatus() {
+    function confirmPaymentStatus() {
 
-    const status = document.getElementById('paymentStatus').value;
+        const status = document.getElementById('paymentStatus').value;
 
-    Swal.fire({
-        title: 'Update Payment Status?',
-        text: 'Change payment status to "' +
-              status.charAt(0).toUpperCase() + status.slice(1) +
-              '"?',
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Update',
-        cancelButtonText: 'Cancel',
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#6c757d'
-    }).then((result) => {
+        Swal.fire({
+            title: 'Update Payment Status?',
+            text: 'Change payment status to "' +
+                status.charAt(0).toUpperCase() + status.slice(1) +
+                '"?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Update',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#6c757d'
+        }).then((result) => {
 
-        if (result.isConfirmed) {
-            document.getElementById('paymentStatusForm').submit();
-        }
+            if (result.isConfirmed) {
+                document.getElementById('paymentStatusForm').submit();
+            }
 
-    });
-}
+        });
+    }
 </script>
 <!-- sweetalert2 confirmOrderStatus -->
 <script>
 
-function confirmOrderStatus() {
+    function confirmOrderStatus() {
 
-    const status = document.getElementById('orderStatus').value;
+        const status = document.getElementById('orderStatus').value;
 
-    const formattedStatus =
-        status.charAt(0).toUpperCase() + status.slice(1);
+        const formattedStatus =
+            status.charAt(0).toUpperCase() + status.slice(1);
 
-    Swal.fire({
+        Swal.fire({
 
-        title: 'Update Order Status?',
+            title: 'Update Order Status?',
 
-        text: 'Change order status to "' +
-              formattedStatus +
-              '"?',
+            text: 'Change order status to "' +
+                formattedStatus +
+                '"?',
 
-        icon: 'question',
+            icon: 'question',
 
-        showCancelButton: true,
+            showCancelButton: true,
 
-        confirmButtonText: 'Yes, Update',
+            confirmButtonText: 'Yes, Update',
 
-        cancelButtonText: 'Cancel',
+            cancelButtonText: 'Cancel',
 
-        confirmButtonColor: '#3085d6',
+            confirmButtonColor: '#3085d6',
 
-        cancelButtonColor: '#6c757d'
+            cancelButtonColor: '#6c757d'
 
-    }).then((result) => {
+        }).then((result) => {
 
-        if (result.isConfirmed) {
+            if (result.isConfirmed) {
 
-            document.getElementById('orderStatusForm').submit();
+                document.getElementById('orderStatusForm').submit();
 
-        }
+            }
 
-    });
+        });
 
-}
+    }
 
 </script>
 

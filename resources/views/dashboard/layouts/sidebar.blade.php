@@ -716,27 +716,32 @@
                             <span class="default-icon">Orders</span>
                             <span class="mini-icon">-</span>
                         </a>
-                    </li>    
+                    </li>  
+                    
                     <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/admin/orders') }}">
-                                <i class="icon">
-                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path opacity="0.4"
-                                            d="M6 3H14L18 7V20C18 21.1046 17.1046 22 16 22H6C4.89543 22 4 21.1046 4 20V5C4 3.89543 4.89543 3 6 3Z"
-                                            fill="currentColor"/>
-                                            <path
-                                                d="M14 3V8H18"
-                                                stroke="currentColor"
-                                                stroke-width="2"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"/>
-                                    </svg>
-                                </i>
-                                <span class="item-name">All Orders</span>
-                            </a>
+                        <a class="nav-link" href="{{ url('/admin/orders') }}">
+                            <i class="icon">
+                                <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 2H18C19.1046 2 20 2.89543 20 4V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V4C4 2.89543 4.89543 2 6 2Z"
+                                        fill="currentColor" opacity="0.4"/>
+                                    <path d="M8 6H16M8 10H16M8 14H13"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                    <path d="M15 17L17 19L21 15"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"/>
+                                </svg>
+                            </i>
+                            <span class="item-name">All Orders</span>
+                        </a>
                     </li>
+
                     <li class="nav-item">
+
                             <a class="nav-link" href="{{ url('/admin/orderitems') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
@@ -754,8 +759,38 @@
                                 </i>
                                 <span class="item-name">Orders Items</span>
                             </a>
+
+     
                     </li>
 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url('/admin/payments') }}">
+                            <i class="icon">
+                                <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"
+                                        fill="currentColor" opacity="0.4"/>
+                                    <path d="M3 9H21"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                    <path d="M7 14H11"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                    <path d="M15 14H17"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                </svg>
+                            </i>
+                            <span class="item-name">Payments</span>
+                        </a>
+
+                    </li>
+
+  
+                    
                         
                     
                     <!-- <li class="nav-item">

@@ -190,4 +190,15 @@ class OrderdetailsController extends Controller
             ->route('admin.orders.show', $order->id)
             ->with('success','Payment status updated successfully.');
     }
+
+    public function invoice(Order $order)
+    {
+        $order->load([
+            'payment',
+            'items',
+            'user',
+        ]);
+
+        return view('dashboard.orders.invoice', compact('order'));
+    }
 }
