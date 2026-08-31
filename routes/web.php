@@ -55,6 +55,9 @@ use App\Http\Controllers\QrDineInController;
 
 use App\Http\Controllers\Admin\OrderdetailsController;
 use App\Http\Controllers\Admin\OrderitemsdetailsController;
+use App\Http\Controllers\Admin\PaymentdetailsController;
+
+
 
 
 /*
@@ -297,10 +300,7 @@ Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 //login
 Route::get('/login', function () {return redirect()->route('home');})->name('login');
 
-=======
-Route::get('/login', function () {
-    return redirect()->route('home');
-})->name('login');
+// Route::get('/login', function () {return redirect()->route('home');})->name('login');
 
 Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
 
@@ -580,7 +580,17 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::patch('/admin/orders/{order}/payment/verify', [OrderdetailsController::class, 'verifyPayment'])->name('admin.orders.payment.verify');
     Route::patch('/admin/orders/{order}/payment/status', [OrderdetailsController::class, 'updatePaymentStatus'])->name('admin.orders.payment.status');
 
-    Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+    // Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
+
+    //order items details
+    Route::get('/admin/ordersitems', [OrderitemsdetailsController::class, 'list'])->name('admin.ordersitems');
+
+    //payment details
+    Route::get('/admin/payments', [PaymentdetailsController::class, 'list'])->name('admin.payments');
+
+    //bill generation
+    Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
+    
 
 
     /*

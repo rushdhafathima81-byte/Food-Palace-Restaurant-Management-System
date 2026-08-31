@@ -737,23 +737,50 @@
                             </a>
                     </li>
                     <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/admin/orders') }}">
-                                <i class="icon">
-                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path opacity="0.4"
-                                            d="M6 3H14L18 7V20C18 21.1046 17.1046 22 16 22H6C4.89543 22 4 21.1046 4 20V5C4 3.89543 4.89543 3 6 3Z"
-                                            fill="currentColor"/>
-                                            <path
-                                                d="M14 3V8H18"
-                                                stroke="currentColor"
-                                                stroke-width="2"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"/>
-                                    </svg>
-                                </i>
-                                <span class="item-name">Orders Items</span>
-                            </a>
+                        <a class="nav-link" href="{{ url('/admin/ordersitems') }}">
+                            <i class="icon">
+                                <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3Z"
+                                        fill="currentColor" opacity="0.4"/>
+                                    <path d="M7 8H9M12 8H17M7 12H9M12 12H17M7 16H9M12 16H17"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                    <path d="M7 8L8 9L10 7M7 12L8 13L10 11M7 16L8 17L10 15"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"/>
+                                </svg>
+                            </i>
+                            <span class="item-name">Order Items</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url('/admin/payments') }}">
+                            <i class="icon">
+                                <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"
+                                        fill="currentColor" opacity="0.4"/>
+                                    <path d="M3 9H21"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                    <path d="M7 14H11"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                    <path d="M15 14H17"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"/>
+                                </svg>
+                            </i>
+                            <span class="item-name">Payments</span>
+                        </a>
                     </li>
 
                         

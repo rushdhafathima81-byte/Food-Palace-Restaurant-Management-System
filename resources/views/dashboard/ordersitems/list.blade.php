@@ -6,15 +6,18 @@
     <div class="col-sm-12">
 
         <div class="card">
-            <form method="GET" action="{{ route('admin.orders') }}" class="mb-3">
+            <form method="GET" action="{{ route('admin.ordersitems') }}" class="mb-3">
 
-                <div class="input-group">
+                <div class="row g-3">
+
+                    {{-- Search --}}
+                    <div class="input-group">
 
                     <input
                         type="text"
                         name="search"
                         class="form-control"
-                        placeholder="Search by Order ID, customer name or phone..."
+                        placeholder="Order ID, customer or menu item..."
                         value="{{ request('search') }}">
 
                     <button type="submit" class="btn btn-primary">
@@ -22,16 +25,14 @@
                     </button>
 
                     @if(request()->filled('search'))
-                        <a href="{{ route('admin.orders') }}"
+                        <a href="{{ route('admin.ordersitems') }}"
                         class="btn btn-secondary">
                             Clear
                         </a>
                     @endif
-
                 </div>
-
             </form>
-            <form method="GET" action="{{ route('admin.orders') }}" class="mb-4">
+            <form method="GET" action="{{ route('admin.ordersitems') }}" class="mb-4">
 
                 <div class="row g-3">
 
@@ -111,30 +112,32 @@
 
                     </div>
 
-
                     {{-- Payment Status --}}
-                    <div class="col-md-4">
+                    <div class="col-md-3">
 
                         <label class="form-label">
                             Payment Status
                         </label>
 
-                        <select name="payment_status" class="form-control">
+                        <select name="payment_status"
+                                class="form-control">
 
-                            <option value="">All Payment Statuses</option>
+                            <option value="">
+                                All Payment Statuses
+                            </option>
 
                             <option value="pending"
-                                {{ request('payment_status') === 'pending' ? 'selected' : '' }}>
+                                {{ request('payment_status') == 'pending' ? 'selected' : '' }}>
                                 Pending
                             </option>
 
                             <option value="paid"
-                                {{ request('payment_status') === 'paid' ? 'selected' : '' }}>
+                                {{ request('payment_status') == 'paid' ? 'selected' : '' }}>
                                 Paid
                             </option>
 
                             <option value="failed"
-                                {{ request('payment_status') === 'failed' ? 'selected' : '' }}>
+                                {{ request('payment_status') == 'failed' ? 'selected' : '' }}>
                                 Failed
                             </option>
 
@@ -144,248 +147,93 @@
 
                 </div>
 
-
                 <div class="mt-3">
 
                     <button type="submit" class="btn btn-primary">
                         Filter
                     </button>
 
-                    <a href="{{ route('admin.orders') }}"
+                    <a href="{{ route('admin.ordersitems') }}"
                     class="btn btn-secondary">
                         Clear
                     </a>
 
                 </div>
 
-            </form>
+            </form>  
 
-            <div class="card-header d-flex justify-content-between flex-wrap">
-
-                <div class="header-title">
-                    <h4 class="card-title mb-0">Orders</h4>
-                </div>
-
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    Order Items
+                </h4>
             </div>
 
             <div class="card-body">
 
                 <div class="table-responsive">
 
-                    <table class="table table-bordered align-middle">
+                    <table class="table table-bordered">
 
                         <thead>
                             <tr>
+                                <th>#</th>
                                 <th>Order ID</th>
                                 <th>Customer</th>
-                                <th>Order Type</th>
-                                <th>Payment Method</th>
-                                <th>Payment Status</th>
-                                <th>Order Status</th>
+                                <th>Menu Item</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
                                 <th>Total</th>
                                 <th>Action</th>
-                                <th>Created Date</th>
                             </tr>
                         </thead>
 
                         <tbody>
 
-                            @forelse($orders as $order)
+                            @forelse($orderItems as $index => $item)
 
                                 <tr>
-
-                                    {{-- Order ID --}}
                                     <td>
-                                        #{{ $order->id }}
+                                        {{ $orderItems->firstItem() + $index }}
                                     </td>
 
-                                    {{-- Customer --}}
                                     <td>
-                                        <strong>{{ $order->customer_name }}</strong>
-
-                                        <br>
-
-                                        <small class="text-muted">
-                                            {{ $order->phone_number }}
-                                        </small>
+                                        #{{ $item->order_id }}
                                     </td>
 
-                                    {{-- Order Type --}}
                                     <td>
-                                        {{ ucwords(str_replace('_', ' ', $order->order_type)) }}
+                                        {{ $item->order->customer_name ?? '-' }}
                                     </td>
 
-                                    {{-- Payment Method --}}
                                     <td>
-
-                                        @if($order->payment)
-
-                                            {{ ucwords(str_replace('_', ' ', $order->payment->payment_method)) }}
-
-                                            @if($order->payment->payment_gateway)
-                                                <br>
-                                                <small class="text-muted">
-                                                    {{ $order->payment->payment_gateway }}
-                                                </small>
-                                            @endif
-
-                                        @else
-
-                                            <span class="text-muted">
-                                                -
-                                            </span>
-
-                                        @endif
-
+                                        {{ $item->name }}
                                     </td>
 
-                                    {{-- Payment Status --}}
                                     <td>
-
-                                        @if($order->payment)
-
-                                            @if($order->payment->status === 'paid')
-
-                                                <span class="badge bg-success">
-                                                    Paid
-                                                </span>
-
-                                            @elseif($order->payment->status === 'pending')
-
-                                                <span class="badge bg-warning">
-                                                    Pending
-                                                </span>
-
-                                            @elseif($order->payment->status === 'failed')
-
-                                                <span class="badge bg-danger">
-                                                    Failed
-                                                </span>
-
-                                            @else
-
-                                                <span class="badge bg-secondary">
-                                                    {{ ucfirst($order->payment->status) }}
-                                                </span>
-
-                                            @endif
-
-                                        @else
-
-                                            <span class="badge bg-secondary">
-                                                No Payment
-                                            </span>
-
-                                        @endif
-
+                                        Rs. {{ number_format($item->price, 2) }}
                                     </td>
 
-                                    {{-- Order Status --}}
                                     <td>
-
-                                        @php
-                                            $status = strtolower($order->status);
-                                        @endphp
-                                        @if($status === 'pending')
-
-                                            <span class="badge bg-warning">
-                                                Pending
-                                            </span>
-
-                                            @elseif($status === 'confirmed')
-
-                                                <span class="badge bg-primary">
-                                                    Confirmed
-                                                </span>
-
-                                            @elseif($status === 'preparing')
-
-                                                <span class="badge bg-info">
-                                                    Preparing
-                                                </span>
-
-                                            @elseif($status === 'completed')
-
-                                                <span class="badge bg-success">
-                                                    Completed
-                                                </span>
-
-                                            @elseif($status === 'cancelled')
-
-                                                <span class="badge bg-danger">
-                                                    Cancelled
-                                                </span>
-
-                                            @else
-
-                                            <span class="badge bg-secondary">
-                                                {{ ucfirst($order->status) }}
-                                            </span>
-
-                                        @endif
-
-                                        
-                                            
+                                        {{ $item->quantity }}
                                     </td>
 
-                                    {{-- Total --}}
                                     <td>
-                                        Rs. {{ number_format($order->total, 2) }}
+                                        Rs. {{ number_format($item->total, 2) }}
                                     </td>
-
-                                    {{-- Action --}}
                                     <td>
-
-                                        <a href="{{ route('admin.orders.show', $order->id) }}"
-                                           class="btn btn-sm btn-icon text-primary"
-                                           data-bs-toggle="tooltip"
-                                           title="View Order">
-
-                                            <span class="btn-inner">
-
-                                                <svg class="icon-20"
-                                                     width="20"
-                                                     viewBox="0 0 24 24"
-                                                     fill="none"
-                                                     xmlns="http://www.w3.org/2000/svg">
-
-                                                    <path d="M2.25 12C3.5 7.5 7.5 4.5 12 4.5C16.5 4.5 20.5 7.5 21.75 12C20.5 16.5 16.5 19.5 12 19.5C7.5 19.5 3.5 16.5 2.25 12Z"
-                                                          stroke="currentColor"
-                                                          stroke-width="1.5"/>
-
-                                                    <circle cx="12"
-                                                            cy="12"
-                                                            r="3"
-                                                            stroke="currentColor"
-                                                            stroke-width="1.5"/>
-
-                                                </svg>
-
-                                            </span>
-
+                                        <a href="{{ route('admin.orders.show', $item->order_id) }}"
+                                            class="btn btn-sm btn-primary">
+                                                View Order
                                         </a>
-
                                     </td>
-
-                                    {{-- Created Date --}}
-                                    <td>
-                                        {{ $order->created_at->format('d M Y, h:i A') }}
-                                    </td>
-
-                                    
-
                                 </tr>
 
                             @empty
 
                                 <tr>
-
-                                    <td colspan="9" class="text-center">
-
-                                        No Orders Found
-
+                                    <td colspan="8"
+                                        class="text-center text-muted">
+                                        No order items found.
                                     </td>
-
                                 </tr>
 
                             @endforelse
@@ -398,7 +246,7 @@
 
                 <div class="d-flex justify-content-center mt-4">
 
-                    {{ $orders->links() }}
+                    {{ $orderItems->links() }}
 
                 </div>
 
