@@ -654,3 +654,18 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
 // 1. QR Scan
 Route::get('/dine-in/table/{tableNumber}', [QrDineInController::class, 'handleScan'])->name('dinein.table.scan');
+
+//SMS LenZ Test Route
+// use App\Services\SmsService;
+
+//     Route::get('/test-sms', function (SmsService $smsService) {
+
+//         $sent = $smsService->send(
+//             '+94757858905',
+//             'Food Palace test SMS. Your SMS integration is working!'
+//         );
+
+//         return $sent
+//             ? 'SMS sent successfully!'
+//             : 'SMS sending failed!';
+//     });

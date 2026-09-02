@@ -7,6 +7,7 @@ use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Services\SmsService;
 
 class OrderService
 {
@@ -29,9 +30,7 @@ class OrderService
 
             'pickup_time' => $request->input('pickup_time'),
 
-            'delivery_address' => $request->input(
-                'delivery_address'
-            ),
+            'delivery_address' => $request->input('delivery_address'),
 
             'delivery_instructions' => $request->input(
                 'delivery_instructions'
@@ -146,7 +145,7 @@ class OrderService
         |--------------------------------------------------------------------------
         */
 
-        return DB::transaction(
+        $order = DB::transaction(
             function () use (
                 $data,
                 $cart,
@@ -366,6 +365,32 @@ class OrderService
                 return $order;
             }
         );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Send Order Confirmation SMS
+        |--------------------------------------------------------------------------
+        */
+
+        // SMS sending can be enabled when required.
+        //
+        // if (!empty($order->phone_number)) {
+        //     try {
+        //         app(SmsService::class)->send(
+        //             $order->phone_number,
+        //             "Food Palace: Your order #{$order->id} has been received. Total: LKR "
+        //             . number_format($order->total, 2) . "."
+        //         );
+        //     } catch (\Throwable $e) {
+        //         \Log::error('Order confirmation SMS failed', [
+        //             'order_id' => $order->id,
+        //             'phone' => $order->phone_number,
+        //             'error' => $e->getMessage(),
+        //         ]);
+        //     }
+        // }
+
+        return $order;
     }
 
 
@@ -383,3 +408,4 @@ class OrderService
         ]);
     }
 }
+

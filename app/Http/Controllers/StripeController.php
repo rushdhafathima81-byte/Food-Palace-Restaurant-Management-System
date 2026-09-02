@@ -6,6 +6,7 @@ use App\Services\OrderService;
 use App\Services\OrderSummaryService;
 use Illuminate\Http\Request;
 use Stripe\StripeClient;
+use App\Services\SmsService;
 
 class StripeController extends Controller
 {
@@ -72,6 +73,13 @@ class StripeController extends Controller
                 'currency' => 'LKR',
             ]
         );
+
+        // Send order confirmation SMS after successful Stripe payment
+        app(SmsService::class)->sendOrderConfirmation($order);
+
+        // session(['last_order_id' => $order->id]);
+
+        // $orderService->clearCheckoutSession();
 
         session(['last_order_id' => $order->id]);
         $orderService->clearCheckoutSession();

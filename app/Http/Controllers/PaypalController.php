@@ -6,6 +6,7 @@ use App\Services\OrderService;
 use App\Services\OrderSummaryService;
 use Illuminate\Http\Request;
 use Srmklive\PayPal\Services\PayPal as PayPalClient;
+use App\Services\SmsService;
 
 class PaypalController extends Controller
 {
@@ -121,6 +122,9 @@ class PaypalController extends Controller
             ]
         );
 
+        // Send confirmation SMS after successful PayPal payment
+        app(SmsService::class)->sendOrderConfirmation($order);
+
         session(['last_order_id' => $order->id]);
 
         $orderService->clearCheckoutSession();
@@ -128,6 +132,14 @@ class PaypalController extends Controller
         return view('paypal.success', [
             'order' => $order,
         ]);
+
+        // session(['last_order_id' => $order->id]);
+
+        // $orderService->clearCheckoutSession();
+
+        // return view('paypal.success', [
+        //     'order' => $order,
+        // ]);
     }
 
     /**
