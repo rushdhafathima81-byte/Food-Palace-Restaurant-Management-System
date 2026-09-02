@@ -7,6 +7,7 @@ use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Services\SmsService;
 
 class OrderService
 {
@@ -58,7 +59,8 @@ class OrderService
 
         $summary = $summaryService->calculate($cart, $type);
 
-        return DB::transaction(function () use (
+        // return DB::transaction(function () use (
+        $order = DB::transaction(function () use (
             $data,
             $cart,
             $summary,
@@ -155,7 +157,26 @@ class OrderService
 
             return $order;
         });
+
+        //         // Send order confirmation SMS after the order is successfully created.
+        // if (!empty($order->phone_number)) {
+        //     try {
+        //         app(SmsService::class)->send(
+        //             $order->phone_number,
+        //             // "Food Palace: Your order #{$order->id} has been received successfully."
+        //             "Food Palace: Your order #{$order->id} has been received. Total: LKR " .number_format($order->total, 2) . "."
+        //         );
+        //     } catch (\Throwable $e) {
+        //         \Log::error('Order confirmation SMS failed', [
+        //             'order_id' => $order->id,
+        //             'phone' => $order->phone_number,
+        //             'error' => $e->getMessage(),
+        //         ]);
+        //     }
+        // }
+        return $order;
     }
+    
 
     public function clearCheckoutSession(): void
     {

@@ -8,6 +8,7 @@ use App\Models\QrTable;
 use App\Services\OrderService;
 use App\Services\OrderSummaryService;
 use Illuminate\Http\Request;
+use App\Services\SmsService;
 
 class OrderController extends Controller
 {
@@ -20,7 +21,8 @@ class OrderController extends Controller
             'payment_method' => 'required|in:cash_on_delivery,bank_transfer,card,stripe,paypal,payhere,cybersource',
             'type' => 'required|in:dine_in,take_away,home_delivery,table_reservation',
             'customer_name' => 'nullable|string|max:255',
-            'phone_number' => 'nullable|string|max:20',
+            // 'phone_number' => 'nullable|string|max:20',
+            'phone_number' => ['required','regex:/^(?:\+94|94|0)7\d{8}$/',],
             'email' => 'nullable|email|max:255',
             'number_of_guests' => 'nullable|integer|min:1|max:10',
             'table_number' => 'nullable|string|max:255',
@@ -96,6 +98,26 @@ class OrderController extends Controller
                     'payment_gateway' => null,
                 ]
             );
+
+            // if ($paymentMethod === 'cash_on_delivery') {
+            //     try {
+            //         app(SmsService::class)->send(
+            //             $order->phone_number,
+            //             "Food Palace: Your order #{$order->id} has been received. Total: LKR " .
+            //             number_format($order->total, 2) . "."
+            //         );
+            //     } catch (\Throwable $e) {
+            //         \Log::error('COD confirmation SMS failed', [
+            //             'order_id' => $order->id,
+            //             'phone' => $order->phone_number,
+            //             'error' => $e->getMessage(),
+            //         ]);
+            //     }
+            // }
+
+            if ($paymentMethod === 'cash_on_delivery') {
+                app(SmsService::class)->sendOrderConfirmation($order);
+            }
 
             /*
             |--------------------------------------------------------------------------

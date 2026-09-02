@@ -62,4 +62,11 @@ return [
 
         ],
 
+    'sms_lenz' => [
+        'user_id' => env('SMS_LENZ_USER_ID'),
+        'api_key' => env('SMS_LENZ_API_KEY'),
+        'sender_id' => env('SMS_LENZ_SENDER_ID'),
+        'enabled' => env('SMS_LENZ_ENABLED', false),
+    ],
+
 ];

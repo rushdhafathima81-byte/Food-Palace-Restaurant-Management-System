@@ -77,7 +77,7 @@ class OrderitemsdetailsController extends Controller
 
         return view('dashboard.orderitems.list', compact('orderItems'));
 
-        );
+        
 
     }
 }
