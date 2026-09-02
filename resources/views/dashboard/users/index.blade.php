@@ -13,21 +13,15 @@
                     <h4 class="card-title mb-0">Users &amp; Categories</h4>
                 </div>
 
-                <div>
+               <div class="d-flex gap-2">
+                    <a href="{{ route('admin.usercategories') }}" class="btn btn-outline-primary mt-3 mt-md-0">
+                        Manage Categories
+                    </a>
+
                     <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-icon mt-3 mt-md-0">
-                        <i class="btn-inner">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-                            </svg>
-                        </i>
-                        <span>Add New User</span>
+                        ...
                     </a>
                 </div>
-
             </div>
 
             <div class="card-body">

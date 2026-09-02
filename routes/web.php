@@ -66,6 +66,7 @@ use App\Http\Controllers\Admin\PaymentdetailsController;
 use App\Http\Controllers\SmsController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\Admin\UserCategoryController;
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/settings/sms', [SettingsController::class, 'edit'])
@@ -603,6 +604,12 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/admin/users/create', [UserManagementController::class, 'create'])->name('admin.users.create');
     Route::post('/admin/users', [UserManagementController::class, 'store'])->name('admin.users.store');
     Route::patch('/admin/users/{user}/status', [UserManagementController::class, 'toggleStatus'])->name('admin.users.status');
+
+
+    Route::get('/admin/user-categories', [UserCategoryController::class, 'index'])->name('admin.usercategories');
+    Route::post('/admin/user-categories', [UserCategoryController::class, 'store'])->name('admin.usercategories.store');
+    Route::patch('/admin/user-categories/{category}/status', [UserCategoryController::class, 'toggleStatus'])->name('admin.usercategories.status');
+    Route::delete('/admin/user-categories/{category}', [UserCategoryController::class, 'destroy'])->name('admin.usercategories.destroy');
 
 
  
