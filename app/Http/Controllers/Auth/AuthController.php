@@ -110,6 +110,26 @@ public function authenticate(Request $request)
 
         $user = Auth::user();
 
+        //active and inactive enable dissable concept applying
+        if ($user->status !== 'active') {
+
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return back()->with(
+            'error',
+            $user->status === 'blocked'
+                ? 'Your account has been blocked. Please contact admin.'
+                : 'Your account is disabled. Please contact admin.'
+        );
+    }
+
+    // Admin & Super Admin → Dashboard
+    if (in_array($user->role, ['admin', 'super_admin'])) {
+        return redirect()->route('dashboard');
+    }
+
         // Admin & Super Admin → Dashboard
         if (in_array($user->role, ['admin', 'super_admin'])) {
             return redirect()->route('dashboard');

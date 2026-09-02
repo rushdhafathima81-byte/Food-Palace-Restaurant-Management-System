@@ -65,6 +65,7 @@ use App\Http\Controllers\Admin\PaymentdetailsController;
 
 use App\Http\Controllers\SmsController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\UserManagementController;
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/settings/sms', [SettingsController::class, 'edit'])
@@ -409,7 +410,10 @@ Route::middleware(['auth'])
         Route::put('/payment-gateways/{gateway}', [PaymentGatewaySettingController::class, 'update'])->name('payment-gateways.update');
 
         Route::post('/payment-gateways/{gateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])->name('payment-gateways.toggle');
-    });
+
+
+       });
+
 
 
 /*
@@ -593,7 +597,12 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
     //bill generation
     Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
-    
+
+
+    Route::get('/admin/users', [UserManagementController::class, 'index'])->name('admin.users');
+    Route::get('/admin/users/create', [UserManagementController::class, 'create'])->name('admin.users.create');
+    Route::post('/admin/users', [UserManagementController::class, 'store'])->name('admin.users.store');
+    Route::patch('/admin/users/{user}/status', [UserManagementController::class, 'toggleStatus'])->name('admin.users.status');
 
 
  
