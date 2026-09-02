@@ -65,6 +65,17 @@ class OrderdetailsController extends Controller
                 );
             });
         }
+        $totalOrders = Order::count();
+
+        $pendingOrders = Order::where('status', 'pending')->count();
+
+        $confirmedOrders = Order::where('status', 'confirmed')->count();
+
+        $preparingOrders = Order::where('status', 'preparing')->count();
+
+        $completedOrders = Order::where('status', 'completed')->count();
+
+        $cancelledOrders = Order::where('status', 'cancelled')->count();
 
         $orders = $query
             ->latest()
@@ -73,7 +84,13 @@ class OrderdetailsController extends Controller
 
         return view(
             'dashboard.orders.list',
-            compact('orders')
+            compact('orders',
+            'totalOrders',
+            'pendingOrders',
+            'confirmedOrders',
+            'preparingOrders',
+            'completedOrders',
+            'cancelledOrders')
         );
     }
 

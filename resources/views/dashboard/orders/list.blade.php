@@ -5,6 +5,8 @@
 <div class="row">
     <div class="col-sm-12">
 
+    
+
         <div class="card">
             <form method="GET" action="{{ route('admin.orders') }}" class="mb-3">
 
@@ -159,6 +161,195 @@
                 </div>
 
             </form>
+            {{-- Order Statistics --}}
+<div class="row g-3 mb-4">
+
+    {{-- Total Orders --}}
+    <div class="col-xl-2 col-lg-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Total Orders
+                        </p>
+
+                        <h4 class="mb-0 fw-bold">
+                            {{ $totalOrders }}
+                        </h4>
+
+                        <small class="text-muted">
+                            All orders
+                        </small>
+                    </div>
+
+                    <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center"
+                         style="width: 50px; height: 50px;">
+                        <i class="fas fa-shopping-bag text-primary fs-5"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {{-- Pending --}}
+    <div class="col-xl-2 col-lg-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Pending
+                        </p>
+
+                        <h4 class="mb-0 fw-bold">
+                            {{ $pendingOrders }}
+                        </h4>
+
+                        <small class="text-warning">
+                            Waiting
+                        </small>
+                    </div>
+
+                    <div class="rounded-circle bg-warning-subtle d-flex align-items-center justify-content-center"
+                         style="width: 50px; height: 50px;">
+                        <i class="fas fa-clock text-warning fs-5"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {{-- Confirmed --}}
+    <div class="col-xl-2 col-lg-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Confirmed
+                        </p>
+
+                        <h4 class="mb-0 fw-bold">
+                            {{ $confirmedOrders }}
+                        </h4>
+
+                        <small class="text-primary">
+                            Confirmed
+                        </small>
+                    </div>
+
+                    <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center"
+                         style="width: 50px; height: 50px;">
+                        <i class="fas fa-check-circle text-primary fs-5"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {{-- Preparing --}}
+    <div class="col-xl-2 col-lg-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Preparing
+                        </p>
+
+                        <h4 class="mb-0 fw-bold">
+                            {{ $preparingOrders }}
+                        </h4>
+
+                        <small class="text-info">
+                            In kitchen
+                        </small>
+                    </div>
+
+                    <div class="rounded-circle bg-info-subtle d-flex align-items-center justify-content-center"
+                         style="width: 50px; height: 50px;">
+                        <i class="fas fa-utensils text-info fs-5"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {{-- Completed --}}
+    <div class="col-xl-2 col-lg-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Completed
+                        </p>
+
+                        <h4 class="mb-0 fw-bold">
+                            {{ $completedOrders }}
+                        </h4>
+
+                        <small class="text-success">
+                            Delivered
+                        </small>
+                    </div>
+
+                    <div class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center"
+                         style="width: 50px; height: 50px;">
+                        <i class="fas fa-check-double text-success fs-5"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {{-- Cancelled --}}
+    <div class="col-xl-2 col-lg-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Cancelled
+                        </p>
+
+                        <h4 class="mb-0 fw-bold">
+                            {{ $cancelledOrders }}
+                        </h4>
+
+                        <small class="text-danger">
+                            Cancelled
+                        </small>
+                    </div>
+
+                    <div class="rounded-circle bg-danger-subtle d-flex align-items-center justify-content-center"
+                         style="width: 50px; height: 50px;">
+                        <i class="fas fa-times-circle text-danger fs-5"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
 
             <div class="card-header d-flex justify-content-between flex-wrap">
 
