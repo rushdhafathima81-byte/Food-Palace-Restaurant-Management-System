@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\UserCategory; 
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,17 +17,16 @@ class UserManagementController extends Controller
      * Add new categories here in future — no migration needed
      * since `role` is already a flexible list on the users table.
      */
-    public static function roles(): array
-    {
-        return [
-            'super_admin'     => 'Super Admin',
-            'admin'           => 'Admin',
-            'waiter'          => 'Waiter',
-            'kitchen_staff'   => 'Kitchen Staff',
-            'delivery_person' => 'Delivery Boy',
-            'customer'        => 'Customer',
-        ];
+   public static function roles(bool $activeOnly = true): array
+{
+    $query = UserCategory::query();
+
+    if ($activeOnly) {
+        $query->active();
     }
+
+    return $query->pluck('name', 'slug')->toArray();
+}
 
     /**
      * List all users, filterable by category (role) and search.
@@ -56,7 +56,7 @@ class UserManagementController extends Controller
 
         $users = $query->latest()->paginate(10)->withQueryString();
 
-        $roles = self::roles();
+        $roles = self::roles(false);
 
         return view('dashboard.users.index', compact('users', 'roles'));
     }
