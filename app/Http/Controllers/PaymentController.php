@@ -44,10 +44,9 @@ class PaymentController extends Controller
         $pending = $orderService->pendingData();
 
         /*
-        | Order type can come from:
-        | 1. Pending checkout data
-        | 2. Session
-        | 3. URL query
+        |--------------------------------------------------------------------------
+        | Order Type
+        |--------------------------------------------------------------------------
         */
 
         $type = $pending['order_type']
@@ -130,17 +129,19 @@ class PaymentController extends Controller
         | Create Local Order
         |--------------------------------------------------------------------------
         |
-        | The order will remain pending until PayHere
-        | confirms the payment through notify().
+        | PayHere is an online payment method.
+        | orders.payment_method = online
+        | payments.payment_gateway = payhere
         |
         */
 
         $order = $orderService->createFromSession(
             $summaryService,
-            'payhere',
+            'online',
             'pending',
             'pending',
             [
+                'payment_method' => 'online',
                 'payment_gateway' => 'payhere',
                 'transaction_id' => $orderId,
                 'currency' => $currency,
@@ -290,7 +291,6 @@ class PaymentController extends Controller
                 */
 
                 if ($payment->order) {
-
                     $payment->order->update([
                         'payment_status' => 'paid',
                         'status' => 'confirmed',
@@ -314,7 +314,6 @@ class PaymentController extends Controller
                 )->first();
 
                 if ($order) {
-
                     $order->update([
                         'payment_status' => 'paid',
                         'status' => 'confirmed',
@@ -343,8 +342,8 @@ class PaymentController extends Controller
         | Get Local Order ID
         |--------------------------------------------------------------------------
         |
-        | Prefer the order_id from the query string (PayHere redirect),
-        | fall back to the session value stored during checkout.
+        | Prefer the order_id from the query string.
+        | Fall back to session value.
         |
         */
 

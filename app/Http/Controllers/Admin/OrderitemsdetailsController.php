@@ -75,9 +75,9 @@ class OrderitemsdetailsController extends Controller
             ->withQueryString();
 
 
-        return view('dashboard.orderitems.list', compact('orderItems'));
+        return view('dashboard.ordersitems.list', compact('orderItems'));
 
-        
+
 
     }
 }
