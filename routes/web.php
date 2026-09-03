@@ -8,6 +8,7 @@ use App\Http\Controllers\main\AboutController;
 use App\Http\Controllers\main\ContactController;
 use App\Http\Controllers\main\MenuController;
 use App\Http\Controllers\main\ProductdetailsController;
+use App\Http\Controllers\QrOrderController;
 
 // Mail
 use App\Http\Controllers\MailController;
@@ -424,6 +425,7 @@ Route::middleware(['auth'])
 */
 
 Route::middleware(['admin', 'prevent-back'])->group(function () {
+    });
 
     /*
     |--------------------------------------------------------------------------
@@ -612,7 +614,8 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::delete('/admin/user-categories/{category}', [UserCategoryController::class, 'destroy'])->name('admin.usercategories.destroy');
 
 
- 
+ Route::get('/admin/qr-sessions', [\App\Http\Controllers\Admin\QrSessionController::class, 'index'])->name('admin.qrsessions');
+Route::post('/admin/qr-sessions/{session}/confirm-cash', [\App\Http\Controllers\Admin\QrSessionController::class, 'confirmCash'])->name('admin.qrsessions.confirmCash');
 
     // Handle Paypal Payment Route 
     // Route::get('handle-payment', [PaypalController::class, 'handlePayment'])->name('make.payment');
@@ -620,7 +623,36 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     // Route::get('payment-failed', [PaypalController::class, 'paymentFailed'])->name('failed.payment');
 
 
-     
+     // QR TABLE MANAGEMENT
+Route::get('/admin/tables', [QrTableController::class, 'index'])
+    ->name('admin.tables.index');
+
+Route::get('/admin/tables/create', [QrTableController::class, 'create'])
+    ->name('admin.tables.create');
+
+Route::post('/admin/tables', [QrTableController::class, 'store'])
+    ->name('admin.tables.store');
+
+Route::get('/admin/tables/{table}/edit', [QrTableController::class, 'edit'])
+    ->name('admin.tables.edit');
+
+Route::put('/admin/tables/{table}', [QrTableController::class, 'update'])
+    ->name('admin.tables.update');
+
+Route::delete('/admin/tables/{table}', [QrTableController::class, 'destroy'])
+    ->name('admin.tables.destroy');
+
+    Route::get('/admin/tables/{table}/qr/download',
+    [QrTableController::class, 'downloadQr']
+)->name('admin.tables.qr.download');
+
+Route::get('/admin/qr-order-history',
+    [\App\Http\Controllers\Admin\QrOrderHistoryController::class, 'index']
+)->name('admin.qr.order.history');
+
+Route::get('/admin/qr-order-history/{order}/bill',
+    [\App\Http\Controllers\Admin\QrOrderHistoryController::class, 'bill']
+)->name('admin.qr.order.bill');
 
 
     /*
@@ -632,17 +664,23 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     |
     */
 
-    Route::prefix('admin/tables')->group(function () {
+    Route::get('/dine-in/table/{tableNumber}', [QrOrderController::class, 'checkIn'])->name('dinein.table.scan');
 
-        Route::get('/', [QrTableController::class, 'index'])->name('admin.tables.index');
-        Route::get('/admin/tables/create', [QrTableController::class, 'create'])->name('admin.tables.create');
-        Route::post('/admin/tables', [QrTableController::class, 'store'])->name('admin.tables.store');
-        Route::get('/{table}/qr/download', [QrTableController::class, 'downloadQr'])->name('admin.tables.qr.download');
-        Route::get('/admin/tables/{id}/edit', [QrTableController::class, 'edit'])->name('admin.tables.edit');
-        Route::put('/admin/tables/{id}', [QrTableController::class, 'update'])->name('admin.tables.update');
-        Route::delete('/admin/tables/{id}', [QrTableController::class, 'destroy'])->name('admin.tables.destroy');
-    });
+Route::prefix('qr')->name('qr.')->group(function () {
+    Route::get('/menu', [QrOrderController::class, 'menu'])->name('menu');
 
+    Route::post('/cart/add', [QrOrderController::class, 'addToCart'])->name('cart.add');
+    Route::post('/cart/update', [QrOrderController::class, 'updateCart'])->name('cart.update');
+    Route::post('/cart/remove', [QrOrderController::class, 'removeFromCart'])->name('cart.remove');
+
+    Route::post('/order', [QrOrderController::class, 'placeOrder'])->name('order.place');
+
+    Route::get('/bill', [QrOrderController::class, 'bill'])->name('bill');
+    Route::post('/pay/cash', [QrOrderController::class, 'payCash'])->name('pay.cash');
+
+    Route::get('/pay/stripe', [QrOrderController::class, 'payOnlineStripe'])->name('pay.stripe');
+    Route::get('/pay/stripe/success', [QrOrderController::class, 'stripeSuccess'])->name('pay.stripe.success');
+    Route::get('/pay/stripe/cancel', [QrOrderController::class, 'stripeCancel'])->name('pay.stripe.cancel');
 });
 
 
@@ -653,19 +691,4 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 */
 
 // 1. QR Scan
-Route::get('/dine-in/table/{tableNumber}', [QrDineInController::class, 'handleScan'])->name('dinein.table.scan');
-
-//SMS LenZ Test Route
-// use App\Services\SmsService;
-
-//     Route::get('/test-sms', function (SmsService $smsService) {
-
-//         $sent = $smsService->send(
-//             '+94757858905',
-//             'Food Palace test SMS. Your SMS integration is working!'
-//         );
-
-//         return $sent
-//             ? 'SMS sent successfully!'
-//             : 'SMS sending failed!';
-//     });
+// Route::get('/dine-in/table/{tableNumber}', [QrDineInController::class, 'handleScan'])->name('dinein.table.scan');
