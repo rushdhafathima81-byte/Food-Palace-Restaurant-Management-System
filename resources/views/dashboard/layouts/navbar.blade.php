@@ -57,25 +57,7 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
               <ul class="mb-2 navbar-nav ms-auto align-items-center navbar-list mb-lg-0">
                 
-                <li class="nav-item dropdown">
-                    <a href="#" class="search-toggle nav-link" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <img src="../assets/images/Flag/flag001.png" class="img-fluid rounded-circle" alt="user" style="height: 30px; min-width: 30px; width: 30px;">
-                    <span class="bg-primary"></span>
-                    </a>
-                    <div class="p-0 sub-drop dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
-                        <div class="m-0 border-0 shadow-none card">
-                            <div class="p-0 ">
-                                <ul class="p-0 list-group list-group-flush">
-                                    <li class="iq-sub-card list-group-item"><a class="p-0" href="#"><img src="../assets/images/Flag/flag-03.png" alt="img-flaf" class="img-fluid me-2" style="width: 15px;height: 15px;min-width: 15px;"/>Spanish</a></li>
-                                    <li class="iq-sub-card list-group-item"><a class="p-0" href="#"><img src="../assets/images/Flag/flag-04.png" alt="img-flaf" class="img-fluid me-2" style="width: 15px;height: 15px;min-width: 15px;"/>Italian</a></li>
-                                    <li class="iq-sub-card list-group-item"><a class="p-0" href="#"><img src="../assets/images/Flag/flag-02.png" alt="img-flaf" class="img-fluid me-2" style="width: 15px;height: 15px;min-width: 15px;"/>French</a></li>
-                                    <li class="iq-sub-card list-group-item"><a class="p-0" href="#"><img src="../assets/images/Flag/flag-05.png" alt="img-flaf" class="img-fluid me-2" style="width: 15px;height: 15px;min-width: 15px;"/>German</a></li>
-                                    <li class="iq-sub-card list-group-item"><a class="p-0" href="#"><img src="../assets/images/Flag/flag-06.png" alt="img-flaf" class="img-fluid me-2" style="width: 15px;height: 15px;min-width: 15px;"/>Japanese</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </li>
+                <!-- Notification -->
                 <li class="nav-item dropdown">
                   <a href="#"  class="nav-link" id="notification-drop" data-bs-toggle="dropdown" >
                       <svg class="icon-24" width="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -104,44 +86,7 @@
                                   </div>
                               </div>
                             </a>
-                            <a href="#" class="iq-sub-card">
-                              <div class="d-flex align-items-center">
-                                  <div class="">
-                                    <img class="p-1 avatar-40 rounded-pill bg-soft-primary" src="../assets/images/shapes/02.png" alt="">
-                                  </div>
-                                  <div class="ms-3 w-100">
-                                    <h6 class="mb-0 ">New customer is join</h6>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <p class="mb-0">Cyst Bni</p>
-                                        <small class="float-end font-size-12">5 days ago</small>
-                                    </div>
-                                  </div>
-                              </div>
-                            </a>
-                            <a href="#" class="iq-sub-card">
-                              <div class="d-flex align-items-center">
-                                  <img class="p-1 avatar-40 rounded-pill bg-soft-primary" src="../assets/images/shapes/03.png" alt="">
-                                  <div class="ms-3 w-100">
-                                    <h6 class="mb-0 ">Two customer is left</h6>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <p class="mb-0">Cyst Bni</p>
-                                        <small class="float-end font-size-12">2 days ago</small>
-                                    </div>
-                                  </div>
-                              </div>
-                            </a>
-                            <a href="#" class="iq-sub-card">
-                              <div class="d-flex align-items-center">
-                                  <img class="p-1 avatar-40 rounded-pill bg-soft-primary" src="../assets/images/shapes/04.png" alt="">
-                                  <div class="w-100 ms-3">
-                                    <h6 class="mb-0 ">New Mail from Fenny</h6>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <p class="mb-0">Cyst Bni</p>
-                                        <small class="float-end font-size-12">3 days ago</small>
-                                    </div>
-                                  </div>
-                              </div>
-                            </a>
+                            
                         </div>
                       </div>
                   </div>
@@ -173,67 +118,27 @@
                                   </div>
                               </div>
                             </a>
-                            <a href="#" class="iq-sub-card">
-                              <div class="d-flex align-items-center">
-                                  <div class="">
-                                    <img class="p-1 avatar-40 rounded-pill bg-soft-primary" src="../assets/images/shapes/02.png" alt="">
-                                  </div>
-                                  <div class="ms-3">
-                                    <h6 class="mb-0 ">Lorem Ipsum Watson</h6>
-                                    <small class="float-start font-size-12">20 Apr</small>
-                                  </div>
-                              </div>
-                            </a>
-                            <a href="#" class="iq-sub-card">
-                              <div class="d-flex align-items-center">
-                                  <div class="">
-                                    <img class="p-1 avatar-40 rounded-pill bg-soft-primary" src="../assets/images/shapes/03.png" alt="">
-                                  </div>
-                                  <div class="ms-3">
-                                    <h6 class="mb-0 ">Why do we use it?</h6>
-                                    <small class="float-start font-size-12">30 Jun</small>
-                                  </div>
-                              </div>
-                            </a>
-                            <a href="#" class="iq-sub-card">
-                              <div class="d-flex align-items-center">
-                                  <div class="">
-                                    <img class="p-1 avatar-40 rounded-pill bg-soft-primary" src="../assets/images/shapes/04.png" alt="">
-                                  </div>
-                                  <div class="ms-3">
-                                    <h6 class="mb-0 ">Variations Passages</h6>
-                                    <small class="float-start font-size-12">12 Sep</small>
-                                  </div>
-                              </div>
-                            </a>
-                            <a href="#" class="iq-sub-card">
-                              <div class="d-flex align-items-center">
-                                  <div class="">
-                                    <img class="p-1 avatar-40 rounded-pill bg-soft-primary" src="../assets/images/shapes/05.png" alt="">
-                                  </div>
-                                  <div class="ms-3">
-                                    <h6 class="mb-0 ">Lorem Ipsum generators</h6>
-                                    <small class="float-start font-size-12">5 Dec</small>
-                                  </div>
-                              </div>
-                            </a>
+                            
                         </div>
                       </div>
                   </div>
                 </li>
                 <li class="nav-item dropdown">
                   <a class="py-0 nav-link d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="../assets/images/avatars/01.png" alt="User-Profile" class="theme-color-default-img img-fluid avatar avatar-50 avatar-rounded">
-                    <img src="../assets/images/avatars/avtar_1.png" alt="User-Profile" class="theme-color-purple-img img-fluid avatar avatar-50 avatar-rounded">
+                    <img src="{{ auth()->user()->profile_picture ? asset('storage/' . auth()->user()->profile_picture) : asset('assets/images/avatars/01.png') }}"
+                          alt="Profile"
+                          class="img-fluid avatar avatar-50 avatar-rounded">
+                    <!-- <img src="{{ optional(auth()->user())->profile_picture }}" alt="User-Profile" class="theme-color-default-img img-fluid avatar avatar-50 avatar-rounded"> -->
+                    <!-- <img src="../assets/images/avatars/avtar_1.png" alt="User-Profile" class="theme-color-purple-img img-fluid avatar avatar-50 avatar-rounded">
                     <img src="../assets/images/avatars/avtar_2.png" alt="User-Profile" class="theme-color-blue-img img-fluid avatar avatar-50 avatar-rounded">
                     <img src="../assets/images/avatars/avtar_4.png" alt="User-Profile" class="theme-color-green-img img-fluid avatar avatar-50 avatar-rounded">
                     <img src="../assets/images/avatars/avtar_5.png" alt="User-Profile" class="theme-color-yellow-img img-fluid avatar avatar-50 avatar-rounded">
-                    <img src="../assets/images/avatars/avtar_3.png" alt="User-Profile" class="theme-color-pink-img img-fluid avatar avatar-50 avatar-rounded">
+                    <img src="../assets/images/avatars/avtar_3.png" alt="User-Profile" class="theme-color-pink-img img-fluid avatar avatar-50 avatar-rounded"> -->
                     <div class="caption ms-3 d-none d-md-block ">
-                        <h6 class="mb-0 caption-title">Austin Robertson</h6>
-                        <p class="mb-0 caption-sub-title">Marketing Administrator</p>
+                        <h6 class="mb-0 caption-title">{{ optional(auth()->user())->full_name }}</h6>
+                        <p class="mb-0 caption-sub-title">{{ optional(auth()->user())->role }}</p>
                     </div>
-                  </a>
+                    
                   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                     <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
                     <li><a class="dropdown-item" href="../dashboard/app/user-privacy-setting.html">Privacy Setting</a></li>
@@ -259,8 +164,11 @@
                       <div class="col-md-12">
                           <div class="flex-wrap d-flex justify-content-between align-items-center">
                               <div>
-                                  <h1>Hello Devs!</h1>
-                                  <p>We are on a mission to help developers like you build successful projects for FREE.</p>
+                                  <h1>Hello {{ optional(auth()->user())->full_name }}👋</h1>
+                                  <!-- <h1>Hello, {{ auth()->user()->first_name ?? auth()->user()->name }} 👋</h1> -->
+                                  <p>Welcome back to Food Palace Admin Dashboard.
+                                    <!-- <br>Here's what's happening with your restaurant today. -->
+                                  </p>
                               </div>
                               <div>
                                   <a href="" class="btn btn-link btn-soft-light">
@@ -270,6 +178,10 @@
                                       </svg>
                                       Announcements
                                   </a>
+                              </div>
+                              <div class="text-end">
+                                  <div class="text-white fw-semibold" id="currentDate"></div>
+                                  <div class="text-white opacity-75 small" id="currentTime"></div>
                               </div>
                           </div>
                       </div>
@@ -287,4 +199,29 @@
         <!--Nav End-->
       @endif  
     </div>
-</main>    
+</main>   
+
+<script>
+    function updateDateTime() {
+        const now = new Date();
+
+        document.getElementById('currentDate').textContent =
+            now.toLocaleDateString('en-US', {
+                weekday: 'long',
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+
+        document.getElementById('currentTime').textContent =
+            now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+    }
+
+    updateDateTime();
+
+    setInterval(updateDateTime, 1000);
+</script>
