@@ -10,8 +10,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- PayHere -->
-    <script src="https://www.payhere.lk/lib/payhere.js"></script>
-</head>
+<script src="https://www.payhere.lk/lib/payhere-2.0.js"></script></head>
 
 <body class="min-h-screen bg-gradient-to-br from-orange-100 via-white to-red-100">
 
@@ -318,46 +317,43 @@
         // Start Payment
         function pay() {
 
-    var payment = {
+   var payment = {
 
-        sandbox: true,
+    sandbox: @json($sandbox),
 
-        merchant_id: "{{ $merchant_id }}",
+    merchant_id: "{{ $merchant_id }}",
 
-        return_url:
-            "{{ route('payment.success', ['order_id' => $order_id]) }}",
+    return_url: "{{ route('payment.success', ['order_id' => $order_id]) }}",
 
-        cancel_url:
-            "{{ route('payment.cancel', ['order_id' => $order_id]) }}",
+    cancel_url: "{{ route('payment.cancel', ['order_id' => $order_id]) }}",
 
-        notify_url:
-            "{{ route('payhere.notify') }}",
+    notify_url: "{{ $notify_url }}",
+    
+    order_id: "{{ $order_id }}",
 
-        order_id: "{{ $order_id }}",
+    items: "Restaurant Order",
 
-        items: "Restaurant Order",
+    amount: "{{ $amount }}",
 
-        amount: "{{ $amount }}",
+    currency: "{{ $currency }}",
 
-        currency: "{{ $currency }}",
+    hash: "{{ $hash }}",
 
-        hash: "{{ $hash }}",
+    first_name: "{{ $user->first_name ?? 'Customer' }}",
 
-        first_name: "Saman",
+    last_name: "{{ $user->last_name ?? 'User' }}",
 
-        last_name: "Perera",
+    email: "{{ $user->email ?? 'customer@example.com' }}",
 
-        email: "samanp@gmail.com",
+    phone: "{{ $user->phone_number ?? '0771234567' }}",
 
-        phone: "0771234567",
+    address: "No.1, Galle Road",
 
-        address: "No.1, Galle Road",
+    city: "Colombo",
 
-        city: "Colombo",
+    country: "Sri Lanka"
 
-        country: "Sri Lanka",
-
-    };
+};
 
     payhere.startPayment(payment);
 
