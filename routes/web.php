@@ -179,7 +179,6 @@ Route::get('/order/success', function () {
 |--------------------------------------------------------------------------
 */
 
-Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 
 //PROFILE ROUTES
 Route::middleware('auth')->group(function () {
@@ -428,7 +427,7 @@ Route::middleware(['auth'])
 */
 
 Route::middleware(['admin', 'prevent-back'])->group(function () {
-    });
+   
 
     /*
     |--------------------------------------------------------------------------
@@ -438,7 +437,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
-
+ });
     /*
     |--------------------------------------------------------------------------
     | HOME HERO
