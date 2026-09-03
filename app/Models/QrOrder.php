@@ -18,4 +18,5 @@ class QrOrder extends Model
     {
         return $this->hasMany(QrOrderItem::class, 'qr_order_id');
     }
+    
 }

@@ -1,12 +1,21 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\MenuItem;
 
 class QrOrderItem extends Model
 {
     protected $table = 'qr_order_items';
-    protected $guarded = [];
+
+    protected $fillable = [
+        'qr_order_id',
+        'product_id',
+        'quantity',
+        'unit_price',
+        'total_price',
+    ];
 
     public function order()
     {
@@ -15,6 +24,6 @@ class QrOrderItem extends Model
 
     public function product()
     {
-        return $this->belongsTo(Product::class, 'product_id');
+        return $this->belongsTo(MenuItem::class, 'product_id');
     }
 }
