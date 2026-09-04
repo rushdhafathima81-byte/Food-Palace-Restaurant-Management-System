@@ -69,6 +69,8 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Admin\UserCategoryController;
 
+use App\Http\Controllers\Dashboard\SmsLenzSettingController;
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/settings/sms', [SettingsController::class, 'edit'])
         ->name('admin.settings.sms');
@@ -600,6 +602,12 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
     //bill generation
     Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
+
+    //smslenz settings
+    Route::get('/admin/smslenz-settings', [SmsLenzSettingController::class, 'index'])->name('admin.smslenz.settings');
+
+    Route::put('/admin/smslenz-settings', [SmsLenzSettingController::class, 'update'])->name('admin.smslenz.settings.update');
+    Route::post('/admin/smslenz-settings/test', [SmsLenzSettingController::class, 'sendTestSms'])->name('admin.smslenz.settings.test');
 
 
     Route::get('/admin/users', [UserManagementController::class, 'index'])->name('admin.users');
