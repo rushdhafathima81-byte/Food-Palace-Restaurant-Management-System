@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 
 class QrSessionController extends Controller
 {
+
+
+    //show dining session page
     public function index()
     {
         $sessions = QrSession::with(['table', 'orders.items.product'])
@@ -19,6 +22,8 @@ class QrSessionController extends Controller
         return view('dashboard.qrsessions.index', compact('sessions'));
     }
 
+    //used when the customer chooses Cash as the payment method. It allows the restaurant 
+    //admin/staff to confirm that they have received the cash payment
     public function confirmCash(QrSession $session, QrOrderController $qrOrderController)
     {
         if ($session->payment_status !== 'pending_cash') {
