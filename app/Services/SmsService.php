@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Order;
+use App\Models\SmsLenzSetting;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -13,30 +14,43 @@ class SmsService
      */
     public function send(string $phone, string $message): bool
     {
-        if (!config('services.sms_lenz.enabled')) {
+        // Get SMSlenz settings from database
+        $settings = SmsLenzSetting::first();
+
+        // SMSlenz settings not configured
+        if (!$settings) {
+            Log::warning('SMSlenz settings not found.');
+
+            return false;
+        }
+
+        // SMSlenz is disabled
+        if (!$settings->enabled) {
             Log::warning('SMSlenz is disabled.');
 
             return false;
         }
 
+        // Format phone number
         $phone = $this->formatPhoneNumber($phone);
 
         try {
+
             $response = Http::post(
                 'https://smslenz.lk/api/send-sms',
                 [
-                    'user_id' => config('services.sms_lenz.user_id'),
-                    'api_key' => config('services.sms_lenz.api_key'),
-                    'sender_id' => config('services.sms_lenz.sender_id'),
-                    'contact' => $phone,
-                    'message' => $message,
+                    'user_id'   => $settings->user_id,
+                    'api_key'   => $settings->api_key,
+                    'sender_id' => $settings->sender_id,
+                    'contact'   => $phone,
+                    'message'   => $message,
                 ]
             );
 
             Log::info('SMSlenz response', [
-                'phone' => $phone,
+                'phone'  => $phone,
                 'status' => $response->status(),
-                'body' => $response->body(),
+                'body'   => $response->body(),
             ]);
 
             return $response->successful();
@@ -44,7 +58,7 @@ class SmsService
         } catch (\Throwable $e) {
 
             Log::error('SMSlenz error', [
-                'phone' => $phone,
+                'phone'   => $phone,
                 'message' => $e->getMessage(),
             ]);
 
@@ -54,8 +68,6 @@ class SmsService
 
     /**
      * Send order confirmation SMS.
-     *
-     * Used when payment is successfully confirmed.
      */
     public function sendOrderConfirmation(Order $order): bool
     {
@@ -63,10 +75,13 @@ class SmsService
             return false;
         }
 
+        $paymentMethod = $order->payment?->payment_method ?? 'N/A';
+
         $message =
             "Food Palace: Your order #{$order->id} has been received. " .
-            "Total: LKR " . number_format($order->total, 2) . ".";
-            "Payment Method: {$order->payment->payment_method}. Thank you for ordering with us!";
+            "Total: LKR " . number_format($order->total, 2) . ". " .
+            "Payment Method: {$paymentMethod}. " .
+            "Thank you for ordering with us!";
 
         return $this->send(
             $order->phone_number,
@@ -76,8 +91,6 @@ class SmsService
 
     /**
      * Send payment failed SMS.
-     *
-     * Used when admin marks a payment as failed.
      */
     public function sendPaymentFailed(Order $order): bool
     {
@@ -103,6 +116,7 @@ class SmsService
         Order $order,
         string $status
     ): bool {
+
         if (empty($order->phone_number)) {
             return false;
         }
@@ -124,7 +138,7 @@ class SmsService
             default => null,
         };
 
-        // Do not send SMS for statuses without a message.
+        // Do not send SMS for unsupported statuses
         if (!$message) {
             return false;
         }
@@ -137,15 +151,14 @@ class SmsService
 
     /**
      * Convert Sri Lankan phone numbers to +94 format.
-     *
-     * Examples:
-     * 0751234567  → +94751234567
-     * 94751234567 → +94751234567
-     * +94751234567 → +94751234567
      */
     private function formatPhoneNumber(string $phone): string
     {
         $phone = preg_replace('/[\s\-]/', '', $phone);
+
+        if (str_starts_with($phone, '+94')) {
+            return $phone;
+        }
 
         if (str_starts_with($phone, '0')) {
             return '+94' . substr($phone, 1);
@@ -153,10 +166,6 @@ class SmsService
 
         if (str_starts_with($phone, '94')) {
             return '+' . $phone;
-        }
-
-        if (str_starts_with($phone, '+94')) {
-            return $phone;
         }
 
         return $phone;

@@ -1181,7 +1181,17 @@
                                 <span class="item-name">SMS Setting</span>
                             </a>
                         </li>
-                        
+                        <li class="nav-item">
+                            <a href="{{ route('admin.smslenz.settings') }}"
+                            class="nav-link {{ request()->routeIs('admin.smslenz.*') ? 'active' : '' }}">
+
+                                <i class="bi bi-chat-left-text me-2"></i>
+
+                                <span>SMSlenz Settings</span>
+
+                            </a>
+                        </li>
+                                                
                         
                         
                         
