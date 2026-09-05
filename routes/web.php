@@ -27,7 +27,7 @@ use App\Http\Controllers\PaypalController;
 
 // Admin Controllers
 
-use App\Http\Controllers\Admin\TableController;
+
 use App\Http\Controllers\Admin\PaymentGatewaySettingController;
 
 
