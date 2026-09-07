@@ -1148,6 +1148,17 @@
                             </a>
                         </li>
                         <!-- <li class="nav-item">
+                        <li class="nav-item">
+                            <a href="{{ route('admin.textlk.settings') }}"
+                            class="nav-link {{ request()->routeIs('admin.textlk.*') ? 'active' : '' }}">
+
+                                <i class="bi bi-chat-left-text me-2"></i>
+
+                                <span>Text.lk Settings</span>
+
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="{{ route('admin.smslenz.settings') }}"
                             class="nav-link {{ request()->routeIs('admin.smslenz.*') ? 'active' : '' }}">
 
