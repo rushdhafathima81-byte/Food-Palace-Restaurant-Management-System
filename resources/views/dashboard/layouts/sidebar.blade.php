@@ -476,7 +476,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/dashboard') }}">
+                            <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ url('/dashboard') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -515,7 +515,7 @@
                         </a>
                     </li> -->
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="collapse" href="#sidebar-widget" role="button" aria-expanded="false" aria-controls="sidebar-widget">
+                        <a class="nav-link " data-bs-toggle="collapse" href="#sidebar-widget" role="button" aria-expanded="{{ request()->routeIs('homehero.list') || request()->routeIs('services.list')|| request()->routeIs('testimonial.list') ? 'true' : 'false' }}" aria-controls="sidebar-widget">
                             <i class="icon">
                                 <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path opacity="0.4" d="M21.25 13.4764C20.429 13.4764 19.761 12.8145 19.761 12.001C19.761 11.1865 20.429 10.5246 21.25 10.5246C21.449 10.5246 21.64 10.4463 21.78 10.3076C21.921 10.1679 22 9.97864 22 9.78146L21.999 7.10415C21.999 4.84102 20.14 3 17.856 3H6.144C3.86 3 2.001 4.84102 2.001 7.10415L2 9.86766C2 10.0648 2.079 10.2541 2.22 10.3938C2.36 10.5325 2.551 10.6108 2.75 10.6108C3.599 10.6108 4.239 11.2083 4.239 12.001C4.239 12.8145 3.571 13.4764 2.75 13.4764C2.336 13.4764 2 13.8093 2 14.2195V16.8949C2 19.158 3.858 21 6.143 21H17.857C20.142 21 22 19.158 22 16.8949V14.2195C22 13.8093 21.664 13.4764 21.25 13.4764Z" fill="currentColor"></path>
@@ -532,7 +532,7 @@
                         </a>
                         <ul class="sub-nav collapse" id="sidebar-widget" data-bs-parent="#sidebar-menu">
                             <li class="nav-item">
-                                <a class="nav-link " href="{{ url('/homehero/list') }}">
+                                <a class="nav-link {{ request()->routeIs('homehero.list') ? 'active' : '' }}" href="{{ url('/homehero/list') }}">
                                     <i class="icon">
                                         <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
                                             <g>
@@ -546,7 +546,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/widget/widgetchart.html">
+                                <a class="nav-link" href="../dashboard/widget/widgetchart.html">
                                     <i class="icon">
                                         <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
                                             <g>
@@ -559,7 +559,7 @@
                                 </a>
                             </li>
                              <li class="nav-item">
-                                <a class="nav-link " href="{{ url('/services/list') }}">
+                                <a class="nav-link {{ request()->routeIs('services.list') ? 'active' : '' }}" href="{{ url('/services/list') }}">
                                     <i class="icon">
                                         <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
                                             <g>
@@ -573,7 +573,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link " href="{{ url('/testimonial/list') }}">
+                                <a class="nav-link {{ request()->routeIs('testimonial.list') ? 'active' : '' }}" href="{{ url('/testimonial/list') }}">
                                     <i class="icon">
                                         <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
                                             <g>
@@ -603,7 +603,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link "  href="{{ url('/about/list') }}">
+                        <a class="nav-link {{ request()->routeIs('about.list') ? 'active' : '' }}"  href="{{ url('/about/list') }}">
                             <i class="icon">
                             <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M7.7688 8.71387H16.2312C18.5886 8.71387 20.5 10.5831 20.5 12.8885V17.8254C20.5 20.1308 18.5886 22 16.2312 22H7.7688C5.41136 22 3.5 20.1308 3.5 17.8254V12.8885C3.5 10.5831 5.41136 8.71387 7.7688 8.71387ZM11.9949 17.3295C12.4928 17.3295 12.8891 16.9419 12.8891 16.455V14.2489C12.8891 13.772 12.4928 13.3844 11.9949 13.3844C11.5072 13.3844 11.1109 13.772 11.1109 14.2489V16.455C11.1109 16.9419 11.5072 17.3295 11.9949 17.3295Z" fill="currentColor"></path>
@@ -619,7 +619,7 @@
 
 
                     <li class="nav-item">
-                        <a class="nav-link "  href="{{ url('/contact/list') }}">
+                        <a class="nav-link {{ request()->routeIs('contact.list') ? 'active' : '' }} "  href="{{ url('/contact/list') }}">
                             <i class="icon">
                             <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M7.7688 8.71387H16.2312C18.5886 8.71387 20.5 10.5831 20.5 12.8885V17.8254C20.5 20.1308 18.5886 22 16.2312 22H7.7688C5.41136 22 3.5 20.1308 3.5 17.8254V12.8885C3.5 10.5831 5.41136 8.71387 7.7688 8.71387ZM11.9949 17.3295C12.4928 17.3295 12.8891 16.9419 12.8891 16.455V14.2489C12.8891 13.772 12.4928 13.3844 11.9949 13.3844C11.5072 13.3844 11.1109 13.772 11.1109 14.2489V16.455C11.1109 16.9419 11.5072 17.3295 11.9949 17.3295Z" fill="currentColor"></path>
@@ -641,7 +641,7 @@
 </li>
 
 <li class="nav-item">
-    <a class="nav-link" href="{{ url('/admin/users') }}">
+    <a class="nav-link {{ request()->routeIs('admin.users') ? 'active' : '' }}" href="{{ url('/admin/users') }}">
         <i class="icon">
             <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -663,7 +663,7 @@
                         </a>
                     </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/categories/list') }}">
+                            <a class="nav-link {{ request()->routeIs('categories.list') ? 'active' : '' }}" href="{{ url('/categories/list') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -686,7 +686,7 @@
                         </li>
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/menuitem/list') }}">
+                            <a class="nav-link {{ request()->routeIs('menuitem.list') ? 'active' : '' }}" href="{{ url('/menuitem/list') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -703,7 +703,7 @@
                         </li>
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/menuhero/list') }}">
+                            <a class="nav-link {{ request()->routeIs('menuhero.list') ? 'active' : '' }}" href="{{ url('/menuhero/list') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -723,7 +723,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/specialoffers/list') }}">
+                            <a class="nav-link {{ request()->routeIs('specialoffers.list') ? 'active' : '' }}" href="{{ url('/specialoffers/list') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -740,7 +740,7 @@
                         </li>
                         <li class="nav-item">
                             
-                            <a class="nav-link" href="{{ url('/combomeals/list') }}">
+                            <a class="nav-link {{ request()->routeIs('combomeals.list') ? 'active' : '' }}" href="{{ url('/combomeals/list') }}">
                                 <i class="icon">
                                         <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
@@ -772,7 +772,7 @@
                     </li>  
                     
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('/admin/orders') }}">
+                        <a class="nav-link {{ request()->routeIs('admin.orders') ? 'active' : '' }}" href="{{ url('/admin/orders') }}">
                             <i class="icon">
                                 <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -795,7 +795,7 @@
 
                     <li class="nav-item">
 
-                            <a class="nav-link" href="{{ url('/admin/ordersitems') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.ordersitems') ? 'active' : '' }}" href="{{ url('/admin/ordersitems') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -817,7 +817,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('/admin/payments') }}">
+                        <a class="nav-link {{ request()->routeIs('admin.payments') ? 'active' : '' }}" href="{{ url('/admin/payments') }}">
                             <i class="icon">
                                 <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -853,7 +853,7 @@
 
 
                      <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.tables.index') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.tables.index') ? 'active' : '' }}" href="{{ route('admin.tables.index') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -876,7 +876,7 @@
                         </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/admin/qr-sessions') }}">
+                    <a class="nav-link {{ request()->routeIs('admin.qr-sessions') ? 'active' : '' }}" href="{{ url('/admin/qr-sessions') }}">
                         <i class="icon">
                             <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M3 5C3 3.89543 3.89543 3 5 3H9C10.1046 3 11 3.89543 11 5V9C11 10.1046 10.1046 11 9 11H5C3.89543 11 3 10.1046 3 9V5Z" fill="currentColor" opacity="0.4"/>
@@ -888,7 +888,7 @@
                 </li>
 
                     <li class="nav-item">
-                    <a class="nav-link" href="{{ route('admin.qr.order.history') }}">
+                    <a class="nav-link {{ request()->routeIs('admin.qr.order.history') ? 'active' : '' }}" href="{{ route('admin.qr.order.history') }}">
                         <i class="icon">
                             <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M3 5C3 3.89543 3.89543 3 5 3H9C10.1046 3 11 3.89543 11 5V9C11 10.1046 10.1046 11 9 11H5C3.89543 11 3 10.1046 3 9V5Z" fill="currentColor" opacity="0.4"/>
@@ -898,215 +898,7 @@
                         <span class="item-name"> QR Order History</span>
                     </a>
                 </li>
-
-
-                
-
-
-
                         
-                    
-                    <!-- <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="collapse" href="#sidebar-maps" role="button" aria-expanded="false" aria-controls="sidebar-maps">
-                            <i class="icon">
-                                <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.53162 2.93677C10.7165 1.66727 13.402 1.68946 15.5664 2.99489C17.7095 4.32691 19.012 6.70418 18.9998 9.26144C18.95 11.8019 17.5533 14.19 15.8075 16.0361C14.7998 17.1064 13.6726 18.0528 12.4488 18.856C12.3228 18.9289 12.1848 18.9777 12.0415 19C11.9036 18.9941 11.7693 18.9534 11.6508 18.8814C9.78243 17.6746 8.14334 16.134 6.81233 14.334C5.69859 12.8314 5.06584 11.016 5 9.13442C4.99856 6.57225 6.34677 4.20627 8.53162 2.93677ZM9.79416 10.1948C10.1617 11.1008 11.0292 11.6918 11.9916 11.6918C12.6221 11.6964 13.2282 11.4438 13.6748 10.9905C14.1214 10.5371 14.3715 9.92064 14.3692 9.27838C14.3726 8.29804 13.7955 7.41231 12.9073 7.03477C12.0191 6.65723 10.995 6.86235 10.3133 7.55435C9.63159 8.24635 9.42664 9.28872 9.79416 10.1948Z" fill="currentColor"></path>
-                                    <ellipse opacity="0.4" cx="12" cy="21" rx="5" ry="1" fill="currentColor"></ellipse>
-                                </svg>
-                            </i>
-                            <span class="item-name">Maps</span>
-                            <i class="right-icon">
-                                <svg class="icon-18" xmlns="http://www.w3.org/2000/svg" width="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </i>
-                        </a>
-                        <ul class="sub-nav collapse" id="sidebar-maps" data-bs-parent="#sidebar-menu">
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/maps/google.html">
-                                    <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> G </i>
-                                    <span class="item-name">Google</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/maps/vector.html">
-                                   <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> V </i>
-                                    <span class="item-name">Vector</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li> -->
-                    <!-- <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="collapse" href="#sidebar-form" role="button" aria-expanded="false" aria-controls="sidebar-form">
-                            <i class="icon">
-                                <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path opacity="0.4" d="M16.191 2H7.81C4.77 2 3 3.78 3 6.83V17.16C3 20.26 4.77 22 7.81 22H16.191C19.28 22 21 20.26 21 17.16V6.83C21 3.78 19.28 2 16.191 2Z" fill="currentColor"></path>
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.07996 6.6499V6.6599C7.64896 6.6599 7.29996 7.0099 7.29996 7.4399C7.29996 7.8699 7.64896 8.2199 8.07996 8.2199H11.069C11.5 8.2199 11.85 7.8699 11.85 7.4289C11.85 6.9999 11.5 6.6499 11.069 6.6499H8.07996ZM15.92 12.7399H8.07996C7.64896 12.7399 7.29996 12.3899 7.29996 11.9599C7.29996 11.5299 7.64896 11.1789 8.07996 11.1789H15.92C16.35 11.1789 16.7 11.5299 16.7 11.9599C16.7 12.3899 16.35 12.7399 15.92 12.7399ZM15.92 17.3099H8.07996C7.77996 17.3499 7.48996 17.1999 7.32996 16.9499C7.16996 16.6899 7.16996 16.3599 7.32996 16.1099C7.48996 15.8499 7.77996 15.7099 8.07996 15.7399H15.92C16.319 15.7799 16.62 16.1199 16.62 16.5299C16.62 16.9289 16.319 17.2699 15.92 17.3099Z" fill="currentColor"></path>
-                                </svg>
-                            </i>
-                            <span class="item-name">Form</span>
-                            <i class="right-icon">
-                                <svg class="icon-18" xmlns="http://www.w3.org/2000/svg" width="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </i>
-                        </a>
-                        <ul class="sub-nav collapse" id="sidebar-form" data-bs-parent="#sidebar-menu">
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/form/form-element.html">
-                                   <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                   <i class="sidenav-mini-icon"> E </i>
-                                   <span class="item-name">Elements</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/form/form-wizard.html">
-                                    <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> W </i>
-                                    <span class="item-name">Wizard</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/form/form-validation.html">
-                                    <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> V </i>
-                                    <span class="item-name">Validation</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li> -->
-                    <!-- <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="collapse" href="#sidebar-table" role="button" aria-expanded="false" aria-controls="sidebar-table">
-                            <i class="icon">
-                                <svg class="icon-20" xmlns="http://www.w3.org/2000/svg" width="20"  viewBox="0 0 24 24" fill="none">
-                                    <path d="M2 5C2 4.44772 2.44772 4 3 4H8.66667H21C21.5523 4 22 4.44772 22 5V8H15.3333H8.66667H2V5Z" fill="currentColor" stroke="currentColor"/>
-                                    <path d="M6 8H2V11M6 8V20M6 8H14M6 20H3C2.44772 20 2 19.5523 2 19V11M6 20H14M14 8H22V11M14 8V20M14 20H21C21.5523 20 22 19.5523 22 19V11M2 11H22M2 14H22M2 17H22M10 8V20M18 8V20" stroke="currentColor"/>
-                                </svg>
-                            </i>
-                            <span class="item-name">Table</span>
-                            <i class="right-icon">
-                                <svg class="icon-18" xmlns="http://www.w3.org/2000/svg" width="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </i>
-                        </a>
-                        <ul class="sub-nav collapse" id="sidebar-table" data-bs-parent="#sidebar-menu">
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/table/bootstrap-table.html">
-                                    <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> B </i>
-                                    <span class="item-name">Bootstrap Table</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/table/table-data.html">
-                                   <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                   <i class="sidenav-mini-icon"> D </i>
-                                   <span class="item-name">Datatable</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li> -->
-                    <!-- <li class="nav-item mb-5">
-                        <a class="nav-link" data-bs-toggle="collapse" href="#sidebar-icons" role="button" aria-expanded="false" aria-controls="sidebar-icons">
-                            <i class="icon">
-                                <svg class="icon-20" xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M8 10.5378C8 9.43327 8.89543 8.53784 10 8.53784H11.3333C12.4379 8.53784 13.3333 9.43327 13.3333 10.5378V19.8285C13.3333 20.9331 14.2288 21.8285 15.3333 21.8285H16C16 21.8285 12.7624 23.323 10.6667 22.9361C10.1372 22.8384 9.52234 22.5913 9.01654 22.3553C8.37357 22.0553 8 21.3927 8 20.6832V10.5378Z" fill="currentColor"/>
-                                    <rect opacity="0.4" x="8" y="1" width="5" height="5" rx="2.5" fill="currentColor"/>
-                                </svg>
-                            </i>
-                            <span class="item-name">Icons</span>
-                            <i class="right-icon">
-                                <svg class="icon-18" xmlns="http://www.w3.org/2000/svg" width="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </i>
-                        </a>
-                        <ul class="sub-nav collapse" id="sidebar-icons" data-bs-parent="#sidebar-menu">
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/icons/solid.html">
-                                    <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> S </i>
-                                     <span class="item-name">Solid</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/icons/outline.html">
-                                    <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> O </i>
-                                     <span class="item-name">Outlined</span></a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/icons/dual-tone.html">
-                                   <i class="icon">
-                                        <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
-                                            <g>
-                                            <circle cx="12" cy="12" r="8" fill="currentColor"></circle>
-                                            </g>
-                                        </svg>
-                                    </i>
-                                    <i class="sidenav-mini-icon"> D </i>
-                                     <span class="item-name">Dual Tone</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li> -->
 
 
                      <li><hr class="hr-horizontal"></li>
@@ -1116,10 +908,184 @@
                             <span class="mini-icon">-</span>
                         </a>
                     </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link"
+                            data-bs-toggle="collapse"
+                            href="#smsSettingsMenu"
+                            role="button"
+                            aria-expanded="{{ request()->routeIs('admin.smslenz.*') || request()->routeIs('admin.settings.*') ? 'true' : 'false' }}"
+                            aria-controls="smsSettingsMenu">
+
+                            {{-- SMS Settings Icon --}}
+                            <svg class="icon-20 me-2" width="20" viewBox="0 0 24 24"
+                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 3H4C2.9 3 2 3.9 2 5V15C2 16.1 2.9 17 4 17H8L12 21L16 17H20C21.1 17 22 16.1 22 15V5C22 3.9 21.1 3 20 3Z"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+                                <path d="M7 8H17M7 12H14"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"/>
+                            </svg>
+
+                            <span>SMS Settings</span>
+
+                            <svg class="icon-18 ms-auto" width="18" viewBox="0 0 24 24"
+                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L12 15L18 9"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+
+                        <ul class="sub-nav collapse
+                            {{ request()->routeIs('admin.smslenz.*') || request()->routeIs('admin.settings.*') ? 'show' : '' }}"
+                            id="smsSettingsMenu">
+
+                            {{-- SMSlenz --}}
+                            <li class="nav-item">
+                                <a href="{{ route('admin.smslenz.settings') }}"
+                                    class="nav-link {{ request()->routeIs('admin.smslenz.*') ? 'active' : '' }}">
+
+                                    <svg class="icon-18 me-2" width="18" viewBox="0 0 24 24"
+                                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 2H4C2.9 2 2 2.9 2 4V16C2 17.1 2.9 18 4 18H8L12 22L16 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"/>
+                                        <path d="M7 8H17M7 12H14"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"/>
+                                    </svg>
+
+                                    <span>SMSlenz</span>
+                                </a>
+                            </li>
+
+                            {{-- Notify.lk --}}
+                            <li class="nav-item">
+                                <a href="{{ route('admin.settings.sms') }}"
+                                   class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+
+                                    <svg class="icon-18 me-2" width="18" viewBox="0 0 24 24"
+                                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 22C13.1 22 14 21.1 14 20H10C10 21.1 10.9 22 12 22Z"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"/>
+                                        <path d="M18 8C18 4.69 15.31 2 12 2C8.69 2 6 4.69 6 8C6 13 4 14 4 16H20C20 14 18 13 18 8Z"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"/>
+                                    </svg>
+
+                                    <span>Notify.lk</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+                                         -->
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                                data-bs-toggle="collapse"
+                                href="#smsSettingsMenu"
+                                role="button"
+                                aria-expanded="{{ request()->routeIs('admin.smslenz.*') || request()->routeIs('admin.settings.*') ? 'true' : 'false' }}"
+                                aria-controls="smsSettingsMenu">
+
+                                <i class="icon">
+                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4"
+                                            d="M20 3H4C2.89543 3 2 3.89543 2 5V15C2 16.1046 2.89543 17 4 17H8L12 21L16 17H20C21.1046 17 22 16.1046 22 15V5C22 3.89543 21.1046 3 20 3Z"
+                                            fill="currentColor"/>
+                                        <path
+                                            d="M7 8H17M7 12H14"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"/>
+                                    </svg>
+                                </i>
+
+                                <span class="item-name">SMS Settings</span>
+
+                                <svg class="icon-18 ms-auto" width="18" viewBox="0 0 24 24"
+                                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+
+                            <ul class="sub-nav collapse
+                                {{ request()->routeIs('admin.smslenz.*') || request()->routeIs('admin.settings.*') ? 'show' : '' }}"
+                                id="smsSettingsMenu">
+
+                                {{-- SMSlenz --}}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.smslenz.settings') }}"
+                                        class="nav-link {{ request()->routeIs('admin.smslenz.*') ? 'active' : '' }}">
+
+                                        <i class="icon">
+                                            <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+
+                                                <path opacity="0.4"
+                                                    d="M20 3H4C2.89543 3 2 3.89543 2 5V15C2 16.1046 2.89543 17 4 17H8L12 21L16 17H20C21.1046 17 22 16.1046 22 15V5C22 3.89543 21.1046 21 20 3Z"
+                                                    fill="currentColor"/>
+
+                                                <path
+                                                    d="M7 8H17M7 12H14"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.8"
+                                                    stroke-linecap="round"/>
+                                            </svg>
+                                        </i>
+
+                                        <span class="item-name">SMSlenz</span>
+                                    </a>
+                                </li>
+
+                                {{-- Notify.lk --}}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.settings.sms') }}"
+                                        class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+
+                                        <i class="icon">
+                                            <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path opacity="0.4"
+                                                    d="M18 8C18 4.68629 15.3137 2 12 2C8.68629 2 6 4.68629 6 8C6 13 4 14 4 16H20C20 14 18 13 18 8Z"
+                                                    fill="currentColor"/>
+                                                <path
+                                                    d="M4 16H20M10 20C10.4383 21.1808 11.1436 22 12 22C12.8564 22 13.5617 21.1808 14 20"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.8"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"/>
+                                            </svg>
+                                        </i>
+
+                                        <span class="item-name">Notify.lk</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>                 
                        
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.payment-gateways.index') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.payment-gateways.index') ? 'active' : '' }}" href="{{ route('admin.payment-gateways.index') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1136,7 +1102,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('sms.test') }}">
+                            <a class="nav-link {{ request()->routeIs('sms.test') ? 'active' : '' }}" href="{{ route('sms.test') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1160,7 +1126,7 @@
 
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.settings.sms') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.settings.sms') ? 'active' : '' }}" href="{{ route('admin.settings.sms') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1181,7 +1147,7 @@
                                 <span class="item-name">SMS Setting</span>
                             </a>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a href="{{ route('admin.smslenz.settings') }}"
                             class="nav-link {{ request()->routeIs('admin.smslenz.*') ? 'active' : '' }}">
 
@@ -1190,7 +1156,7 @@
                                 <span>SMSlenz Settings</span>
 
                             </a>
-                        </li>
+                        </li> -->
                                                 
                         
                         
