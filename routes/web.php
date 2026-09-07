@@ -73,6 +73,7 @@ use App\Http\Controllers\Admin\QrOrderHistoryController;
 use App\Http\Controllers\Admin\QrSessionController;
 
 use App\Http\Controllers\Dashboard\SmsLenzSettingController;
+use App\Http\Controllers\Dashboard\TextLkSettingController;
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/settings/sms', [SettingsController::class, 'edit'])
@@ -610,6 +611,11 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
     Route::put('/admin/smslenz-settings', [SmsLenzSettingController::class, 'update'])->name('admin.smslenz.settings.update');
     Route::post('/admin/smslenz-settings/test', [SmsLenzSettingController::class, 'sendTestSms'])->name('admin.smslenz.settings.test');
+
+     // TextLK settings
+    Route::get('/admin/textlk-settings', [TextLkSettingController::class, 'index'])->name('admin.textlk.settings');
+    Route::put('/admin/textlk-settings', [TextLkSettingController::class, 'update'])->name('admin.textlk.settings.update');
+    Route::post('/admin/textlk-settings/test', [TextLkSettingController::class, 'sendTestSms'])->name('admin.textlk.settings.test');
 
 
     //user 
