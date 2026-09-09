@@ -54,7 +54,7 @@
         <div class="px-5 py-5">
 
             <form
-                action="{{ route('admin.payment-gateways.update', $gateway) }}"
+                action="{{ route('payment-gateways.update', $gateway) }}"
                 method="POST"
                 class="space-y-4"
             >
@@ -335,7 +335,7 @@
                 <div class="flex items-center justify-between pt-4 border-t border-gray-100">
 
                     <a
-                        href="{{ route('admin.payment-gateways.index') }}"
+                        href="{{ route('payment-gateways.index') }}"
                         class="px-4 py-2 rounded-md border border-gray-300
                                text-xs font-semibold text-gray-700
                                hover:bg-gray-50 transition"
