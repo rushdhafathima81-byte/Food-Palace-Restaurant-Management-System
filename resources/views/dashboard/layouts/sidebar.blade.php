@@ -476,7 +476,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ url('/dashboard') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ url('/admin/dashboard') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1085,7 +1085,7 @@
                        
                         
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.payment-gateways.index') ? 'active' : '' }}" href="{{ route('admin.payment-gateways.index') }}">
+                            <a class="nav-link {{ request()->routeIs('payment-gateways.index') ? 'active' : '' }}" href="{{ route('payment-gateways.index') }}">
                                 <i class="icon">
                                     <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
