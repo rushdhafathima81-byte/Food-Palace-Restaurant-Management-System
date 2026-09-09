@@ -44,7 +44,7 @@
                 <div class="flex items-center gap-3">
 
                     <a
-                        href="{{ route('admin.payment-gateways.edit', $slug) }}"
+                        href="{{ route('payment-gateways.edit', $slug) }}"
                         class="btn btn-primary btn-sm"
                     >
                         Edit
@@ -52,7 +52,7 @@
 
 
                     <form
-                        action="{{ route('admin.payment-gateways.toggle', $slug) }}"
+                        action="{{ route('payment-gateways.toggle', $slug) }}"
                         method="POST"
                     >
 

@@ -53,7 +53,7 @@ class PaymentGatewaySettingController extends Controller
     {
         $setting = $this->modelFor($gateway);
 
-        return view('admin.payment-gateways.edit', [
+        return view('payment-gateways.edit', [
             'gateway' => $gateway,
             'setting' => $setting,
         ]);
@@ -111,7 +111,7 @@ class PaymentGatewaySettingController extends Controller
         $setting->save();
 
         return redirect()
-            ->route('admin.payment-gateways.index')
+            ->route('payment-gateways.index')
             ->with('success', ucfirst($gateway).' credentials updated successfully.');
     }
 
