@@ -357,7 +357,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/admin/settings/sms', [SettingsController::class, 'edit'])->name('admin.settings.sms');
     Route::post('/admin/settings/sms', [SettingsController::class, 'update'])->name('admin.settings.sms.update');
 
-    Route::get('/sms/test', function () {return view('sms.test');})->name('sms.test');
+    Route::get('/sms/test', [SmsController::class, 'test'])->name('sms.test');    
     Route::post('/sms/send', [SmsController::class, 'sendTestSms'])->name('sms.send');
 
     //TextLK settings
