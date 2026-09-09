@@ -9,33 +9,35 @@ use App\Http\Controllers\main\ContactController;
 use App\Http\Controllers\main\MenuController;
 use App\Http\Controllers\main\ProductdetailsController;
 
-
 // Mail
 use App\Http\Controllers\MailController;
 
 // Order Controllers
 use App\Http\Controllers\order\CheckoutController;
 use App\Http\Controllers\order\OrderController;
-use App\Http\Controllers\order\CyberSourceController;
-use App\Http\Controllers\order\BankTransferController;
 use App\Http\Controllers\order\CartitemsController;
 
 // Payment Controllers
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PaypalController;
+use App\Http\Controllers\order\CyberSourceController;
+use App\Http\Controllers\order\BankTransferController;
 
 // Admin Controllers
-
-
 use App\Http\Controllers\Admin\PaymentGatewaySettingController;
-
+use App\Http\Controllers\Admin\OrderdetailsController;
+use App\Http\Controllers\Admin\OrderitemsdetailsController;
+use App\Http\Controllers\Admin\PaymentdetailsController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\Admin\UserCategoryController;
+use App\Http\Controllers\Admin\QrOrderHistoryController;
+use App\Http\Controllers\Admin\QrSessionController;
 
 // QR Controllers
 use App\Http\Controllers\QrTableController;
 use App\Http\Controllers\QrOrderController;
-
-
 
 // Auth Controllers
 use App\Http\Controllers\Auth\AuthController;
@@ -45,6 +47,9 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 // Dashboard Controllers
 use App\Http\Controllers\dashboard\DashboardController;
 use App\Http\Controllers\dashboard\ProfileController;
+use App\Http\Controllers\Dashboard\SmsLenzSettingController;
+use App\Http\Controllers\SmsController;
+use App\Http\Controllers\Dashboard\TextLkSettingController;
 
 // Backend Controllers
 use App\Http\Controllers\backend\SpecialOfferController;
@@ -58,370 +63,116 @@ use App\Http\Controllers\backend\ComboMealController;
 use App\Http\Controllers\backend\MenuheroController;
 use App\Http\Controllers\backend\ContsController;
 
-
-
-use App\Http\Controllers\Admin\OrderdetailsController;
-use App\Http\Controllers\Admin\OrderitemsdetailsController;
-use App\Http\Controllers\Admin\PaymentdetailsController;
-
-
-use App\Http\Controllers\SmsController;
-use App\Http\Controllers\Admin\SettingsController;
-use App\Http\Controllers\Admin\UserManagementController;
-use App\Http\Controllers\Admin\UserCategoryController;
-use App\Http\Controllers\Admin\QrOrderHistoryController;
-use App\Http\Controllers\Admin\QrSessionController;
-
-use App\Http\Controllers\Dashboard\SmsLenzSettingController;
-use App\Http\Controllers\Dashboard\TextLkSettingController;
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('/admin/settings/sms', [SettingsController::class, 'edit'])
-        ->name('admin.settings.sms');
-    Route::post('/admin/settings/sms', [SettingsController::class, 'update'])
-        ->name('admin.settings.sms.update');
-});
-
-Route::get('/sms/test', function () {
-    return view('sms.test');
-})->name('sms.test');
-
-Route::post('/sms/send', [SmsController::class, 'sendTestSms'])
-    ->name('sms.send');
-
-//login
-Route::get('/login', function () {return redirect()->route('home');})->name('login');
-Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
-
-// Logout
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-// Register
-Route::get('/register', [AuthController::class, 'register'])->name('register');
-
-Route::post('/register', [AuthController::class, 'store'])->name('register.store');
-
-// Forgot Password
-Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])->name('password.request');
-Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->name('password.email');
-
-// Reset Password
-Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
-Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword'])->name('password.update');
-
-
-Route::post('/send', [MailController::class, 'sendContactMail'])->name('send.contact_mail');
-
 /*
 |--------------------------------------------------------------------------
-| HOME / FRONTEND ROUTES
+| Public Routes
+|--------------------------------------------------------------------------
+|*/
+
+    //login
+    Route::get('/login', function () {return redirect()->route('home');})->name('login');
+    Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
+
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Register
+    Route::get('/register', [AuthController::class, 'register'])->name('register');
+    Route::post('/register', [AuthController::class, 'store'])->name('register.store');
+
+    // Forgot Password
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])->name('password.request');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->name('password.email');
+
+    // Reset Password
+    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword'])->name('password.update');
+
+    //Contact Form Submission
+    Route::post('/send', [MailController::class, 'sendContactMail'])->name('send.contact_mail');
+
+    //website pages
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/about', [AboutController::class, 'about'])->name('about');
+    Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
+    Route::get('/services', [HomeController::class, 'services'])->name('services');
+    Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
+    Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
+    
+    //ORDER ROUTES
+    Route::post('/order/store', [OrderController::class, 'store'])->name('order.store');
+    Route::get('/order/success', function () {$order = \App\Models\Order::find(session('last_order_id'));
+        return view('order.success', compact('order'));})->name('order.success');
+
+    //ORDER TYPE ROUTES
+    Route::get('/dinein', function () {return view('order.dinein');})->name('dinein');
+    Route::get('/takeaway', function () {return view('order.takeaway');})->name('takeaway');
+    Route::get('/homedelivery', function () {return view('order.homedelivery');})->name('homedelivery');
+    Route::get('/treservation', function () {return view('order.treservation');})->name('treservation');    
+
+    //CART ROUTES
+    Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
+    Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');
+    Route::post('/cart/remove/{id}', [CartitemsController::class, 'remove'])->name('cart.remove');
+    Route::delete('/cart/remove/{id}', [CartitemsController::class, 'remove'])->name('cart.remove.delete');
+    Route::post('/cart/update/{id}', [CartitemsController::class, 'updateQty'])->name('cart.updateQty');
+
+    //Payment Routes 
+     //paypal 
+    Route::get('/paypal/checkout', [PaypalController::class, 'checkout'])->name('paypal.checkout');
+    Route::get('/paypal/success', [PaypalController::class, 'success'])->name('paypal.success');
+    Route::get('/paypal/cancel', [PaypalController::class, 'cancel'])->name('paypal.cancel');
+    Route::post('/paypal/capture', [PaypalController::class, 'capture'])->name('paypal.capture');    
+
+    //stripe
+    Route::get('/stripe/checkout', [StripeController::class, 'checkout'])->name('stripe.checkout');
+    Route::get('/stripe/success', [StripeController::class, 'success'])->name('stripe.success');
+    Route::get('/stripe/cancel', [StripeController::class, 'cancel'])->name('stripe.cancel');
+
+    //payhere
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+    Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
+    Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+    Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
+    Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payhere.notify');
+        
+    //cybersource
+    Route::get('/cybersource/checkout', [CyberSourceController::class, 'checkout'])->name('cybersource.checkout');
+
+    //Bank Transfer Receipt Upload Route
+    Route::post('/orders/{order}/bank-transfer/receipt',[BankTransferController::class, 'uploadReceipt'])->name('bank-transfer.receipt');
+
+ 
+
+
+/*|--------------------------------------------------------------------------
+|USER Profile ROUTES
 |--------------------------------------------------------------------------
 */
 
-//website
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', [AboutController::class, 'about'])->name('about');
-Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
-Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
-Route::get('/services', [HomeController::class, 'services'])->name('services');
-Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
-
-//ORDER TYPE ROUTES
-
-Route::get('/dinein', function () {
-    return view('order.dinein');
-})->name('dinein');
-
-Route::get('/takeaway', function () {
-    return view('order.takeaway');
-})->name('takeaway');
-
-Route::get('/homedelivery', function () {
-    return view('order.homedelivery');
-})->name('homedelivery');
-
-Route::get('/treservation', function () {
-    return view('order.treservation');
-})->name('treservation');
-
-
-
-/*
-|--------------------------------------------------------------------------
-| CART ROUTES
-|--------------------------------------------------------------------------
-|
-| NOTE: cart.add-க்கு auth middleware வேணாம் என்பதால் அகற்றப்பட்டது.
-| Guest users cart-ல் add பண்ண முடியும்.
-|
-*/
-
-
-//CART ROUTES
-Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
-Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');
-Route::post('/cart/remove/{id}', [CartitemsController::class, 'remove'])->name('cart.remove');
-Route::delete('/cart/remove/{id}', [CartitemsController::class, 'remove'])->name('cart.remove.delete');
-Route::post('/cart/update/{id}', [CartitemsController::class, 'updateQty'])->name('cart.updateQty');
-
-// ORDER ROUTES
-Route::post('/order/store', [OrderController::class, 'store'])->name('order.store');
-Route::get('/order/success', function () {
-    $order = \App\Models\Order::find(session('last_order_id'));
-    return view('order.success', compact('order'));})->name('order.success');
-
-Route::get('/order/success', function () {
-    $order = \App\Models\Order::find(session('last_order_id'));
-    return view('order.success', compact('order'));
-})->name('order.success');
-
-
-/*
-|--------------------------------------------------------------------------
-| CHECKOUT
-|--------------------------------------------------------------------------
-*/
-
-
-//PROFILE ROUTES
 Route::middleware('auth')->group(function () {
 
-    Route::get('/profile', function () {
-        $user = auth()->user();
-        return view('order.profile', compact('user'));
-    })->name('profile');
-Route::get('/profile/edit', [AuthController::class, 'editProfile'])->name('profile.edit');
-Route::put('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update');
+    Route::get('/profile', function () {$user = auth()->user();return view('order.profile', compact('user'));})->name('profile');
+    Route::get('/profile/edit', [AuthController::class, 'editProfile'])->name('profile.edit');
+    Route::put('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update');
 });
 
+//qr website page
+Route::prefix('qr')->name('qr.')->group(function () {
+    Route::get('/menu', [QrOrderController::class, 'menu'])->name('menu');
+    Route::post('/cart/add', [QrOrderController::class, 'addToCart'])->name('cart.add');
+    Route::post('/cart/update', [QrOrderController::class, 'updateCart'])->name('cart.update');
+    Route::post('/cart/remove', [QrOrderController::class, 'removeFromCart'])->name('cart.remove');
 
-/*
-|--------------------------------------------------------------------------
-| AUTH ROUTES
-|--------------------------------------------------------------------------
-|
-| IMPORTANT: 'login' route இப்போ active ஆக்கப்பட்டிருக்கு (இல்லைன்னா
-| auth middleware வேற எங்கயாவது trigger ஆனா இதே "Route [login] not
-| defined" error மறுபடி வரும்). தற்போதைக்கு home-க்கு redirect
-| பண்றது — உங்களுக்கு தனி login page/modal இருந்தா அதுக்கு மாத்திக்கோங்க,
-| உதாரணமா: return view('auth.login'); அல்லது AuthController-ல
-| இருக்கிற showLoginForm() method.
-|
-*/
+    Route::post('/order', [QrOrderController::class, 'placeOrder'])->name('order.place');
 
+    Route::get('/bill', [QrOrderController::class, 'bill'])->name('bill');
+    Route::post('/pay/cash', [QrOrderController::class, 'payCash'])->name('pay.cash');
 
-
-
-
-Route::get('/paypal/success', [PaypalController::class, 'success'])
-    ->name('paypal.success');
-
-Route::get('/paypal/cancel', [PaypalController::class, 'cancel'])
-    ->name('paypal.cancel');
-
-Route::post('/paypal/capture', [PaypalController::class, 'capture'])
-    ->name('paypal.capture');    
-
-//stripe
-Route::get('/stripe/checkout', [StripeController::class, 'checkout'])->name('stripe.checkout');
-Route::get('/stripe/success', [StripeController::class, 'success'])->name('stripe.success');
-Route::get('/stripe/cancel', [StripeController::class, 'cancel'])->name('stripe.cancel');
-    
-//cybersource
-Route::get('/cybersource/checkout', [CyberSourceController::class, 'checkout'])->name('cybersource.checkout');
-
-//Bank Transfer Receipt Upload Route
-Route::post('/orders/{order}/bank-transfer/receipt',[BankTransferController::class, 'uploadReceipt'])->name('bank-transfer.receipt');
-
-
-
-
-
-
-//payhere
-Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
-Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
-Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
-Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payhere.notify');
-
-//admin - paymentgateway
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/payment-gateways', [PaymentGatewaySettingController::class, 'index'])->name('payment-gateways.index');
-    Route::get('/payment-gateways/{gateway}/edit', [PaymentGatewaySettingController::class, 'edit'])->name('payment-gateways.edit');
-    Route::put('/payment-gateways/{gateway}', [PaymentGatewaySettingController::class, 'update'])->name('payment-gateways.update');
-    Route::post('/payment-gateways/{gateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])->name('payment-gateways.toggle');
+    Route::get('/pay/stripe', [QrOrderController::class, 'payOnlineStripe'])->name('pay.stripe');
+    Route::get('/pay/stripe/success', [QrOrderController::class, 'stripeSuccess'])->name('pay.stripe.success');
+    Route::get('/pay/stripe/cancel', [QrOrderController::class, 'stripeCancel'])->name('pay.stripe.cancel');
 });
-
-
-// PAYPAL ROUTES
-
-
-
-Route::get('/takeaway', function () {
-    return view('order.takeaway');
-})->name ('takeaway');
-
-Route::get('/homedelivery', function () {
-    return view('order.homedelivery');
-})->name ('homedelivery');
-
-
-Route::get('/treservation', function () {
-    return view('order.treservation');
-})->name ('treservation');
-
-
-
-
-
-Route::get('/', [HomeController::class, 'index'])->name('home');
-//Route::get('/homehero', [HomeController::class, 'hero'])->name('homehero');
-Route::get('/about', [AboutController::class, 'about'])->name('about'); //frontend
-Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
-//Route::get('/productdetails', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
-Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
-Route::get('/cartitems/{id}', [CartitemsController::class, 'cartitems'])->name('cartitems');
-// Route::post('/cart/add/{id}', [CartitemsController::class, 'add'])->name('cart.add');
-
-Route::post('/cart/remove/{id}',[CartitemsController::class, 'remove'])
-->name('cart.remove');
-Route::post('/cart/update/{id}', [CartitemsController::class, 'updateQty'])->name('cart.updateQty');
-// routes/web.php
-Route::delete('/cart/remove/{id}', [CartitemsController::class, 'remove'])
-     ->name('cart.remove');
-
-
-
-Route::post('/order/store', [OrderController::class, 'store'])
-    ->name('order.store');
-
-Route::get('/order/success', function () {
-    $order = \App\Models\Order::find(session('last_order_id'));
-    return view('order.success', compact('order'));
-})->name('order.success');
-
-
-Route::get('/services', [HomeController::class, 'services'])->name('services');
-Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
-// Route::get('/contact_form', function () {
-//     return view('contact_form');
-// });
-
-//login
-Route::get('/login', function () {return redirect()->route('home');})->name('login');
-
-
-// Route::get('/login', function () {return redirect()->route('home');})->name('login');
-
-Route::post('/login', [AuthController::class, 'authenticate'])->name('auth.login');
-
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-Route::get('/register', [AuthController::class, 'register'])->name('register');
-
-Route::post('/register', [AuthController::class, 'store'])->name('register.store');
-
-Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])->name('password.request');
-
-Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->name('password.email');
-
-Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
-
-Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword'])->name('password.update');
-
-
-/*
-|--------------------------------------------------------------------------
-| MAIL ROUTES
-|--------------------------------------------------------------------------
-*/
-
-Route::post('/send', [MailController::class, 'sendContactMail'])->name('send.contact_mail');
-
-
-/*
-|--------------------------------------------------------------------------
-| PAYPAL ROUTES
-|--------------------------------------------------------------------------
-*/
-
-
-Route::get('/paypal/checkout', [PaypalController::class, 'checkout'])->name('paypal.checkout');
-Route::get('/paypal/success', [PaypalController::class, 'success'])->name('paypal.success');
-Route::get('/paypal/cancel', [PaypalController::class, 'cancel'])->name('paypal.cancel');
-Route::post('/paypal/capture', [PaypalController::class, 'capture'])->name('paypal.capture');
-
-
-/*
-|--------------------------------------------------------------------------
-| STRIPE ROUTES
-|--------------------------------------------------------------------------
-*/
-
-Route::get('/stripe/checkout', [StripeController::class, 'checkout'])->name('stripe.checkout');
-
-Route::get('/stripe/success', [StripeController::class, 'success'])->name('stripe.success');
-
-Route::get('/stripe/cancel', [StripeController::class, 'cancel'])->name('stripe.cancel');
-
-
-/*
-|--------------------------------------------------------------------------
-| CYBERSOURCE
-|--------------------------------------------------------------------------
-*/
-
-Route::get('/cybersource/checkout', [CyberSourceController::class, 'checkout'])->name('cybersource.checkout');
-
-
-/*
-|--------------------------------------------------------------------------
-| BANK TRANSFER
-|--------------------------------------------------------------------------
-*/
-
-Route::post('/orders/{order}/bank-transfer/receipt', [BankTransferController::class, 'uploadReceipt'])->name('bank-transfer.receipt');
-
-
-/*
-|--------------------------------------------------------------------------
-| PAYHERE ROUTES
-|--------------------------------------------------------------------------
-*/
-
-Route::get('/payment/checkout', [PaymentController::class, 'checkout'])->name('payhere.checkout');
-
-Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
-
-Route::get('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
-
-Route::post('/payhere/notify', [PaymentController::class, 'notify'])->name('payhere.notify');
-
-
-/*
-|--------------------------------------------------------------------------
-| ADMIN PAYMENT GATEWAY ROUTES
-|--------------------------------------------------------------------------
-*/
-
-Route::middleware(['auth'])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
-
-        Route::get('/payment-gateways', [PaymentGatewaySettingController::class, 'index'])->name('payment-gateways.index');
-
-        Route::get('/payment-gateways/{gateway}/edit', [PaymentGatewaySettingController::class, 'edit'])->name('payment-gateways.edit');
-
-        Route::put('/payment-gateways/{gateway}', [PaymentGatewaySettingController::class, 'update'])->name('payment-gateways.update');
-
-        Route::post('/payment-gateways/{gateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])->name('payment-gateways.toggle');
-
-
-       });
-
-
 
 /*
 |--------------------------------------------------------------------------
@@ -429,8 +180,7 @@ Route::middleware(['auth'])
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['admin', 'prevent-back'])->group(function () {
-   
+Route::middleware(['admin', 'prevent-back'])->group(function () {   
 
     /*
     |--------------------------------------------------------------------------
@@ -440,7 +190,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
- });
     /*
     |--------------------------------------------------------------------------
     | HOME HERO
@@ -453,7 +202,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/homehero/edit/{id}', [HomeheroController::class, 'edit'])->name('homehero.edit');
     Route::put('/homehero/update/{id}', [HomeheroController::class, 'update'])->name('homehero.update');
     Route::delete('/homehero/delete/{id}', [HomeheroController::class, 'destroy'])->name('homehero.destroy');
-
 
     /*
     |--------------------------------------------------------------------------
@@ -468,7 +216,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::put('/testimonial/update/{id}', [TestimonialController::class, 'update'])->name('testimonial.update');
     Route::delete('/testimonial/delete/{id}', [TestimonialController::class, 'destroy'])->name('testimonial.destroy');
 
-
     /*
     |--------------------------------------------------------------------------
     | ABOUT PAGE
@@ -481,7 +228,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/about/edit/{id}', [AboutlController::class, 'edit'])->name('about.edit');
     Route::put('/about/update/{id}', [AboutlController::class, 'update'])->name('about.update');
     Route::delete('/about/delete/{id}', [AboutlController::class, 'destroy'])->name('about.destroy');
-
 
     /*
     |--------------------------------------------------------------------------
@@ -496,7 +242,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::put('/contact/update/{id}', [ContsController::class, 'update'])->name('contact.update');
     Route::delete('/contact/delete/{id}', [ContsController::class, 'destroy'])->name('contact.destroy');
 
-
     /*
     |--------------------------------------------------------------------------
     | SERVICES
@@ -510,7 +255,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::put('/services/update/{id}', [ServicesController::class, 'update'])->name('services.update');
     Route::delete('/services/delete/{id}', [ServicesController::class, 'destroy'])->name('services.destroy');
 
-
     /*
     |--------------------------------------------------------------------------
     | CATEGORIES
@@ -523,7 +267,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/categories/edit/{id}', [CategoryController::class, 'edit'])->name('categories.edit');
     Route::put('/categories/update/{id}', [CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/delete/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
-
 
     /*
     |--------------------------------------------------------------------------
@@ -539,7 +282,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::delete('/menuitem/delete/{id}', [MenuItemController::class, 'destroy'])->name('menuitem.destroy');
     Route::post('/menuitems/{id}/toggle-featured', [MenuItemController::class, 'toggleFeatured'])->name('menuitems.toggleFeatured');
 
-
     /*
     |--------------------------------------------------------------------------
     | SPECIAL OFFERS
@@ -552,7 +294,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/specialoffers/edit/{id}', [SpecialOfferController::class, 'edit'])->name('specialoffers.edit');
     Route::put('/specialoffers/update/{id}', [SpecialOfferController::class, 'update'])->name('specialoffers.update');
     Route::delete('/specialoffers/delete/{id}', [SpecialOfferController::class, 'destroy'])->name('specialoffers.destroy');
-
 
     /*
     |--------------------------------------------------------------------------
@@ -567,7 +308,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::put('/combomeals/update/{id}', [ComboMealController::class, 'update'])->name('combomeals.update');
     Route::delete('/combomeals/delete/{id}', [ComboMealController::class, 'destroy'])->name('combomeals.destroy');
 
-
     /*
     |--------------------------------------------------------------------------
     | MENU HERO
@@ -581,7 +321,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::put('/menuhero/update/{id}', [MenuheroController::class, 'update'])->name('menuhero.update');
     Route::delete('/menuhero/delete/{id}', [MenuheroController::class, 'destroy'])->name('menuhero.destroy');
 
-
     /*
     |--------------------------------------------------------------------------
     | ORDER DETAILS (ADMIN)
@@ -594,9 +333,6 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::patch('/admin/orders/{order}/payment/verify', [OrderdetailsController::class, 'verifyPayment'])->name('admin.orders.payment.verify');
     Route::patch('/admin/orders/{order}/payment/status', [OrderdetailsController::class, 'updatePaymentStatus'])->name('admin.orders.payment.status');
 
-
-    // Route::get('/admin/order-items', [OrderitemsdetailsController::class, 'list'])->name('admin.order-items');
-
     //order items details
     Route::get('/admin/ordersitems', [OrderitemsdetailsController::class, 'list'])->name('admin.ordersitems');
 
@@ -606,17 +342,28 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     //bill generation
     Route::get('admin/orders/{order}/invoice',[OrderdetailsController::class, 'invoice'])->name('admin.orders.invoice');
 
+    //payment gateway settings
+    Route::get('/payment-gateways', [PaymentGatewaySettingController::class, 'index'])->name('payment-gateways.index');
+    Route::get('/payment-gateways/{gateway}/edit', [PaymentGatewaySettingController::class, 'edit'])->name('payment-gateways.edit');
+    Route::put('/payment-gateways/{gateway}', [PaymentGatewaySettingController::class, 'update'])->name('payment-gateways.update');
+    Route::post('/payment-gateways/{gateway}/toggle', [PaymentGatewaySettingController::class, 'toggle'])->name('payment-gateways.toggle');
+
     //smslenz settings
     Route::get('/admin/smslenz-settings', [SmsLenzSettingController::class, 'index'])->name('admin.smslenz.settings');
-
     Route::put('/admin/smslenz-settings', [SmsLenzSettingController::class, 'update'])->name('admin.smslenz.settings.update');
     Route::post('/admin/smslenz-settings/test', [SmsLenzSettingController::class, 'sendTestSms'])->name('admin.smslenz.settings.test');
 
-     // TextLK settings
+    //Notify.lk settings
+    Route::get('/admin/settings/sms', [SettingsController::class, 'edit'])->name('admin.settings.sms');
+    Route::post('/admin/settings/sms', [SettingsController::class, 'update'])->name('admin.settings.sms.update');
+
+    Route::get('/sms/test', function () {return view('sms.test');})->name('sms.test');
+    Route::post('/sms/send', [SmsController::class, 'sendTestSms'])->name('sms.send');
+
+    //TextLK settings
     Route::get('/admin/textlk-settings', [TextLkSettingController::class, 'index'])->name('admin.textlk.settings');
     Route::put('/admin/textlk-settings', [TextLkSettingController::class, 'update'])->name('admin.textlk.settings.update');
     Route::post('/admin/textlk-settings/test', [TextLkSettingController::class, 'sendTestSms'])->name('admin.textlk.settings.test');
-
 
     //user 
     Route::get('/admin/users', [UserManagementController::class, 'index'])->name('admin.users');
@@ -634,13 +381,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::get('/admin/qr-sessions', [QrSessionController::class, 'index'])->name('admin.qrsessions');
     Route::post('/admin/qr-sessions/{session}/confirm-cash', [QrSessionController::class, 'confirmCash'])->name('admin.qrsessions.confirmCash');
 
-    // Handle Paypal Payment Route 
-    // Route::get('handle-payment', [PaypalController::class, 'handlePayment'])->name('make.payment');
-    // Route::get('payment-success', [PaypalController::class, 'paymentSuccess'])->name('success.payment');
-    // Route::get('payment-failed', [PaypalController::class, 'paymentFailed'])->name('failed.payment');
-
-
-     // QR TABLE MANAGEMENT
+    // QR TABLE MANAGEMENT
     Route::get('/admin/tables', [QrTableController::class, 'index'])->name('admin.tables.index');
     Route::get('/admin/tables/create', [QrTableController::class, 'create'])->name('admin.tables.create');
     Route::post('/admin/tables', [QrTableController::class, 'store'])->name('admin.tables.store');
@@ -649,11 +390,9 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     Route::delete('/admin/tables/{table}', [QrTableController::class, 'destroy'])->name('admin.tables.destroy');
     Route::get('/admin/tables/{table}/qr/download',[QrTableController::class, 'downloadQr'])->name('admin.tables.qr.download');
 
-
     //qr order History
     Route::get('/admin/qr-order-history',[QrOrderHistoryController::class, 'index'])->name('admin.qr.order.history');
     Route::get('/admin/qr-order-history/{order}/bill',[QrOrderHistoryController::class, 'bill'])->name('admin.qr.order.bill');
-
 
     /*
     |--------------------------------------------------------------------------
@@ -667,30 +406,7 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     //scan the qr
     Route::get('/dine-in/table/{tableNumber}', [QrOrderController::class, 'checkIn'])->name('dinein.table.scan');
 
-
-    //qr website page
-    Route::prefix('qr')->name('qr.')->group(function () {
-        Route::get('/menu', [QrOrderController::class, 'menu'])->name('menu');
-        Route::post('/cart/add', [QrOrderController::class, 'addToCart'])->name('cart.add');
-        Route::post('/cart/update', [QrOrderController::class, 'updateCart'])->name('cart.update');
-        Route::post('/cart/remove', [QrOrderController::class, 'removeFromCart'])->name('cart.remove');
-
-        Route::post('/order', [QrOrderController::class, 'placeOrder'])->name('order.place');
-
-        Route::get('/bill', [QrOrderController::class, 'bill'])->name('bill');
-        Route::post('/pay/cash', [QrOrderController::class, 'payCash'])->name('pay.cash');
-
-        Route::get('/pay/stripe', [QrOrderController::class, 'payOnlineStripe'])->name('pay.stripe');
-        Route::get('/pay/stripe/success', [QrOrderController::class, 'stripeSuccess'])->name('pay.stripe.success');
-        Route::get('/pay/stripe/cancel', [QrOrderController::class, 'stripeCancel'])->name('pay.stripe.cancel');
-    });
+});
 
 
-/*
-|--------------------------------------------------------------------------
-| QR DINE-IN CUSTOMER ROUTES
-|--------------------------------------------------------------------------
-*/
 
-// 1. QR Scan
-// Route::get('/dine-in/table/{tableNumber}', [QrDineInController::class, 'handle'])->name('dinein.table.scan');
