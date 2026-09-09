@@ -546,7 +546,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="../dashboard/widget/widgetchart.html">
+                                <a class="nav-link" href="{{ url('/menuitem/list') }}">
                                     <i class="icon">
                                         <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
                                             <g>
@@ -558,6 +558,8 @@
                                     <span class="item-name">Menu Items</span>
                                 </a>
                             </li>
+
+                           
                              <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('services.list') ? 'active' : '' }}" href="{{ url('/services/list') }}">
                                     <i class="icon">
@@ -587,7 +589,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link " href="../dashboard/widget/widgetcard.html">
+                                <a class="nav-link " href="{{ url('/contact/list') }}">
                                     <i class="icon">
                                         <svg class="icon-10" xmlns="http://www.w3.org/2000/svg" width="10" viewBox="0 0 24 24" fill="currentColor">
                                             <g>
