@@ -19,17 +19,6 @@ class MenuItemController extends Controller
         return view('dashboard.menuitem.list', compact('menuitem'));
     }
 
-    // public function list()
-    // {
-    //     $menuitem = MenuItem::with('category')->get();
-
-    //     foreach($menuitem as $item){
-    //         echo $item->category;
-    //     }
-
-    //     exit;
-    // }
-
     // Show MenuItem create form
     public function create()
     {
@@ -38,7 +27,6 @@ class MenuItemController extends Controller
         return view('dashboard.menuitem.create', compact('categories'));
     }
 
-
     // Store MenuItem
     public function store(Request $request)
     {
@@ -46,9 +34,7 @@ class MenuItemController extends Controller
         $request->validate([
 
             'name' => 'required|string|max:255',
-
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-
             'description' => 'nullable|string',
             'category_id' => 'required|exists:categories,id',
             'price' => 'required|numeric',
@@ -59,8 +45,6 @@ class MenuItemController extends Controller
 
 
         $imageName = null;
-
-
         if($request->hasFile('image'))
         {
             $imageName = time().'.'.$request->image->extension();
@@ -73,20 +57,15 @@ class MenuItemController extends Controller
 
 
         MenuItem::create([
-
             'name'=>$request->name,
             'price' => $request->price,
             'category_id' => $request->category_id,
-
             'image'=>$imageName,
-
             'description'=>$request->description,
             'is_featured' => $request->has('is_featured'),
-            
             'status'=>$request->status
 
         ]);
-
 
         return redirect()
                 ->route('menuitem.list')
@@ -97,14 +76,12 @@ class MenuItemController extends Controller
     {
         $menuitem = MenuItem::findOrFail($id);
         $categories = Category::all();
-
         return view('dashboard.menuitem.edit', compact('menuitem','categories'));
     }
 
     public function update(Request $request, $id)
     {
         $menuitem = MenuItem::findOrFail($id);
-
         $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric',
@@ -112,30 +89,24 @@ class MenuItemController extends Controller
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'description' => 'nullable|string',
             'is_featured' => 'nullable|boolean',
-
             'status' => 'required'
         ]);
 
 
         // New image upload
         if ($request->hasFile('image')) {
-
             // Delete old image
             if ($menuitem->image && File::exists(public_path('dumy/' . $menuitem->image))) {
-
                 File::delete(public_path('dumy/' . $menuitem->image));
             }
 
 
             // Upload new image
             $imageName = time().'.'.$request->image->extension();
-
             $request->image->move(
                 public_path('dumy/'),
                 $imageName
             );
-
-
             $menuitem->image = $imageName;
         }
 
@@ -148,8 +119,6 @@ class MenuItemController extends Controller
         $menuitem->status = $request->status;
         $menuitem->is_featured = $request->has('is_featured');        
         $menuitem->save();
-
-
         return redirect()
                 ->route('menuitem.list')
                 ->with('success','MenuItem updated successfully.');
@@ -166,7 +135,6 @@ class MenuItemController extends Controller
 
         // Delete record
         $menuItem->delete();
-
         return redirect()
                 ->route('menuitem.list')
                 ->with('success', 'MenuItem deleted successfully.');
@@ -175,9 +143,7 @@ class MenuItemController extends Controller
     public function toggleFeatured($id)
     {
         $menuItem = MenuItem::findOrFail($id);
-
         $menuItem->is_featured = !$menuItem->is_featured;
-
         $menuItem->save();
 
         return response()->json([

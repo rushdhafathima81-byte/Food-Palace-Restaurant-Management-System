@@ -14,11 +14,6 @@ use App\Models\MenuItem;
 class HomeController extends Controller
 {
    public function index()
-
-    // $herosections = HeroSection::all();
-
-    // return view('main.home', compact('herosections'));
-
     {
         
     $herossections = HeroSection::where('status',1)->get();
@@ -29,7 +24,7 @@ class HomeController extends Controller
 
     $testimonial = Testimonial::where('status',1)->get();
 
-   $contactlist = ContactPage::where('status',1)->get();
+    $contactlist = ContactPage::where('status',1)->get();
      
     return view('main.home', compact('herossections','servicesections','testimonial','contactlist','menuItems',));
    }

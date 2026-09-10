@@ -36,13 +36,9 @@ class ServicesController extends Controller
         $imageName = null;
 
         if ($request->hasFile('service_image')) {
-            // file object எடுக்க
+            
             $file = $request->file('service_image');
-
-            // unique file name
             $imageName = time() . '.' . $file->extension();
-
-            // public/images folder-க்கு move பண்ணு
             $file->move(public_path('images'), $imageName);  // [web:10][web:18]
         }
 
@@ -74,15 +70,12 @@ class ServicesController extends Controller
         $request->validate([
             'name'          => 'required|string|max:255',
             'description'   => 'required|string|max:255',
-            // image optional for update
             'service_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'status'        => 'required',
         ]);
-
-        // புதிய image upload பண்ணினா மட்டும்
         if ($request->hasFile('service_image')) {
 
-            // பழைய image இருந்தா delete பண்ணு
+            
             if (
                 $servicesections->service_image &&
                 File::exists(public_path('images/' . $servicesections->service_image))
@@ -93,18 +86,13 @@ class ServicesController extends Controller
             $file = $request->file('service_image');
             $imageName = time() . '.' . $file->extension();
 
-            $file->move(public_path('images'), $imageName);  // [web:10][web:18]
-
-            // model-ல same column name use பண்ணணும்
+            $file->move(public_path('images'), $imageName);  
             $servicesections->service_image = $imageName;
         }
-
-        // மற்ற fields update
-        $servicesections->name        = $request->name;
-        $servicesections->description = $request->description;
-        $servicesections->status      = $request->status;
-
-        $servicesections->save();
+            $servicesections->name        = $request->name;
+            $servicesections->description = $request->description;
+            $servicesections->status      = $request->status;
+            $servicesections->save();
 
         return redirect()
             ->route('services.list')

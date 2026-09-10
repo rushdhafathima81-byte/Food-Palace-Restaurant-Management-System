@@ -635,27 +635,27 @@
 
 
                     <li><hr class="hr-horizontal"></li>
-<li class="nav-item static-item">
-    <a class="nav-link static-item disabled" href="#" tabindex="-1">
-        <span class="default-icon">Staff &amp; Users</span>
-        <span class="mini-icon">-</span>
-    </a>
-</li>
+                        <li class="nav-item static-item">
+                            <a class="nav-link static-item disabled" href="#" tabindex="-1">
+                                <span class="default-icon">Users</span>
+                                <span class="mini-icon">-</span>
+                            </a>
+                        </li>
 
-<li class="nav-item">
-    <a class="nav-link {{ request()->routeIs('admin.users') ? 'active' : '' }}" href="{{ url('/admin/users') }}">
-        <i class="icon">
-            <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z"
-                    fill="currentColor" opacity="0.4"/>
-                <path d="M12 14.5C7.30558 14.5 3.5 17.5 3.5 21.25C3.5 21.6642 3.83579 22 4.25 22H19.75C20.1642 22 20.5 21.6642 20.5 21.25C20.5 17.5 16.6944 14.5 12 14.5Z"
-                    fill="currentColor"/>
-            </svg>
-        </i>
-        <span class="item-name">Users &amp; Categories</span>
-    </a>
-</li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.users') ? 'active' : '' }}" href="{{ url('/admin/users') }}">
+                            <i class="icon">
+                                <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z"
+                                        fill="currentColor" opacity="0.4"/>
+                                    <path d="M12 14.5C7.30558 14.5 3.5 17.5 3.5 21.25C3.5 21.6642 3.83579 22 4.25 22H19.75C20.1642 22 20.5 21.6642 20.5 21.25C20.5 17.5 16.6944 14.5 12 14.5Z"
+                                        fill="currentColor"/>
+                                </svg>
+                            </i>
+                            <span class="item-name">Users &amp; Categories</span>
+                        </a>
+                    </li>
 
                     <li><hr class="hr-horizontal"></li>
                     <li class="nav-item static-item">

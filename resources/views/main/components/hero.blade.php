@@ -46,23 +46,15 @@
                 @if(!empty($hero->getImage()))
 
                     <div class="relative flex justify-center">
-
-                        <!-- <div class="absolute w-40 h-40 bg-orange-500 rounded-full left-0 top-2 z-0"></div>
-
-                        <div class="absolute w-48 h-48 bg-black rounded-full left-6 -top-4 z-0"></div> -->
-
-
                         <img src="{{ $hero->getImage() }}"
                             alt="Hero Image"
-                            class="relative z-10 w-[600px] h-[600px] rounded-full object-cover border-1 border-white shadow-xl"
+                            class="relative z-10 w-[600px] h-[600px] object-contain"
                             data-aos="fade-in">
-
                     </div>
 
                 @endif
 
             </div>
-
 
         </div>
     </div>

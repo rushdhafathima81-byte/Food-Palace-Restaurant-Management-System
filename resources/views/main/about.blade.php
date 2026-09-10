@@ -8,15 +8,15 @@
 
     <div class="grid md:grid-cols-2 items-center gap-14">
 
-    @if(!empty($items->getImage()))
-            <div class="relative flex justify-center">
-                <!-- About Image -->
-                <img src="{{ $items->getImage() }}" alt="About Image"
-                 class="relative z-10 w-[600px] h-[600px] rounded-full object-cover border-1 border-white shadow-xl"
-                            data-aos="fade-in">
+        @if(!empty($items->getImage()))
+                <div class="relative flex justify-center">
+                    <!-- About Image -->
+                    <img src="{{ $items->getImage() }}" alt="About Image"
+                    class="relative z-10 w-[600px] h-[600px] rounded-full object-cover border-1 border-white shadow-xl"
+                                data-aos="fade-in">
 
-            </div>
-    @endif
+                </div>
+        @endif
 
         <div>
             <h1 class="font-orelega text-5xl font-bold" style="color: orange;">
