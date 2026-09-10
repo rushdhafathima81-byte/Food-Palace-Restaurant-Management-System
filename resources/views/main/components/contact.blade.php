@@ -11,7 +11,7 @@
                 allowfullscreen
                 referrerpolicy="no-referrer-when-downgrade">
             </iframe>
-@forelse($contactlist as $cont)
+            @forelse($contactlist as $cont)
             <!-- Orange Card -->
             <div
                 

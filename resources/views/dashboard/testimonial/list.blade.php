@@ -3,208 +3,270 @@
 @section('content')
 
 <div class="row">
-    <div class="col-sm-12">
-        <div class="card">
-            <div class="card-header d-flex justify-content-between flex-wrap">
-                <div class="header-title">
-                    <h4 class="card-title mb-0">Testimonial</h4>
-                </div>
-                <div class="">
-                   
-                    <a href="{{ url('/testimonial/create') }}" class="text-center btn btn-primary btn-icon mt-lg-0 mt-md-0 mt-3">
-                        <i class="btn-inner">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-                            </svg>
-                        </i>
-                        <span>Create</span>
-                    </a>
-                    <div class="modal fade" id="staticBackdrop-1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="staticBackdropLabel">Add new role</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="form-group">
-                                        <label for="email" class="form-label">role title</label>
-                                        <input type="email" class="form-control" id="email" aria-describedby="email" placeholder="Role Title">
-                                    </div>
-                                    <div>
-                                        <span>status</span>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
-                                            <label class="form-check-label" for="exampleRadios2">
-                                                yes
-                                            </label>
-                                        </div>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
-                                            <label class="form-check-label" for="exampleRadios2">
-                                                no
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="text-start mt-2">
-                                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save</button>
-                                        <button type="button" class="btn btn-danger">Cancel</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+
+<div class="col-sm-12">
+
+    <div class="card">
+
+        {{-- Header --}}
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+
+            <div class="header-title">
+                <h4 class="card-title mb-0">
+                    <i class="fa-solid fa-comments me-2 text-primary"></i>
+                    Testimonials
+                </h4>
+
+                <small class="text-muted">
+                    Manage customer testimonials and reviews
+                </small>
             </div>
-            <div class="card-body">
-                <div class="table-responsive">
 
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>customer_name</th>
-                            <th>location</th>
-                            <th>image</th>
-                            <th>review</th>
-                            <th>rating</th>
-                            <th>Status</th>
-                            <th>Created Date</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+            <div>
+                <a
+                    href="{{ url('/testimonial/create') }}"
+                    class="btn btn-primary btn-sm d-flex align-items-center gap-2 mt-lg-0 mt-3"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Create
+                </a>
+            </div>
 
-                    <tbody>
-                       
-
-                                @foreach($testimonial as $test)
-
-                                <tr>
-
-                               
+        </div>
 
 
-                                <td>{{ $test->customer_name }}</td>
+        {{-- Body --}}
+        <div class="card-body">
 
-                                <td>{{ $test->location }}</td>
+            <div class="row g-4">
 
-                                 <td>
-                                    <img src="{{ asset('images/'.$test->image) }}" width="80" alt="Image">
-                                </td>
+                @forelse($testimonial as $test)
 
-                                <td>{{ $test->review }}</td>
+                    {{-- Testimonial Card --}}
+                    <div class="col-12 col-md-6 col-xl-4">
 
-                                <td>{{ $test->rating }}</td>
+                        <div class="card border shadow-sm h-100">
 
-                             
-                                <td>
+                            {{-- Image + Customer --}}
+                            <div class="card-body">
 
-                                @if($test->status == 1)
+                                <div class="d-flex align-items-center mb-3">
 
-                                <span class="badge bg-success">
-                                Active
-                                </span>
+                                    {{-- Customer Image --}}
+                                    <div class="me-3">
 
-                                @else
+                                        @if($test->image)
 
-                                <span class="badge bg-danger">
-                                Inactive
-                                </span>
+                                            <img
+                                                src="{{ asset('images/' . $test->image) }}"
+                                                alt="{{ $test->customer_name }}"
+                                                class="rounded-circle"
+                                                style="
+                                                    width:65px;
+                                                    height:65px;
+                                                    object-fit:cover;
+                                                "
+                                            >
 
-                                @endif
+                                        @else
 
-                                </td>
+                                            <div
+                                                class="rounded-circle bg-light d-flex align-items-center justify-content-center"
+                                                style="
+                                                    width:65px;
+                                                    height:65px;
+                                                "
+                                            >
+                                                <i class="fa-solid fa-user text-muted fs-4"></i>
+                                            </div>
+
+                                        @endif
+
+                                    </div>
 
 
-                                <td>
-                                {{ $test->created_at->format('Y-m-d') }}
-                                </td>
-                                <td>
-                                   <!-- Edit -->
+                                    {{-- Customer Details --}}
+                                    <div class="flex-grow-1">
 
-                                    <a href="{{ route('testimonial.edit',$test->id) }}"
-                                        class="btn btn-sm btn-icon text-primary"
-                                        data-bs-toggle="tooltip"
-                                        title="Edit">
+                                        <h5 class="fw-bold mb-1">
+                                            {{ $test->customer_name }}
+                                        </h5>
 
-                                        <span class="btn-inner">
+                                        <div class="text-muted small">
+                                            <i class="fa-solid fa-location-dot me-1 text-primary"></i>
+                                            {{ $test->location }}
+                                        </div>
 
-                                            <svg class="icon-20"
-                                                width="20"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
+                                    </div>
 
-                                                <path d="M11.4925 2.78906H7.75349C4.67849 2.78906 2.75049 4.96606 2.75049 8.04806V16.3621C2.75049 19.4441 4.66949 21.6211 7.75349 21.6211H16.5775C19.6625 21.6211 21.5815 19.4441 21.5815 16.3621V12.3341"
-                                                    stroke="currentColor"
-                                                    stroke-width="1.5"/>
 
-                                                <path fill-rule="evenodd"
-                                                    clip-rule="evenodd"
-                                                    d="M8.82812 10.921L16.3011 3.44799C17.2321 2.51799 18.7411 2.51799 19.6721 3.44799L20.8891 4.66499C21.8201 5.59599 21.8201 7.10599 20.8891 8.03599L13.3801 15.545C12.9731 15.952 12.4211 16.181 11.8451 16.181H8.09912L8.19312 12.401C8.20712 11.845 8.43412 11.315 8.82812 10.921Z"
-                                                    stroke="currentColor"
-                                                    stroke-width="1.5"/>
+                                    {{-- Status --}}
+                                    <div>
 
-                                            </svg>
+                                        @if($test->status == 1)
 
-                                        </span>
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
 
+                                        @else
+
+                                            <span class="badge bg-danger">
+                                                Inactive
+                                            </span>
+
+                                        @endif
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- Rating --}}
+                                <div class="mb-3">
+
+                                    <span class="text-warning">
+
+                                        @for($i = 1; $i <= 5; $i++)
+
+                                            @if($i <= $test->rating)
+
+                                                <i class="fa-solid fa-star"></i>
+
+                                            @else
+
+                                                <i class="fa-regular fa-star"></i>
+
+                                            @endif
+
+                                        @endfor
+
+                                    </span>
+
+                                    <span class="text-muted small ms-2">
+                                        {{ $test->rating }}/5
+                                    </span>
+
+                                </div>
+
+
+                                {{-- Review --}}
+                                <div
+                                    class="bg-light rounded p-3 mb-3"
+                                    style="min-height:100px;"
+                                >
+
+                                    <i class="fa-solid fa-quote-left text-primary mb-2"></i>
+
+                                    <p class="text-muted small mb-0">
+                                        {{ $test->review }}
+                                    </p>
+
+                                </div>
+
+
+                                {{-- Created Date --}}
+                                <div class="d-flex align-items-center text-muted small mb-3">
+
+                                    <i class="fa-regular fa-calendar me-2"></i>
+
+                                    @if($test->created_at)
+                                        {{ $test->created_at->format('Y-m-d') }}
+                                    @else
+                                        —
+                                    @endif
+
+                                </div>
+
+
+                                {{-- Actions --}}
+                                <div class="d-flex gap-2 pt-3 border-top">
+
+                                    {{-- Edit --}}
+                                    <a
+                                        href="{{ route('testimonial.edit', $test->id) }}"
+                                        class="btn btn-outline-primary btn-sm flex-grow-1"
+                                    >
+                                        <i class="fa-solid fa-pen-to-square me-1"></i>
+                                        Edit
                                     </a>
 
-                                    <!-- Delete -->
 
-                                    <form action="{{ route('testimonial.destroy',$test->id) }}"
+                                    {{-- Delete --}}
+                                    <form
+                                        action="{{ route('testimonial.destroy', $test->id) }}"
                                         method="POST"
-                                        class="delete-form d-inline">
+                                        class="flex-grow-1 delete-form"
+                                    >
 
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit"
-                                            class="btn btn-sm btn-icon text-danger"
-
-                                            <span class="btn-inner">
-
-                                                <svg class="icon-20"
-                                                    width="20"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-
-                                                    <path d="M19.3248 9.46826C19.3248 9.46826 18.7818 16.2033 18.4668 19.0403C18.3168 20.3953 17.4798 21.1893 16.1088 21.2143C13.4998 21.2613 10.8878 21.2643 8.27979 21.2093C6.96079 21.1823 6.13779 20.3783 5.99079 19.0473C5.67379 16.1853 5.13379 9.46826 5.13379 9.46826"
-                                                        stroke="currentColor"
-                                                        stroke-width="1.5"/>
-
-                                                    <path d="M20.708 6.23975H3.75"
-                                                        stroke="currentColor"
-                                                        stroke-width="1.5"/>
-
-                                                    <path d="M17.4406 6.23973C16.6556 6.23973 15.9796 5.68473 15.8256 4.91573L15.5826 3.69973C15.4326 3.13873 14.9246 2.75073 14.3456 2.75073H10.1126C9.53358 2.75073 9.02558 3.13873 8.87558 3.69973L8.63258 4.91573C8.47858 5.68473 7.80258 6.23973 7.01758 6.23973"
-                                                        stroke="currentColor"
-                                                        stroke-width="1.5"/>
-
-                                                </svg>
-
-                                            </span>
-
+                                        <button
+                                            type="submit"
+                                            class="btn btn-outline-danger btn-sm w-100"
+                                            onclick="return confirm('Are you sure you want to delete this testimonial?')"
+                                        >
+                                            <i class="fa-solid fa-trash me-1"></i>
+                                            Delete
                                         </button>
 
                                     </form>
-                                    </td>
-                             </tr>
 
-                              
-                            @endforeach  
-                    </tbody>
-                </table>
-                    
-                    
+                                </div>
 
-                    
-                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                @empty
+
+                    {{-- Empty State --}}
+                    <div class="col-12">
+
+                        <div class="text-center py-5">
+
+                            <div
+                                class="d-flex align-items-center justify-content-center rounded-circle bg-light mx-auto mb-3"
+                                style="width:80px;height:80px;"
+                            >
+                                <i class="fa-solid fa-comments text-muted fs-2"></i>
+                            </div>
+
+                            <h5 class="fw-bold">
+                                No Testimonials Found
+                            </h5>
+
+                            <p class="text-muted small mb-3">
+                                There are no customer testimonials available.
+                            </p>
+
+                            <a
+                                href="{{ url('/testimonial/create') }}"
+                                class="btn btn-primary btn-sm"
+                            >
+                                <i class="fa-solid fa-plus me-1"></i>
+                                Create Testimonial
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                @endforelse
+
             </div>
+
         </div>
+
     </div>
+
 </div>
-      </div>
+
+
+</div>
+
 @endsection

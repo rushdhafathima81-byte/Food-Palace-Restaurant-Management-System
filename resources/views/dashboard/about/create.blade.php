@@ -41,7 +41,7 @@
                      {{-- name2 --}}
                     <div class="form-group">
                         <label class="form-label">
-                           Name 2
+                           Name2
                         </label>
 
                         <input 
@@ -75,10 +75,7 @@
                         @enderror
 
                     </div>
-
-
                    
-
 
                     {{-- image --}}
                     <div class="form-group">
@@ -95,11 +92,7 @@
                         @error('image')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
-                    </div>
-
-
-                    
-
+                    </div>              
 
                     {{-- Status --}}
                     <div class="form-group">

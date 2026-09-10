@@ -27,13 +27,11 @@ class AboutlController extends Controller
     
     public function about_store(Request $request)
 {
-    //    dd($request->all());
     $request->validate([
         'name1' => 'required|string|max:255',
         'name2' => 'required|string|max:255',
         'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         'description' => 'required|string',
-        
         'status' => 'required',
     ]);
 
@@ -58,10 +56,6 @@ class AboutlController extends Controller
         'image' => $imageName,
 
         'description' => $request->description,
-
-        
-
-    
 
         'status' => $request->status,
 
@@ -113,10 +107,9 @@ class AboutlController extends Controller
 
         // Update other fields
         $aboutitems->name1 = $request->name1;
-         $aboutitems->name2 = $request->name2;
+        $aboutitems->name2 = $request->name2;
         $aboutitems->description = $request->description;
         $aboutitems->status = $request->status;
-
         $aboutitems->save();
 
         return redirect()

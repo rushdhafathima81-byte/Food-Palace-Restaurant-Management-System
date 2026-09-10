@@ -151,7 +151,20 @@
                         @enderror
                     </div>
 
-                    
+                    {{-- Working Hours --}}
+                    <div class="form-group mb-3">
+                        <label class="form-label">Working Hours</label>
+
+                        <textarea
+                            name="working_hours"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Enter Working Hours">{{ old('working_hours', $contactlist->working_hours) }}</textarea>
+
+                        @error('working_hours')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
 
                     
 
@@ -188,6 +201,7 @@
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
+                    
 
                     {{-- Status --}}
                     <div class="form-group mb-4">

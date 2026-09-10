@@ -10,16 +10,8 @@
 
     @if(!empty($items->getImage()))
             <div class="relative flex justify-center">
-
-                <!-- Orange Circle -->
-                <!-- <div class="absolute w-40 h-40 bg-orange-500 rounded-full left-0 top-2 z-0"></div> -->
-
-                <!-- Black Circle -->
-                <!-- <div class="absolute w-48 h-48 bg-black rounded-full left-6 -top-4 z-0"></div> -->
-
                 <!-- About Image -->
-                <img src="{{ $items->getImage() }}"
-                    alt="About Image"
+                <img src="{{ $items->getImage() }}" alt="About Image"
                  class="relative z-10 w-[600px] h-[600px] rounded-full object-cover border-1 border-white shadow-xl"
                             data-aos="fade-in">
 

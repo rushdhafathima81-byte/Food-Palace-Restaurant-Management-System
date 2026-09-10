@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\main\HomeController;
 use App\Http\Controllers\main\AboutController;
 use App\Http\Controllers\main\ContactController;
+use App\Http\Controllers\main\ServiceController;
 use App\Http\Controllers\main\MenuController;
 use App\Http\Controllers\main\ProductdetailsController;
 
@@ -97,6 +98,7 @@ use App\Http\Controllers\backend\ContsController;
     Route::get('/menu', [MenuController::class, 'menu'])->name('menu');
     Route::get('/services', [HomeController::class, 'services'])->name('services');
     Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
+    Route::get('/services', [ServiceController::class, 'services'])->name('services');
     Route::get('/productdetails/{id}', [ProductdetailsController::class, 'productdetails'])->name('productdetails');
     
     //ORDER ROUTES

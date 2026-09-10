@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Contactpage extends Model
 {
     
-        protected $table = 'contactpages';
+       protected $table = 'contactpages';
 
        protected $fillable = [
         'title',
@@ -20,12 +20,10 @@ class Contactpage extends Model
          'call',
          'mobilenum',
          'email',
-         'eadrress',];
-    //      'facebook',
-    //      'instagram',
-    //      'whatsapp',
-    //      'twitter',
-    // ];
+         'eadrress',
+         'working_hours',
+         ];
+    
 
     public function getImage()
         {

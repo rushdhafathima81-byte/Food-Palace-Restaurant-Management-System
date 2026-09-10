@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('about_pages', function (Blueprint $table) {
             $table->id();
             $table->string('name1');
-             $table->string('name2');
+            $table->string('name2');
             $table->string('image');
-            $table->text('description')->nullable();
-             $table->boolean('status')->default(true);
+            $table->string('description', 25)->nullable();
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

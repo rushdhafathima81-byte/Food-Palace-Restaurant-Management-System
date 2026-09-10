@@ -1,330 +1,236 @@
-
 @extends('main.layouts.app')
 @section('content')
-<section class="relative h-[320px]">
 
-@forelse($contactlist as $cont)
-    <!-- <img src="{{ asset('dummy/foodbanner.jpg') }}"
-         class="w-full h-full object-cover">
+{{-- HERO SECTION --}}
+<section class="relative h-[380px] overflow-hidden">
 
-    <div class="absolute inset-0 bg-black/50"></div>
+    @forelse($contactlist as $cont)
 
-    <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-5"> -->
+        @if(!empty($cont->getImage()))
+            <img
+                src="{{ $cont->getImage() }}"
+                alt="Contact Hero"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/70"></div>
+        @endif
 
-            @if(!empty($cont->getImage()))
-                <img src="{{ $cont->getImage() }}"
-                    alt="About Image"
-                    class="w-full h-full object-cover"
-                    data-aos="fade-in">
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-5 text-center">
+            <h1 class="font-fresca text-5xl font-bold uppercase mb-4">
+                {{ $cont->title }}
+            </h1>
+            <p class="font-frank text-lg text-gray-200 leading-8 max-w-2xl">
+                {{ $cont->description }}
+            </p>
+        </div>
 
-                <div class="absolute inset-0 bg-black/50"></div>
+    @empty
 
-                
-           @endif
+        <div class="flex items-center justify-center h-full bg-gray-800">
+            <p class="text-white text-xl">No records found</p>
+        </div>
 
-        <!-- <h1 class="text-4xl font-bold uppercase">
-            Contact Us
-        </h1> -->
-        <!-- <h2 class="font-fresca text-4xl font-bold">
-            Contact Us
-        </h2> -->
-    <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-5">
-        <h1 class="font-fresca text-4xl font-bold uppercase">
-            {{ $cont->title }}
-        </h1>
-
-        <!-- <p class="mt-4 max-w-3xl text-center text-sm md:text-base">
-            Have a question, reservation, or feedback? We'd love to hear from you.
-            Contact Food Palace using the information below or send us a message.
-        </p> -->
-        <p class="font-frank text-lg text-gray-200 leading-8 mt-4 max-w-3xl text-center">
-           {{ $cont->description }}
-        </p>
-
-    </div>
+    @endforelse 
 
 </section>
 
+{{-- CONTACT CARDS --}}
+<section class="-mt-20 relative z-10 px-4 pb-16">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 shadow-2xl rounded-2xl overflow-hidden">
 
-<!-- Contact Box -->
-<section class="-mt-16 relative z-10">
+            {{-- LEFT PANEL --}}
+            @forelse($contactlist as $cont)
 
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 shadow-xl rounded-lg overflow-hidden">
+            <div class="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-10 flex flex-col justify-between">
 
-            <!-- Left Card -->
-            <div class="bg-orange-500 text-white p-6">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Get In Touch</h2>
+                    <div class="w-12 h-1 bg-white/50 rounded-full mb-8"></div>
 
-                <h2 class="text-3xl font-bold mb-8">
-                    GET IN TOUCH
-                </h2>
-        <div class="space-y4">
+                    <div class="space-y-7">
 
-    <!-- Office -->
-        <div class="flex items-start gap-4">
-            <i class="fa-solid fa-location-dot text-2xl mt-1"></i>
+                        {{-- Location --}}
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/20 p-3 rounded-xl flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">{{ $cont->location }}</h3>
+                                <p class="text-white/80 mt-1">
+                                    {{ $cont->street }}
+                                </p>
+                            </div>
+                        </div>
 
-            <div>
-                <h3 class="font-bold text-lg">{{ $cont->location }}</h3>
+                        {{-- Phone --}}
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/20 p-3 rounded-xl flex-shrink-0">
+                                <i class="fa-solid fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">{{ $cont->call }}</h3>
+                                <p class="text-white/80 mt-1">{{ $cont->mobilenum }}</p>
+                            </div>
+                        </div>
 
-                <p class="mt-2">
-                    {{ $cont->street }}<br>
-                    Colombo, Sri Lanka
-                </p>
+                        {{-- Email --}}
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/20 p-3 rounded-xl flex-shrink-0">
+                                <i class="fa-solid fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">{{ $cont->email }}</h3>
+                                <p class="text-white/80 mt-1">{{ $cont->eadrress }}</p>
+                            </div>
+                        </div>
+
+                        {{-- Working Hours --}}
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/20 p-3 rounded-xl flex-shrink-0">
+                                <i class="fa-solid fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Working Hours</h3>
+                                <p class="text-white/80 mt-1 whitespace-pre-line">
+                                    {{ trim($cont->working_hours) }}
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
             </div>
-        </div>
 
-    <!-- Phone -->
-        <div class="flex items-start gap-4">
-            <i class="fa-solid fa-phone text-2xl mt-1"></i>
+            @empty
 
-            <div>
-                <h3 class="font-bold text-lg">{{ $cont->call }}</h3>
-
-                <p class="mt-2">
-                  {{ $cont->mobilenum }}
-                </p>
+            <div class="bg-orange-500 p-10 flex items-center justify-center">
+                <p class="text-white text-xl">No contact info found.</p>
             </div>
-        </div>
 
-    <!-- Email -->
-        <div class="flex items-start gap-4">
-            <i class="fa-solid fa-envelope text-2xl mt-1"></i>
+            @endforelse 
 
-            <div>
-                <h3 class="font-bold text-lg">{{ $cont->email }}</h3>
+            {{-- RIGHT PANEL — Form --}}
+            <div class="bg-white p-10">
 
-                <p class="mt-2">
-                    {{ $cont->eadrress }}
-                </p>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Send Us a Message</h2>
+                <div class="w-12 h-1 bg-orange-500 rounded-full mb-8"></div>
+
+                @if(session('success'))
+                    <div class="bg-green-50 border border-green-200 text-green-700
+                                px-4 py-3 rounded-xl mb-6 flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-green-500"></i>
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                <form action="{{ route('send.contact_mail') }}" method="POST" class="space-y-5">
+                    @csrf
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Full Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" name="name" placeholder="Your name"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3
+                                       text-sm outline-none focus:ring-2 focus:ring-orange-400
+                                       transition bg-gray-50">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Email <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" name="email" placeholder="your@email.com"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3
+                                       text-sm outline-none focus:ring-2 focus:ring-orange-400
+                                       transition bg-gray-50">
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Subject <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="subject" placeholder="How can we help?"
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3
+                                   text-sm outline-none focus:ring-2 focus:ring-orange-400
+                                   transition bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Message <span class="text-red-500">*</span>
+                        </label>
+                        <textarea name="message" rows="5" placeholder="Write your message here..."
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3
+                                   text-sm outline-none resize-none focus:ring-2
+                                   focus:ring-orange-400 transition bg-gray-50"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-orange-500 hover:bg-orange-600 active:scale-95
+                               text-white font-bold px-10 py-3.5 rounded-xl
+                               transition duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Send Message
+                    </button>
+
+                </form>
+
             </div>
-        </div>
 
         </div>
-
-        <!-- <div class="flex gap-5 mt-10 text-2xl">
-
-            <i class="fa-brands fa-facebook"></i>
-            <i class="fa-brands fa-instagram"></i>
-            <i class="fa-brands fa-whatsapp"></i>
-            <i class="fa-brands fa-twitter"></i>
-
-        </div> -->
-
-        <div class="flex items-center gap-6 mt-10">
-
-                    <a href="https://www.facebook.com" target="_blank"
-                    class="text-white hover:text-gray-200 transition">
-                        <i class="fa-brands fa-facebook-f text-xl"></i>
-                    </a>
-
-                    <a href="https://www.instagram.com" target="_blank"
-                    class="text-white hover:text-gray-200 transition">
-                        <i class="fa-brands fa-instagram text-xl"></i>
-                    </a>
-
-                    <a href="https://wa.me/94771234567" target="_blank"
-                    class="text-white hover:text-gray-200 transition">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                    </a>
-
-                    <a href="https://twitter.com" target="_blank"
-                    class="text-white hover:text-gray-200 transition">
-                        <i class="fa-brands fa
-                        -twitter text-xl"></i>
-                    </a>
-
-        </div>
-
     </div>
-
-@empty
-
-<h2 class="text-center text-red-500 text-2xl">
-    No records found
-</h2>
-
-@endforelse
-    <!-- Right Card -->
-    <div class="bg-white p-8">
-
-        <h2 class="text-3xl font-bold text-orange-500 mb-8">
-            SEND US MESSAGE
-        </h2>
-
-        <!-- <form class="space-y-5">
-
-            <input
-                type="text"
-                placeholder="Full Name"
-                class="w-full border rounded px-4 py-3">
-
-            <input
-                type="email"
-                placeholder="Email"
-                class="w-full border rounded px-4 py-3">
-
-            <input
-                type="text"
-                placeholder="Subject"
-                class="w-full border rounded px-4 py-3">
-
-            <textarea
-                rows="5"
-                placeholder="Message"
-                class="w-full border rounded px-4 py-3"></textarea>
-
-            <button
-                class="bg-orange-500 hover:bg-orange-600 text-white px-10 py-3 rounded">
-                Send Now
-            </button>
-
-        </form> -->
-
-        <!-- <form class="space-y-5 font-port">
-
-                <input
-                    type="text"
-                    placeholder="Full Name"
-                    class="w-full border rounded px-4 py-3">
-
-                <input
-                    type="email"
-                    placeholder="Email"
-                    class="w-full border rounded px-4 py-3">
-
-                <input
-                    type="text"
-                    placeholder="Subject"
-                    class="w-full border rounded px-4 py-3">
-
-                <textarea
-                    rows="5"
-                    placeholder="Message"
-                    class="w-full border rounded px-4 py-3"></textarea>
-
-                <button
-                    class="bg-orange-500 hover:bg-orange-600 text-white px-10 py-3 rounded">
-                    Send Now
-                </button>
-
-        </form> -->
-
-        <!-- <form class="space-y-5 font-port">
-
-    <div>
-        <label class="block mb-2 text-gray-700">
-            Full Name
-        </label>
-        <input
-            type="text"
-            placeholder="Enter your name"
-            class="w-full border rounded px-4 py-3">
-    </div>
-
-    <div>
-        <label class="block mb-2 text-gray-700">
-            Email
-        </label>
-        <input
-            type="email"
-            placeholder="Enter your email"
-            class="w-full border rounded px-4 py-3">
-    </div>
-
-    <div>
-        <label class="block mb-2 text-gray-700">
-            Subject
-        </label>
-        <input
-            type="text"
-            placeholder="Enter subject"
-            class="w-full border rounded px-4 py-3">
-    </div>
-
-    <div>
-        <label class="block mb-2 text-gray-700">
-            Message
-        </label>
-        <textarea
-            rows="5"
-            placeholder="Enter your message"
-            class="w-full border rounded px-4 py-3"></textarea>
-    </div>
-
-    <button
-        class="bg-orange-500 hover:bg-orange-600 text-white px-10 py-3 rounded">
-        Send Now
-    </button>
-
-</form> -->
-
-<form action="{{ route('send.contact_mail') }}" method="POST" class="space-y-5 font-port">
-    @csrf
-
-    @if(session('success'))
-        <div class="bg-green-100 text-green-700 px-4 py-3 rounded mb-5">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    <div>
-        <label class="block mb-2 text-gray-700">Full Name</label>
-        <input
-            type="text"
-            name="name"
-            placeholder="Enter your name"
-            class="w-full border rounded px-4 py-3">
-    </div>
-
-    <div>
-        <label class="block mb-2 text-gray-700">Email</label>
-        <input
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            class="w-full border rounded px-4 py-3">
-    </div>
-
-    <div>
-        <label class="block mb-2 text-gray-700">Subject</label>
-        <input
-            type="text"
-            name="subject"
-            placeholder="Enter subject"
-            class="w-full border rounded px-4 py-3">
-    </div>
-
-    <div>
-        <label class="block mb-2 text-gray-700">Message</label>
-        <textarea
-            name="message"
-            rows="5"
-            placeholder="Enter your message"
-            class="w-full border rounded px-4 py-3"></textarea>
-    </div>
-
-    <button
-        type="submit"
-        class="bg-orange-500 hover:bg-orange-600 text-white px-10 py-3 rounded">
-        Send Now
-    </button>
-</form>
-
-    </div>
-
-</div>
-
 </section>
 
+{{-- INFO CARDS --}}
+<section class="max-w-6xl mx-auto px-4 mb-16">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
 
-<!-- Google Map -->
-<section class="max-w-6xl mx-auto mt-10 mb-16">
+        <div class="bg-orange-50 border border-orange-100 rounded-2xl p-6 text-center">
+            <div class="bg-orange-500 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-location-dot text-white text-xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-800 mb-1">Visit Us</h3>
+            <p class="text-sm text-gray-500">{{ $cont->street }}</p>
+        </div>
 
-<iframe
-    src="https://www.google.com/maps/embed?pb=!1m18..."
-    class="w-full h-[350px] rounded-lg shadow-lg"
-    loading="lazy">
-</iframe>
+        <div class="bg-orange-50 border border-orange-100 rounded-2xl p-6 text-center">
+            <div class="bg-orange-500 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-phone text-white text-xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-800 mb-1">Call Us</h3>
+            <p class="text-sm text-gray-500">{{ $cont->mobilenum }}</p>
+        </div>
 
+        <div class="bg-orange-50 border border-orange-100 rounded-2xl p-6 text-center">
+            <div class="bg-orange-500 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-envelope text-white text-xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-800 mb-1">Email Us</h3>
+            <p class="text-sm text-gray-500">{{ $cont->eadrress }}</p>
+        </div>
+
+    </div>
 </section>
-@endsection()
+
+{{-- GOOGLE MAP --}}
+<section class="max-w-6xl mx-auto px-4 mb-20">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-800">Find Us on the Map</h2>
+        <div class="w-12 h-1 bg-orange-500 rounded-full mx-auto mt-3"></div>
+    </div>
+    <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18..."
+            class="w-full h-[400px]"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+@endsection 

@@ -144,7 +144,7 @@
 
 
                     <button type="submit" class="btn btn-primary">
-                        Update aboutitems
+                        Update aboutpage
                     </button>
 
                     <a href="{{ route('about.list') }}"
