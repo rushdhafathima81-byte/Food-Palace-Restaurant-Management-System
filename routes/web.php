@@ -405,10 +405,11 @@ Route::middleware(['admin', 'prevent-back'])->group(function () {
     |
     */
 
-    //scan the qr
-    Route::get('/dine-in/table/{tableNumber}', [QrOrderController::class, 'checkIn'])->name('dinein.table.scan');
-
+    
 });
 
-
+// PUBLIC QR SCAN ROUTE
+Route::get('/dine-in/table/{tableNumber}',
+    [QrOrderController::class, 'checkIn']
+)->name('dinein.table.scan');
 

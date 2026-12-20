@@ -11,151 +11,77 @@
 
         </div>
 
-        
-        <!-- <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-6">
 
-            
-            @foreach($menuItems as $item)
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                <a href="{{ route('productdetails', $item->id) }}"
-                class="bg-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition duration-300 block ">
+                @foreach($menuItems as $item)
 
-                    <img
-                        src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
-                        alt="{{ $item->name }}"
-                        class="w-full h-52 object-cover">
+                    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex items-center justify-between gap-4">
 
-                    <div class="p-4">
+                        <!-- Content -->
+                        <div class="flex-1">
 
-                        <h3 class="font-semibold text-lg">
-                            {{ $item->name }}
-                        </h3>
+                            <a href="{{ route('productdetails', $item->id) }}"
+                                class="!no-underline text-black">
 
-                        <span class="text-lg font-bold text-orange-600">
-                            Rs. {{ number_format($item->price, 2) }}
-                        </span>
+                                <h3 class="text-lg font-bold text-gray-900 hover:text-orange-500 transition">
+                                    {{ $item->name }}
+                                </h3>
 
-                    </div>
+                            </a>
 
-                </a>
+                            <p class="text-gray-500 text-sm mt-2 line-clamp-3">
+                                {{ $item->description }}
+                            </p>
 
-            @endforeach
+                            <div class="mt-3 flex items-center gap-3">
 
-            
-        </div> -->
+                                <span class="text-orange-500 font-bold text-xl">
+                                    Rs. {{ number_format($item->price,2) }}
+                                </span>
 
-        <!-- <div class="grid md:grid-cols-4 gap-6">
+                                @if($item->category)
+                                    <span class="text-xs bg-orange-100 text-orange-600 px-3 py-1 rounded-full">
+                                        {{ $item->category->name }}
+                                    </span>
+                                @endif
 
-            
-            @foreach($menuItems as $item)
-                <div class="bg-white rounded-xl shadow overflow-hidden">
+                            </div>
 
-                    <img
-                            src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
-                            alt="{{ $item->name }}"
-                            class="w-full h-48 object-cover">
+                        </div>
 
-                    <div class="p-5">
+                        <!-- Image -->
+                        <div class="relative w-32 h-32 shrink-0 rounded-xl overflow-hidden">
 
-                        <h3 class="text-xl font-bold">
-                            {{ $item->name }}
-                        </h3>
+                            <a href="{{ route('productdetails', $item->id) }}">
 
-                        <p class="text-gray-500 text-sm mt-2">
-                            {{ $item->description }}.
-                        </p>
+                                <img
+                                    src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
+                                    alt="{{ $item->name }}"
+                                    class="w-full h-full object-cover hover:scale-110 transition duration-500">
 
-                        <div class="flex justify-between items-center mt-5">
+                            </a>
 
-                            <span class="text-2xl font-bold text-orange-500">
-                                Rs. {{ number_format($item->price, 2) }}
-                            </span>
+                            <!-- Add Button -->
+                            <a href="{{ route('productdetails', $item->id) }}"
+                                class="absolute bottom-2 right-2
+                                    bg-gray-900 hover:bg-orange-500
+                                    text-white w-10 h-10 rounded-full
+                                    flex items-center justify-center
+                                    text-xl font-bold transition
+                                    !no-underline">
 
-                            <button class="bg-orange-500 text-white px-4 py-2 rounded-lg">
-                                Add
-                            </button>
+                                +
+                            </a>
 
                         </div>
 
                     </div>
 
-                </div>
-            @endforeach  
-
-            
-        </div> -->
-
-       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-    @foreach($menuItems as $item)
-
-        <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex items-center justify-between gap-4">
-
-            <!-- Content -->
-            <div class="flex-1">
-
-                <a href="{{ route('productdetails', $item->id) }}"
-                    class="!no-underline text-black">
-
-                    <h3 class="text-lg font-bold text-gray-900 hover:text-orange-500 transition">
-                        {{ $item->name }}
-                    </h3>
-
-                </a>
-
-                <p class="text-gray-500 text-sm mt-2 line-clamp-3">
-                    {{ $item->description }}
-                </p>
-
-                <div class="mt-3 flex items-center gap-3">
-
-                    <span class="text-orange-500 font-bold text-xl">
-                        Rs. {{ number_format($item->price,2) }}
-                    </span>
-
-                    @if($item->category)
-                        <span class="text-xs bg-orange-100 text-orange-600 px-3 py-1 rounded-full">
-                            {{ $item->category->name }}
-                        </span>
-                    @endif
-
-                </div>
-
-            </div>
-
-            <!-- Image -->
-            <div class="relative w-32 h-32 shrink-0 rounded-xl overflow-hidden">
-
-                <a href="{{ route('productdetails', $item->id) }}">
-
-                    <img
-                        src="{{ $item->image ? asset('dumy/'.$item->image) : asset('images/no-image.png') }}"
-                        alt="{{ $item->name }}"
-                        class="w-full h-full object-cover hover:scale-110 transition duration-500">
-
-                </a>
-
-                <!-- Add Button -->
-                <a href="{{ route('productdetails', $item->id) }}"
-                    class="absolute bottom-2 right-2
-                           bg-gray-900 hover:bg-orange-500
-                           text-white w-10 h-10 rounded-full
-                           flex items-center justify-center
-                           text-xl font-bold transition
-                           !no-underline">
-
-                    +
-
-                </a>
-
-            </div>
-
-        </div>
-
-    @endforeach
+                @endforeach
 
 </div>
 
-    </div>
+</div>
 
 </section>

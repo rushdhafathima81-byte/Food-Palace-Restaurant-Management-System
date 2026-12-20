@@ -164,6 +164,19 @@ class PaymentController extends Controller
             )
         );
 
+         // ===== TEMP DEBUG (test முடிஞ்சதும் delete பண்ணுங்க) =====
+        \Illuminate\Support\Facades\Log::info('PAYHERE DEBUG', [
+            'merchant_id' => $merchantId,
+            'sandbox'     => $sandbox,
+            'order_id'    => $orderId,
+            'amount'      => $amount,
+            'currency'    => $currency,
+            'secret_len'  => strlen($merchantSecret ?? ''),
+            'host'        => request()->getHost(),
+        ]);
+        // ===== END DEBUG =====
+
+
         /*
         |--------------------------------------------------------------------------
         | Store PayHere Information in Session
